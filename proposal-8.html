@@ -157,6 +157,8 @@ body.menu-open > :not(nav) { filter: blur(3px); pointer-events: none; user-selec
 .icon { animation: icon-float 5s ease-in-out infinite; }
 @keyframes icon-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .reveal-ready .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } .icon { animation: none !important; } }
+.back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
+@media (min-width: 701px) { nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; } }
 </style>
 </head>
 <body>
