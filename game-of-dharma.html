@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Game of Dharma | Mahabharata – The Game of Dice and Kurukshetra | DHANAK 2026–27.">
+<title>The Game of Dharma | DHANAK 2026–27</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:radial-gradient(ellipse at 50% -20%,#ffe1a0 0,transparent 58%),#fff8e8;color:#3b1a14;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 8%;position:sticky;top:0;z-index:100;background:rgb(255 249 232 / 96%);border-bottom:1px solid #e6b84a;box-shadow:0 3px 16px rgb(117 66 20 / 10%);backdrop-filter:blur(15px)}
+.brand{display:flex;align-items:center;gap:10px}.brand-mark{display:block;width:42px;height:42px;flex:0 0 auto;object-fit:contain}.logo{font-size:25px;font-weight:800;letter-spacing:3px;color:#8a5100}
+nav ul{display:flex;gap:25px;list-style:none}nav a{text-decoration:none;color:#48251b;font-size:14px}nav a:hover{color:#dc5f15}
+.menu{display:none;min-width:44px;min-height:44px;background:none;border:0;color:#7e291d;font-size:25px;cursor:pointer}
+.school-logo{display:block;width:360px;max-width:100%;height:auto;object-fit:contain;margin:0 auto 10px}
+.page-hero{position:relative;isolation:isolate;overflow:hidden;padding:60px 8% 45px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgb(255 198 65 / 45%) 0,transparent 65%),#fff4d5}
+.page-hero:before,.page-hero:after{content:"";position:absolute;z-index:-1;width:92px;height:92px;left:5%;top:22%;border:1px solid rgb(187 47 38 / 42%);border-radius:50%;pointer-events:none}
+.page-hero:after{width:125px;height:125px;left:auto;right:7%;top:42%;border-color:rgb(220 95 21 / 48%)}
+.tag{display:inline-block;border:1px solid #e6b84a;color:#8a5100;padding:9px 20px;border-radius:30px;letter-spacing:2px;font-size:12px;margin:12px 0}
+.page-hero h1{font-size:clamp(30px,5vw,48px);margin:14px 0;color:#3b1a14}.page-hero p{color:#704b37;line-height:1.8;max-width:760px;margin:auto}
+section{padding:55px 8%}.detail-wrap{max-width:900px;margin:0 auto}.back-row{max-width:900px;margin:0 auto 22px}.back-link{color:#dc5f15;text-decoration:none;font-weight:600}.back-link:hover{text-decoration:underline}
+.card{background:linear-gradient(145deg,#fffdf7,#fff3dc);border:1px solid #e8bb67;padding:clamp(22px,4vw,38px);border-radius:18px;box-shadow:0 12px 30px rgb(117 66 20 / 8%)}
+.icon{font-size:35px;margin-bottom:18px}.proposal-type{display:inline-block;color:#8a5100;font-size:11px;letter-spacing:1.5px;font-weight:700;margin-bottom:12px}
+.proposal-title{font-size:clamp(21px,2.4vw,27px);line-height:1.25;color:#3b1a14;margin:3px 0 10px}
+.proposal-section{border-top:1px solid #e3c88e;padding-top:17px;margin-top:18px}.proposal-section h2{font-size:14px;color:#a72c1d;letter-spacing:.7px;text-transform:uppercase;margin-bottom:8px}.proposal-section p,.materials-list{font-size:14px;line-height:1.8;color:#704b37}.materials-list{padding-left:20px}.materials-list li::marker{color:#dc5f15}
+.proposal-section.vision{background:#fff0ca;border:1px solid #e4ad43;border-radius:12px;padding:17px;margin-top:20px}
+.team-list{display:flex;flex-wrap:wrap;gap:9px;list-style:none}.team-list li{padding:8px 13px;border:1px solid #e8bb67;border-radius:20px;background:#fff0d2;color:#553018;font-size:13px}
+footer{padding:35px 20px;text-align:center;border-top:1px solid #e6b84a;color:#704b37;line-height:2}footer strong{color:#8a5100}
+@media(max-width:700px){nav ul{display:none;position:fixed;inset:0 0 0 auto;width:min(84vw,320px);height:100vh;height:100dvh;overflow-y:auto;flex-direction:column;gap:12px;padding:92px 28px 28px;background:#fff6dc;border-left:1px solid #e6b84a;box-shadow:-16px 0 42px rgb(75 39 15 / 20%);transform:translateX(105%);visibility:hidden;transition:transform 240ms ease,visibility 240ms ease;z-index:2}nav ul.show{display:flex;transform:translateX(0);visibility:visible}.menu{display:block}.page-hero{padding:45px 6% 35px}section{padding:45px 6%}}
+:focus-visible{outline:3px solid #f4bd27;outline-offset:4px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand"><img class="brand-mark" src="images/dhanak-logo.png" alt="DHANAK logo"><div class="logo">Dhanak 2026</div></div>
+  <button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  <ul id="navLinks">
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#proposals">Installations</a></li>
+    <li><a href="index.html#subject-zones">Subject Zones</a></li>
+    <li><a href="index.html#creative-zones">Creative Zones</a></li>
+    <li><a href="index.html#management-zones">Management &amp; Zones</a></li>
+    <li><a href="index.html#more-installations">More Installations</a></li>
+  </ul>
+</nav>
+<header class="page-hero">
+  <img class="school-logo" src="images/logo.png" alt="Lotus Valley School logo" width="657" height="467">
+  <div class="tag">DHANAK 2026–27 · ART &amp; CRAFT INSTALLATION</div>
+  <h1>The Game of Dharma</h1>
+  <p>Mahabharata – The Game of Dice and Kurukshetra</p>
+</header>
+<section>
+  <div class="back-row"><a class="back-link" href="index.html#proposals">← BACK TO ALL INSTALLATIONS</a></div>
+  <div class="detail-wrap">
+    <article class="card">
+      <div class="icon">🎲</div>
+      <span class="proposal-type">ART &amp; CRAFT INSTALLATION</span>
+      <h2 class="proposal-title">The Game of Dharma</h2>
+      <div class="proposal-section team-section">
+        <h2>Project Team</h2>
+        <ul class="team-list"><li>Team Leader: Shubhi Agrawal</li><li>Shourvee Chhajjed</li><li>Chaheti</li><li>Nirvi Kabra</li><li>Nishita Kumavat</li></ul>
+      </div>
+      <div class="proposal-section">
+        <h2>Introduction</h2>
+        <p>Based on the Mahabharata, this project represents the journey from the Game of Dice in the royal court of Hastinapur to the great battle of Kurukshetra. It focuses on Dharma, justice, responsibility and the consequences of wrong decisions.</p>
+      </div>
+      <div class="proposal-section">
+        <h2>Concept of Decoration</h2>
+        <p>A Mahabharata-themed setup between two trees, designed with handmade and easily available materials such as cardboard, paper, cloth and natural elements.</p>
+        <ul class="materials-list">
+          <li>A raised cardboard platform and dice represent the beginning of the conflict.</li>
+          <li>A chair decorated with golden paper, traditional designs and a hanging Indian-style crown represents the royal throne.</li>
+          <li>Court silhouettes depict the royal court and Draupadi's humiliation.</li>
+          <li>Handmade flags, bows, arrows and warrior silhouettes create a Kurukshetra battlefield.</li>
+          <li>A large cardboard chariot wheel represents Lord Krishna's guidance and the Bhagavad Gita.</li>
+          <li>Arrows and shields add detail to the battlefield scene.</li>
+        </ul>
+      </div>
+      <div class="proposal-section">
+        <h2>Symbolism and Message</h2>
+        <p>The dice symbolise greed and the misuse of power. The empty throne represents the responsibility of leadership, while the flags, arrows and battlefield show the consequences of injustice and conflict. The chariot wheel represents Dharma, Karma and the teachings of Lord Krishna.</p>
+      </div>
+      <div class="proposal-section">
+        <h2>Modern Contemporary Touch</h2>
+        <p>The installation connects the Mahabharata with today's world. Injustice begins not only through wrong actions, but also through the silence of those who witness them. Leadership requires courage, justice and responsibility.</p>
+      </div>
+      <div class="proposal-section">
+        <h2>Materials Used</h2>
+        <p>Cardboard, newspapers, waste paper, paint, chart paper, wooden sticks, rope and other reusable craft materials.</p>
+      </div>
+      <div class="proposal-section">
+        <h2>Learning Outcomes</h2>
+        <ul class="materials-list">
+          <li>Learn about important events of the Mahabharata.</li>
+          <li>Understand the importance of Dharma and justice.</li>
+          <li>Explore the consequences of greed and wrong decisions.</li>
+          <li>Recognise the value of courage, responsibility and standing against injustice.</li>
+          <li>Develop creativity, teamwork, cooperation and an appreciation for reusing materials.</li>
+        </ul>
+      </div>
+      <div class="proposal-section vision">
+        <h2>Conclusion</h2>
+        <p>The Mahabharata was not just a battle for a kingdom; it was also a battle between Dharma and Adharma. Its teachings remain meaningful today.</p>
+        <p><strong>“The war did not begin on the battlefield; it began when justice was left unheard.”</strong></p>
+      </div>
+      <div class="proposal-meta"><span>Category: Art &amp; Craft</span><span>Team Leader: Shubhi Agrawal</span></div>
+    </article>
+  </div>
+</section>
+<footer><strong>DHANAK 2026–27</strong><br>Annual Function | Lotus Valley School<br><span>Designed with creativity, teamwork and technology.</span><br>© 2026–27 All Rights Reserved.<br><span>Website made by: Anay Parikh, Harshil Patidar, Aradhya Chabra, and Akshit Gupta.</span></footer>
+<script>
+function setMenuOpen(isOpen) {
+  const links = document.getElementById("navLinks");
+  const button = document.querySelector(".menu");
+  if (!links || !button) return;
+  links.classList.toggle("show", isOpen);
+  button.setAttribute("aria-expanded", String(isOpen));
+  button.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  button.textContent = isOpen ? "×" : "☰";
+}
+function toggleMenu() {
+  const button = document.querySelector(".menu");
+  setMenuOpen(button && button.getAttribute("aria-expanded") !== "true");
+}
+document.querySelectorAll("#navLinks a").forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+</script>
+</body>
+</html>
