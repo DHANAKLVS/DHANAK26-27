@@ -215,11 +215,17 @@ body.menu-open > :not(nav) { filter: blur(3px); pointer-events: none; user-selec
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
 </style>
+<style>
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { display: block; width: 42px; height: 42px; flex: 0 0 auto; object-fit: contain; }
+.school-bubble { display: table; margin: 0 auto 10px; padding: 8px 18px; border: 1px solid #e6b84a; border-radius: 999px; background: rgb(255 249 232 / 90%); color: #8a5100; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; }
+</style>
 </head>
 <body>
 
 <nav class="site-nav">
-  <div class="logo">DHANAK26-27.</div>
+  <div class="brand"><img class="brand-mark" src="images/dhanak-logo.png" alt="DHANAK and Lotus Valley School logo"><div class="logo">DHANAK26-27.</div></div>
   <button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
   <ul id="navLinks">
     <li><a href="index.html#home">Home</a></li>
@@ -233,6 +239,7 @@ body.menu-open > :not(nav) { filter: blur(3px); pointer-events: none; user-selec
 
 
 <header class="page-hero">
+  <div class="school-bubble">LOTUS VALLEY SCHOOL</div>
   <div class="tag">DHANAK 2026–27 · ART &amp; CRAFT INSTALLATION 05</div>
   <h1>Indian Knowledge System (IKS)</h1>
   <p>The Wisdom of Ancient India</p>
