@@ -72,7 +72,7 @@ section{padding:85px 8%}
 .message p{color:#d2def0;margin-top:20px;line-height:1.9}
 footer{padding:35px 20px;text-align:center;border-top:1px solid #263452;color:var(--muted);line-height:2}
 footer strong{color:var(--cyan)}
-@media(max-width:1260px){
+@media(max-width:1340px){
  nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:#101a30;padding:25px;flex-direction:column;text-align:center}
  nav ul.show{display:flex}.menu{display:block}
 }
@@ -178,7 +178,7 @@ footer { border-top-color: #e6b84a; }
 body.menu-open { overflow: hidden; }
 body.menu-open::before { content: ""; position: fixed; inset: 0; z-index: 199; background: rgb(56 27 15 / 22%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 body.menu-open > :not(nav) { filter: blur(3px); pointer-events: none; user-select: none; }
-@media (max-width: 1260px) {
+@media (max-width: 1340px) {
   nav ul { display: flex; position: fixed; inset: 0 0 0 auto; width: min(84vw, 320px); height: 100vh; height: 100dvh; max-height: 100vh; overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 12px; padding: 92px 28px 28px; background: #fff6dc; border-left: 1px solid #e6b84a; box-shadow: -16px 0 42px rgb(75 39 15 / 20%); text-align: left; transform: translateX(105%); visibility: hidden; pointer-events: none; transition: transform 240ms ease, visibility 240ms ease; z-index: 2; }
   nav ul.show { transform: translateX(0); visibility: visible; pointer-events: auto; }
   nav ul a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid #edd49c; color: #48251b; font-size: 17px; }
@@ -228,11 +228,93 @@ body.menu-open > :not(nav) { filter: blur(3px); pointer-events: none; user-selec
 nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 @media (prefers-reduced-motion: reduce) { .reveal-ready .reveal { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; animation: none !important; } .icon, .gallery-placeholder strong { animation: none !important; } }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
-@media (min-width: 1261px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
+@media (min-width: 1341px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
 .skip-link{position:fixed;top:-100px;left:16px;z-index:300;padding:10px 16px;border:1px solid #e6b84a;border-radius:10px;background:#fff6dc;color:#3b1a14;font-weight:700;text-decoration:none}
 .skip-link:focus{top:12px}
 header[tabindex="-1"]:focus{outline:none}
 .hero .hero-tagline { text-align: center; font-size: clamp(16px, 3vw, 22px); font-weight: 500; letter-spacing: 1px; color: var(--festive-gold); margin: 10px auto 0; line-height: 1.4; }
+.nav-item-search { display: flex; align-items: center; }
+.nav-search-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.nav-search-icon { display: block; width: 20px; height: 20px; flex: 0 0 auto; }
+@media (min-width: 1341px) {
+  nav ul a.nav-search-link { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid #e6b84a; border-radius: 50%; background: #fff3dc; color: #70331b; }
+  nav ul a.nav-search-link:hover { background: #ffe5a7; border-color: #b94a20; color: #70331b; }
+  nav ul a.nav-search-link:focus-visible { outline: 3px solid var(--festive-red); outline-offset: 3px; }
+  nav ul a.nav-search-link .nav-search-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+@media (max-width: 1340px) {
+  .nav-item-search { display: block; }
+  nav ul a.nav-search-link { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 48px; padding: 8px 0; border-bottom: 1px solid #edd49c; color: #48251b; font-size: 17px; text-align: left; }
+  nav ul a.nav-search-link:hover { color: var(--festive-orange); }
+  nav ul a.nav-search-link .nav-search-text { position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip: auto; white-space: normal; border: 0; }
+  nav ul .nav-search-icon { width: 22px; height: 22px; }
+}
+.search-panel { max-width: 980px; margin: 0 auto; padding: clamp(18px, 3vw, 30px); border: 1px solid #e8bb67; border-radius: 20px; background: linear-gradient(145deg, #fffdf7, #fff0d2); box-shadow: 0 12px 30px rgb(117 66 20 / 10%); }
+.search-intro { text-align: center; margin-bottom: 22px; }
+.search-intro h2 { font-size: clamp(28px, 5vw, 36px); color: #3b1a14; margin-bottom: 10px; }
+.search-intro p { color: var(--muted); line-height: 1.7; max-width: 680px; margin: 0 auto; }
+.search-form { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+.search-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.search-label { color: #553018; font-size: 13px; font-weight: 700; }
+.search-input-wrap { position: relative; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #8a5100; pointer-events: none; }
+.search-field input, .search-field select { width: 100%; min-height: 48px; border: 1px solid #d5a34c; border-radius: 12px; background: #fffdf7; color: #3b1a14; font: inherit; font-size: 16px; }
+.search-field input { padding: 11px 14px 11px 44px; }
+.search-field select { padding: 10px 12px; }
+.search-field input::placeholder { color: #8b6a4e; opacity: 1; }
+.search-field input:focus-visible, .search-field select:focus-visible, .search-clear:focus-visible, .search-view-btn:focus-visible { outline: 3px solid var(--festive-red); outline-offset: 2px; }
+.search-actions { display: flex; }
+.search-clear { min-height: 48px; padding: 10px 18px; border: 1px solid #b94a20; border-radius: 24px; background: #fff3dc; color: #70331b; font: inherit; font-weight: 700; cursor: pointer; }
+.search-clear:hover { background: #ffe5a7; }
+.search-view-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.search-view-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.search-view-label { color: #553018; font-size: 14px; font-weight: 700; }
+.search-view-btn { min-height: 44px; padding: 8px 18px; border: 1px solid #d5a34c; border-radius: 24px; background: #fffdf7; color: #70331b; font: inherit; font-weight: 700; cursor: pointer; }
+.search-view-btn:hover { background: #ffe5a7; }
+.search-view-btn.is-active, .search-view-btn[aria-pressed="true"] { border-color: #b94a20; background: linear-gradient(100deg, var(--festive-yellow), var(--festive-orange)); color: #28100b; }
+.search-results { margin-top: 18px; }
+.search-results.has-results { max-height: min(60vh, 520px); overflow-y: auto; padding-right: 8px; overscroll-behavior: contain; }
+.search-summary { margin-bottom: 14px; color: #553018; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.search-group { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e3c88e; }
+.search-summary + .search-group { margin-top: 0; padding-top: 0; border-top: 0; }
+.search-group-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; color: #3b1a14; font-size: 18px; line-height: 1.3; }
+.search-count { color: #8a5100; font-size: 14px; font-weight: 700; }
+.search-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.search-result { display: block; min-width: 0; padding: 14px 16px; border: 1px solid #e8bb67; border-radius: 14px; background: #fffdf7; color: #3b1a14; text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.search-result:hover { border-color: var(--festive-orange); box-shadow: 0 6px 16px rgb(117 66 20 / 10%); }
+.search-result:focus-visible { outline: 3px solid var(--festive-red); outline-offset: 3px; }
+.search-result-type { display: block; margin-bottom: 5px; color: #8a5100; font-size: 11px; font-weight: 700; letter-spacing: 1px; line-height: 1.4; text-transform: uppercase; }
+.search-result-title { display: block; margin-bottom: 6px; color: #3b1a14; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.search-result-subtitle { display: block; margin: -2px 0 6px; color: var(--festive-orange); font-size: 12px; font-weight: 600; line-height: 1.45; }
+.search-result-copy { display: block; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.search-result-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.search-result-meta span { padding: 4px 8px; border-radius: 16px; background: #ffe4a3; color: #553018; font-size: 11px; line-height: 1.35; }
+.search-person-name { display: block; margin-bottom: 3px; color: #3b1a14; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.search-person-team { display: block; color: #553018; font-size: 13px; font-weight: 600; line-height: 1.45; }
+.search-empty, .search-no-match, .search-hint { margin: 0; padding: 18px; border: 1px dashed #d5a34c; border-radius: 14px; background: #fffdf7; color: #553018; line-height: 1.6; text-align: center; }
+@media (max-width: 900px) {
+  .search-form { grid-template-columns: 1fr 1fr; }
+  .search-field-query { grid-column: 1 / -1; }
+  .search-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .search-section { padding-top: 36px; padding-bottom: 36px; }
+  .search-panel { padding: 14px; }
+  .search-intro { margin-bottom: 14px; }
+  .search-intro p { font-size: 14px; line-height: 1.5; }
+  .search-form { grid-template-columns: 1fr; gap: 10px; }
+  .search-field-query { grid-column: auto; }
+  .search-field { gap: 4px; }
+  .search-actions { grid-column: auto; }
+  .search-clear { width: 100%; }
+  .search-view-row { margin-top: 14px; }
+  .search-view-controls { width: 100%; flex-wrap: nowrap; gap: 8px; }
+  .search-view-label { display: none; }
+  .search-view-btn { flex: 1 1 auto; padding: 8px 10px; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+  .search-results { margin-top: 14px; }
+  .search-empty, .search-no-match, .search-hint { padding: 14px; font-size: 14px; line-height: 1.5; }
+  .search-results.has-results { padding-right: 6px; }
+}
 </style>
 </head>
 <body>
@@ -249,6 +331,7 @@ header[tabindex="-1"]:focus{outline:none}
     <li><a href="index.html#creative-zones">Creative Zones</a></li>
     <li><a href="index.html#management-zones">Management &amp; Zones</a></li>
     <li><a href="index.html#more-installations">More Installations</a></li>
+    <li class="nav-item-search"><a class="nav-search-link" href="index.html#search" aria-label="Search the site"><svg class="nav-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.65" y1="16.65" x2="21" y2="21"></line></svg><span class="nav-search-text">Search</span></a></li>
   </ul>
 </nav>
 
@@ -264,6 +347,57 @@ header[tabindex="-1"]:focus{outline:none}
     <a href="#proposals" class="btn">EXPLORE DHANAK ↓</a>
   </div>
 </header>
+
+<section id="search" class="search-section" data-site-search-section aria-labelledby="search-title">
+  <div class="search-panel">
+    <div class="search-intro">
+      <h2 id="search-title">Search <span class="highlight">DHANAK</span></h2>
+      <p>Find installations, departments, zones, teams and students across DHANAK 2026–27.</p>
+    </div>
+    <form class="search-form" data-site-search-form role="search" novalidate>
+      <div class="search-field search-field-query">
+        <label class="search-label" for="site-search-query">Search the site</label>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.65" y1="16.65" x2="21" y2="21"></line></svg>
+          <input id="site-search-query" name="q" type="search" placeholder="Search names, teams, installations..." autocomplete="off" aria-label="Search installations, departments, zones, teams and students">
+        </div>
+      </div>
+      <div class="search-field">
+        <label class="search-label" for="site-search-category">Category</label>
+        <select id="site-search-category" name="category" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option value="Installations">Installations</option>
+          <option value="Subject Zones">Subject Zones</option>
+          <option value="Creative Zones">Creative Zones</option>
+          <option value="Management &amp; Zones">Management &amp; Zones</option>
+          <option value="More Installations">More Installations</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label class="search-label" for="site-search-class">Class</label>
+        <select id="site-search-class" name="class" aria-label="Filter by class">
+          <option value="">All classes</option>
+          <option value="Class 7th Daisy">Class 7th Daisy</option>
+          <option value="Class 9th Daisy">Class 9th Daisy</option>
+          <option value="Class 11th Humanities">Class 11th Humanities</option>
+        </select>
+      </div>
+      <div class="search-actions">
+        <button class="search-clear" type="button" data-search-clear aria-label="Clear search and filters">Clear</button>
+      </div>
+    </form>
+    <div class="search-view-row">
+      <div class="search-view-controls" role="group" aria-label="Search view">
+        <span class="search-view-label" id="search-view-label">View</span>
+        <button class="search-view-btn is-active" type="button" data-search-view="everything" aria-pressed="true" aria-controls="search-results">Everything</button>
+        <button class="search-view-btn" type="button" data-search-view="people" aria-pressed="false" aria-controls="search-results">Find a team or student</button>
+      </div>
+    </div>
+    <div id="search-results" class="search-results" data-search-results role="region" aria-label="Search results" aria-live="polite" aria-atomic="false">
+      <p class="search-empty">Search results will appear here as you type.</p>
+    </div>
+  </div>
+</section>
 <section id="about">
   <div class="section-title">
     <h2>Beyond The <span class="highlight">Stage</span></h2>
@@ -629,5 +763,6 @@ document.addEventListener("keydown", (event) => {
   });
 })();
 </script>
+<script src="site-search.js"></script>
 </body>
 </html>
