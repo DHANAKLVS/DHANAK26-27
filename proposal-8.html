@@ -178,7 +178,7 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 </style>
 </head>
 <body>
-<nav><a class="brand" href="index.html" aria-label="DHANAK 2026 home"><img class="brand-mark" src="images/dhanak-logo-126.webp" alt="DHANAK and Lotus Valley School logo" width="42" height="42" decoding="async"><div class="logo">Dhanak 2026</div></a><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu()">☰</button><ul id="navLinks"><li><a href="index.html#home">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#proposals">Installations</a></li><li><a href="index.html#subject-zones">Subject Zones</a></li><li><a href="index.html#management-zones">Management &amp; Zones</a></li></ul></nav>
+<nav><a class="brand" href="index.html" aria-label="DHANAK 2026 home"><img class="brand-mark" src="images/dhanak-logo-126.webp" alt="DHANAK and Lotus Valley School logo" width="42" height="42" decoding="async"><div class="logo">Dhanak 2026</div></a><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">☰</button><ul id="navLinks"><li><a href="index.html#home">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#proposals">Installations</a></li><li><a href="index.html#subject-zones">Subject Zones</a></li><li><a href="index.html#management-zones">Management &amp; Zones</a></li></ul></nav>
 <header class="page-hero"><img class="school-logo" src="images/logo.webp" alt="Lotus Valley School logo" width="657" height="467">
   <div class="tag">DHANAK 2026&#8211;27 &middot; ART &amp; CRAFT INSTALLATION</div><h1>From Confusion to Clarity to Enlightenment</h1><p>A installation exploring a journey from confusion to clarity and enlightenment. More details will be added later.</p></header>
 <section class="gallery-section" aria-labelledby="gallery-title">
@@ -280,9 +280,35 @@ document.addEventListener("click", (event) => {
   if (document.body.classList.contains("menu-open") && nav && !nav.contains(event.target)) setMenuOpen(false);
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
+  if (!document.body.classList.contains("menu-open")) return;
+  if (event.key === "Escape") {
     setMenuOpen(false);
     document.querySelector(".menu").focus();
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const menu = document.querySelector(".menu");
+  const links = Array.prototype.slice.call(document.querySelectorAll("#navLinks a")).filter(function (link) {
+    return link.getClientRects().length > 0 && window.getComputedStyle(link).visibility !== "hidden";
+  });
+  const controls = menu ? [menu].concat(links) : links;
+  if (!controls.length) return;
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  const active = document.activeElement;
+  if (controls.indexOf(active) === -1) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+    return;
+  }
+  if (event.shiftKey && active === first) {
+    event.preventDefault();
+    last.focus();
+    return;
+  }
+  if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
   }
 });
 </script>
