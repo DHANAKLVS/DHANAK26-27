@@ -247,9 +247,13 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 @media (prefers-reduced-motion: reduce) { .reveal-ready .reveal { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; animation: none !important; } .icon, .gallery-placeholder strong { animation: none !important; } }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
 @media (min-width: 1261px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
+.skip-link{position:fixed;top:-100px;left:16px;z-index:300;padding:10px 16px;border:1px solid #e6b84a;border-radius:10px;background:#fff6dc;color:#3b1a14;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+header[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <nav class="site-nav">
   <a class="brand" href="index.html" aria-label="DHANAK 2026 home"><img class="brand-mark" src="images/dhanak-logo-126.webp" alt="DHANAK and Lotus Valley School logo" width="42" height="42" decoding="async"><div class="logo">Dhanak 2026</div></a>
@@ -264,7 +268,7 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 </nav>
 
 
-<header class="page-hero">
+<header class="page-hero" id="main-content" tabindex="-1">
   <img class="school-logo" src="images/logo.webp" alt="Lotus Valley School logo" width="657" height="467">
   <div class="tag">DHANAK 2026–27 · MANAGEMENT AND ZONES</div>
   <h1>Art and Craft Area Management</h1>

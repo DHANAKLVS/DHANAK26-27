@@ -66,9 +66,13 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 .back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
 @media (min-width: 1261px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
 @media (max-width: 1260px) { nav ul a { display: flex; align-items: center; min-height: 44px; padding: 8px 0; } }
+.skip-link{position:fixed;top:-100px;left:16px;z-index:300;padding:10px 16px;border:1px solid #e6b84a;border-radius:10px;background:#fff6dc;color:#3b1a14;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+header[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <nav>
   <a class="brand" href="index.html" aria-label="DHANAK 2026 home"><img class="brand-mark" src="images/dhanak-logo-126.webp" alt="DHANAK logo" width="42" height="42" decoding="async"><div class="logo">Dhanak 2026</div></a>
   <button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">☰</button>
@@ -82,7 +86,7 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
     <li><a href="index.html#more-installations">More Installations</a></li>
   </ul>
 </nav>
-<header class="page-hero">
+<header class="page-hero" id="main-content" tabindex="-1">
   <img class="school-logo" src="images/logo.webp" alt="Lotus Valley School logo" width="657" height="467">
   <div class="tag">DHANAK 2026–27 · ART &amp; CRAFT INSTALLATION</div>
   <h1>The Game of Dharma</h1>
