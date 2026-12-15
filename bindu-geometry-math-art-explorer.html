@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bindu &amp; Geometry — Class 11 CBSE Math Art Explorer</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & RESET (Zero External Dependencies)
+       ========================================================= */
+    :root {
+      --bg-app: #0f1117;
+      --bg-panel: #161922;
+      --bg-panel-alt: #1d212d;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(217, 167, 62, 0.35);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-gold: #e5b352;
+      --accent-cyan: #38bdf8;
+      --accent-amber: #fbbf24;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       LAYOUT SHELL
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 14px 18px 20px;
+      gap: 14px;
+    }
+
+    /* Top Header & Controls Toolbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: radial-gradient(circle at center, #141414 0%, #141414 36%, #e84a27 37%, #e84a27 68%, #f69a22 69%, #f69a22 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.03em;
+    }
+
+    /* Segmented View Mode Buttons */
+    .mode-group {
+      display: inline-flex;
+      background: #0c0e14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #273046, #1d2436);
+      color: var(--accent-gold);
+      box-shadow: inset 0 0 0 1px var(--border-gold);
+    }
+
+    /* Right Utility Actions */
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-util {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-util:hover {
+      border-color: var(--border-gold);
+      color: var(--accent-gold);
+    }
+
+    .btn-util.active-toggle {
+      background: rgba(229, 179, 82, 0.14);
+      border-color: var(--border-gold);
+      color: var(--accent-gold);
+    }
+
+    /* =========================================================
+       MAIN WORKSPACE (CANVAS + INSPECTOR)
+       ========================================================= */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 16px;
+      flex: 1;
+      align-items: start;
+    }
+
+    /* Canvas Stage Card */
+    .stage-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 6.2 / 4.2;
+      background: #090b10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas#artCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .coord-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15, 17, 23, 0.86);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .coord-pill span {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* Animation Controls Bar */
+    .anim-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #11141c;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+
+    .play-btn {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #e5b352, #c98a2b);
+      color: #111318;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      min-width: 92px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .play-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .play-btn:active {
+      transform: scale(0.97);
+    }
+
+    .slider-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .slider-label strong {
+      color: var(--accent-gold);
+      font-family: var(--font-mono);
+    }
+
+    input[type="range"].t-slider {
+      flex: 1;
+      min-width: 140px;
+      accent-color: var(--accent-gold);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .hint-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       MATH INSPECTOR SIDEBAR
+       ========================================================= */
+    .inspector-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+      gap: 8px;
+    }
+
+    .inspector-eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .lock-badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .lock-badge.locked {
+      background: rgba(229, 179, 82, 0.16);
+      color: var(--accent-gold);
+      border-color: var(--border-gold);
+    }
+
+    .tile-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .tile-coords {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      margin-top: 2px;
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .section-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .eq-box {
+      background: #0c0f16;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-x: auto;
+    }
+
+    .eq-line {
+      padding-left: 8px;
+      border-left: 2px solid var(--accent-gold);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .viva-box {
+      background: rgba(229, 179, 82, 0.07);
+      border: 1px solid rgba(229, 179, 82, 0.22);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      line-height: 1.55;
+    }
+
+    .inspector-footer {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+    }
+
+    /* Toast Notification (Replaces alert) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e2433;
+      color: var(--accent-gold);
+      border: 1px solid var(--border-gold);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .inspector-card {
+        order: 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 10px;
+      }
+      .topbar {
+        padding: 10px 12px;
+      }
+      .mode-btn {
+        font-size: 0.76rem;
+        padding: 6px 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- TOP TOOLBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">S. H. Raza — Bindu Geometry Explorer</div>
+          <div class="brand-sub">Class 11 CBSE Mathematics • 6×4 Cartesian Plane</div>
+        </div>
+      </div>
+
+      <!-- Segmented View Modes -->
+      <nav class="mode-group" aria-label="View Modes">
+        <button class="mode-btn active" data-mode="art">Art View</button>
+        <button class="mode-btn" data-mode="grid">Coordinate Grid</button>
+        <button class="mode-btn" data-mode="blueprint">X-Ray Blueprint</button>
+        <button class="mode-btn" data-mode="lens">X-Ray Lens</button>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="utility-group">
+        <button class="btn-util active-toggle" id="btnTexture" title="Toggle subtle linen & acrylic canvas texture">
+          Canvas Texture: ON
+        </button>
+        <button class="btn-util active-toggle" id="btnSeams" title="Toggle subtle tile seam lines">
+          Tile Seams: ON
+        </button>
+        <button class="btn-util" id="btnDownload" title="Export high-resolution 2400x1650 PNG">
+          Download PNG
+        </button>
+        <button class="btn-util" id="btnFullscreen" title="Toggle Fullscreen">
+          Fullscreen
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: CANVAS & ANIMATION BAR -->
+      <section class="stage-card">
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="artCanvas"></canvas>
+          <div class="coord-pill" id="coordPill">
+            Cursor: <span>(3.00, 2.00)</span>
+          </div>
+        </div>
+
+        <div class="anim-bar">
+          <button class="play-btn" id="btnPlay">▶ Play</button>
+          <label class="slider-label" for="tSlider">
+            Growth Parameter <strong>t = <span id="tValue">1.00</span></strong>
+          </label>
+          <input type="range" id="tSlider" class="t-slider" min="0" max="1" step="0.005" value="1" />
+          <span class="hint-text">Click any tile to lock/unlock inspector</span>
+        </div>
+      </section>
+
+      <!-- RIGHT: CLASS 11 MATH INSPECTOR -->
+      <aside class="inspector-card" aria-live="polite">
+        <div class="inspector-header">
+          <span class="inspector-eyebrow">Tile Math Inspector</span>
+          <button class="lock-badge" id="lockBadge" title="Click to unlock tile selection">Hover Mode</button>
+        </div>
+
+        <div>
+          <h2 class="tile-title" id="inspTitle">Central Bindu Sanctum</h2>
+          <div class="tile-coords" id="inspCoords">Center 2×2 Block | x ∈ [2, 4], y ∈ [1, 3]</div>
+        </div>
+
+        <div class="chapter-badge" id="inspChapter">NCERT Ch. 2 &amp; 6: Modulus &amp; Inequalities</div>
+
+        <div>
+          <div class="section-label">Equations &amp; Inequalities</div>
+          <div class="eq-box" id="inspEquations"></div>
+        </div>
+
+        <div>
+          <div class="section-label">Viva Explanation</div>
+          <div class="viva-box" id="inspViva"></div>
+        </div>
+
+        <div class="inspector-footer">
+          Tip: Switch to <strong>X-Ray Lens</strong> and glide your cursor over the painting to inspect the live wireframe equations beneath the pigment.
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. APPLICATION STATE
+         ========================================================= */
+      const state = {
+        mode: "art",          // 'art' | 'grid' | 'blueprint' | 'lens'
+        t: 1.0,               // Growth parameter in [0, 1]
+        isPlaying: false,
+        playDir: 1,
+        textureOn: true,
+        seamsOn: true,
+        hoveredTileKey: "center",
+        lockedTileKey: null,
+        mouse: { active: false, px: 0, py: 0, x: 3.0, y: 2.0 },
+        lastFrameTime: 0
+      };
+
+      /* =========================================================
+         2. DOM ELEMENTS
+         ========================================================= */
+      const canvas = document.getElementById("artCanvas");
+      const ctx = canvas.getContext("2d");
+      const wrapper = document.getElementById("canvasWrapper");
+      const coordPill = document.getElementById("coordPill");
+      const tSlider = document.getElementById("tSlider");
+      const tValue = document.getElementById("tValue");
+      const btnPlay = document.getElementById("btnPlay");
+      const btnTexture = document.getElementById("btnTexture");
+      const btnSeams = document.getElementById("btnSeams");
+      const btnDownload = document.getElementById("btnDownload");
+      const btnFullscreen = document.getElementById("btnFullscreen");
+      const modeButtons = document.querySelectorAll(".mode-btn");
+      const lockBadge = document.getElementById("lockBadge");
+      const inspTitle = document.getElementById("inspTitle");
+      const inspCoords = document.getElementById("inspCoords");
+      const inspChapter = document.getElementById("inspChapter");
+      const inspEquations = document.getElementById("inspEquations");
+      const inspViva = document.getElementById("inspViva");
+      const toastEl = document.getElementById("toast");
+
+      /* =========================================================
+         3. CLASS 11 CBSE TILE METADATA DICTIONARY
+         ========================================================= */
+      const TILE_INFO = {
+        "center": {
+          title: "Central Bindu Sanctum (2×2)",
+          coords: "Center Block | x ∈ [2, 4], y ∈ [1, 3]",
+          chapter: "NCERT Ch. 2 & 6: Modulus & Linear Inequalities",
+          equations: [
+            "Center: (h, k) = (3, 2)",
+            "max(|x − 3|, |y − 2|) ≤ a·t",
+            "a ∈ {1.00, 0.89, 0.79, 0.69, 0.59, 0.50, 0.42, 0.34}"
+          ],
+          viva: "Eight concentric squares are generated using the infinity-norm inequality max(|x − 3|, |y − 2|) ≤ a. Decreasing the half-side 'a' nests each layer from charcoal-navy through crimson and orange to the warm cream square around (3, 2)."
+        },
+        "0,3": {
+          title: "Concentric Diamonds (Rhombuses)",
+          coords: "Tile (0, 3) | x ∈ [0, 1], y ∈ [3, 4]",
+          chapter: "NCERT Ch. 2: Functions (Modulus Function)",
+          equations: [
+            "Center: (0.5, 3.5)",
+            "|x − 0.5| + |y − 3.5| ≤ r·t",
+            "r ∈ {0.50, 0.42, 0.34, 0.24, 0.13}"
+          ],
+          viva: "A diamond rotated by 45° is the graph of the taxicab modulus inequality |x − h| + |y − k| ≤ r. Its four boundary edges have slopes +1 and −1, shrinking inward toward the compact black Bindu center."
+        },
+        "1,3": {
+          title: "Four-Quadrant Diagonal Split",
+          coords: "Tile (1, 3) | x ∈ [1, 2], y ∈ [3, 4]",
+          chapter: "NCERT Ch. 9: Straight Lines",
+          equations: [
+            "Diagonal 1 (m = +1): y − 3.5 = +(x − 1.5)",
+            "Diagonal 2 (m = −1): y − 3.5 = −(x − 1.5)",
+            "Intersection Point: (1.5, 3.5)"
+          ],
+          viva: "Two perpendicular diagonals with slopes m₁ = +1 and m₂ = −1 (so m₁·m₂ = −1) divide the unit square into four congruent right isosceles triangles meeting at (1.5, 3.5)."
+        },
+        "2,3": {
+          title: "Crimson Concentric Circles",
+          coords: "Tile (2, 3) | x ∈ [2, 3], y ∈ [3, 4]",
+          chapter: "NCERT Ch. 10: Conic Sections (Circles)",
+          equations: [
+            "(x − 2.5)² + (y − 3.5)² ≤ (r·t)²",
+            "r ∈ {0.495, 0.43, 0.355}",
+            "Domain: 2 ≤ x ≤ 3, 3 ≤ y ≤ 4"
+          ],
+          viva: "Using the standard circle equation (x − h)² + (y − k)² = r², three concentric circles share the center (2.5, 3.5). Because they share (h, k), only the radius r changes, with the outer ring nearly tangent to the unit square."
+        },
+        "3,3": {
+          title: "Dual Touching Semicircles",
+          coords: "Tile (3, 3) | x ∈ [3, 4], y ∈ [3, 4]",
+          chapter: "NCERT Ch. 10: Circles & Domain Restrictions",
+          equations: [
+            "Background Split: y = 3.5 (Blue Above | Olive Below)",
+            "Left: (x − 3)² + (y − 3.5)² ≤ (0.5t)², x ≥ 3",
+            "Right: (x − 4)² + (y − 3.5)² ≤ (0.5t)², x ≤ 4"
+          ],
+          viva: "Two semicircles of radius 0.5 centered on opposite edges (3, 3.5) and (4, 3.5) sit over a horizontal split at y = 3.5. Since the distance between centers equals r₁ + r₂ = 1, they touch externally at (3.5, 3.5)."
+        },
+        "4,3": {
+          title: "Diagonal Asymmetric Tri-Split",
+          coords: "Tile (4, 3) | x ∈ [4, 5], y ∈ [3, 4]",
+          chapter: "NCERT Ch. 6 & 9: Linear Inequalities",
+          equations: [
+            "Main Diagonal: x + y = 8",
+            "Black Triangle: x + y ≥ 8",
+            "Half-Diagonal: y − x = −1 (for x ≤ 4.5)"
+          ],
+          viva: "The line x + y = 8 splits the square diagonally into two halves. The lower-left half is further bisected by the perpendicular segment y − x = −1 to create the ochre and maroon regions."
+        },
+        "5,3": {
+          title: "Reflected Diagonal Tri-Split",
+          coords: "Tile (5, 3) | x ∈ [5, 6], y ∈ [3, 4]",
+          chapter: "NCERT Ch. 9: Straight Lines (Slope-Intercept)",
+          equations: [
+            "Main Diagonal: y = x − 2",
+            "Navy Triangle: y ≥ x − 2",
+            "Half-Diagonal: x + y = 9 (for x ≥ 5.5)"
+          ],
+          viva: "This tile is a horizontal reflection of Tile (4, 3). The line y = x − 2 forms the upper-left navy triangle, while the perpendicular ray x + y = 9 separates the olive and dark brown triangles."
+        },
+        "0,2": {
+          title: "Bindu Over 7-Stripe Triangle",
+          coords: "Tile (0, 2) | x ∈ [0, 1], y ∈ [2, 3]",
+          chapter: "NCERT Ch. 9 & 10: Circles & Piecewise Lines",
+          equations: [
+            "Circle: (x − 0.5)² + (y − 2.75)² ≤ (0.22t)²",
+            "7 Stripes: y = 2.0 + (0.5/7)k (k = 0..7)",
+            "Triangle (t = 1): y ≥ |x − 0.5| + 2.0, y ≤ 2.5"
+          ],
+          viva: "The upper half holds a crimson circle of radius 0.22 centered at (0.5, 2.75) on navy. The lower half overlays a white-outlined black downward modulus triangle y ≥ |x − 0.5| + 2.0 across seven parallel horizontal stripes."
+        },
+        "1,2": {
+          title: "Sunset Parallel Banding",
+          coords: "Tile (1, 2) | x ∈ [1, 2], y ∈ [2, 3]",
+          chapter: "NCERT Ch. 9: Parallel Straight Lines",
+          equations: [
+            "y = 2 + k/5, for k ∈ {0, 1, 2, 3, 4, 5}",
+            "Slope of every boundary: m = 0",
+            "Band height: Δy = 0.20 units (5 equal strips)"
+          ],
+          viva: "Five congruent horizontal strips are bounded by parallel lines of slope m = 0. Dividing the unit interval [2, 3] into 5 equal sub-intervals creates a smooth vertical sunset colour progression."
+        },
+        "4,2": {
+          title: "Inscribed Rhombus & 4-Corner Split",
+          coords: "Tile (4, 2) | x ∈ [4, 5], y ∈ [2, 3]",
+          chapter: "NCERT Ch. 2 & 6: Modulus & Linear Inequalities",
+          equations: [
+            "Diamond: |x − 4.5| + |y − 2.5| ≤ 0.5·t",
+            "Outer Corners: |x − 4.5| + |y − 2.5| > 0.5",
+            "Area of Diamond = ½ × d₁ × d₂ = 0.5 sq. units"
+          ],
+          viva: "Connecting the four midpoints of the unit square produces a rhombus described by |x − 4.5| + |y − 2.5| ≤ 0.5, leaving four distinct corner triangles in navy, olive, and slate blue."
+        },
+        "0,1": {
+          title: "Solar Concentric Circles",
+          coords: "Tile (0, 1) | x ∈ [0, 1], y ∈ [1, 2]",
+          chapter: "NCERT Ch. 10: Conic Sections (Circles)",
+          equations: [
+            "(x − 0.5)² + (y − 1.5)² ≤ (r·t)²",
+            "r ∈ {0.465, 0.39, 0.305, 0.21}",
+            "Background: 0 ≤ x ≤ 1, 1 ≤ y ≤ 2"
+          ],
+          viva: "Four concentric circles centered at (0.5, 1.5) transition from fiery orange to bright yellow. In coordinate geometry, concentric circles always share the same linear coefficients (−2h, −2k) in their general equation."
+        },
+        "1,1": {
+          title: "Stacked Triangles & Perpendicular Corner Splits",
+          coords: "Tile (1, 1) | x ∈ [1, 2], y ∈ [1, 2]",
+          chapter: "NCERT Ch. 9 & 2: Perpendicular Lines & Modulus",
+          equations: [
+            "Upper V: |x − 1.5| + 1.5 ≤ y ≤ 2.0",
+            "Lower V: |x − 1.5| + 1.0 ≤ y ≤ 1.5",
+            "Corner Bisectors: y − 1 = (x − 1) & y − 1 = −(x − 2) (1 ≤ y ≤ 1.25)"
+          ],
+          viva: "Two downward triangles (navy over olive) sit along y = 2 and y = 1.5. In the lower half, perpendicular rays from (1, 1) and (2, 1) (m₁·m₂ = −1) split the left corner into slate/navy and the right corner into dark moss/burgundy."
+        },
+        "4,1": {
+          title: "Four Stacked Bands & Progressive V-Triangles",
+          coords: "Tile (4, 1) | x ∈ [4, 5], y ∈ [1, 2]",
+          chapter: "NCERT Ch. 2 & 6: Piecewise Linear & Modulus",
+          equations: [
+            "4 Equal Strips: y = 1 + 0.25k (k = 0..4)",
+            "Top 3 V-Triangles: yₖ − hₖ·t + (hₖ/wₖ)|x − 4.5| ≤ y ≤ yₖ",
+            "  yₖ ∈ {2.00, 1.75, 1.50}, wₖ ∈ {0.13, 0.26, 0.38}, hₖ ∈ {0.10, 0.14, 0.19}",
+            "Base Corners: y ≤ 1 + 0.32t(4.5 − x) [L] | y ≤ 1 + 0.48t(x − 4.5) [R]"
+          ],
+          viva: "Four flush horizontal bands (charcoal, burgundy, golden ochre, and black) step down the tile. The top three hold progressively wider symmetric V-triangles, while the black base strip exposes two asymmetric corner triangles—warm cream (slope −0.32) on the left and cobalt (slope +0.48) on the right."
+        },
+        "5,2": {
+          title: "Vertical Bindu Totem (Upper)",
+          coords: "Tile (5, 2) | x ∈ [5, 6], y ∈ [2, 3]",
+          chapter: "NCERT Ch. 10: Translated Circles",
+          equations: [
+            "5 Bands: y ∈ [2 + 0.2k, 2 + 0.2(k+1)], k ∈ {0..4}",
+            "Circles: (x − 5.5)² + (y − yₖ)² ≤ (0.145t)²",
+            "Centers yₖ ∈ {2.00, 2.40, 2.80} (straddling seams)"
+          ],
+          viva: "Five equal horizontal bands of height 0.20 are spanned by circles of radius 0.145 centered along x = 5.5 at y = 2.0, 2.4, and 2.8, forming an arithmetic progression with common difference d = 0.40."
+        },
+        "5,1": {
+          title: "Vertical Bindu Totem (Lower)",
+          coords: "Tile (5, 1) | x ∈ [5, 6], y ∈ [1, 2]",
+          chapter: "NCERT Ch. 10: Translated Circles",
+          equations: [
+            "5 Bands: y ∈ [1 + 0.2k, 1 + 0.2(k+1)], k ∈ {0..4}",
+            "Circles: (x − 5.5)² + (y − yₖ)² ≤ (0.145t)²",
+            "Centers yₖ ∈ {1.20, 1.60, 2.00} (straddling seams)"
+          ],
+          viva: "Continuing the 10-band totem from Tile (5, 2), five darker bands align their circle centers along x = 5.5. Together, Column 6 showcases 5 collinear Bindus spaced equally by 0.40 units."
+        },
+        "0,0": {
+          title: "Diagonally Bisected Bindu",
+          coords: "Tile (0, 0) | x ∈ [0, 1], y ∈ [0, 1]",
+          chapter: "NCERT Ch. 9 & 10: Line-Circle Intersection",
+          equations: [
+            "Bisecting Line: x + y = 1 (slope m = −1)",
+            "Circle: (x − 0.5)² + (y − 0.5)² ≤ (0.38t)²",
+            "Upper-Right: x + y ≥ 1 | Lower-Left: x + y ≤ 1"
+          ],
+          viva: "The diagonal line x + y = 1 passes straight through the circle's center (0.5, 0.5), acting as a diameter that splits both the square and the circle into complementary half-planes."
+        },
+        "1,0": {
+          title: "Earth & Night Triangles with Corner Splits",
+          coords: "Tile (1, 0) | x ∈ [1, 2], y ∈ [0, 1]",
+          chapter: "NCERT Ch. 9 & 6: Perpendicular Lines & Inequalities",
+          equations: [
+            "Upper V: |x − 1.5| + 0.5 ≤ y ≤ 1.0",
+            "Lower V: |x − 1.5| ≤ y ≤ 0.5",
+            "Corner Bisectors: y = x − 1 & y = 2 − x (y ≤ 0.25)"
+          ],
+          viva: "Echoing Tile (1, 1) shifted downward by 1 unit, this tile nests dark brown and black downward triangles while bisecting both lower corners orthogonally at (1.25, 0.25) and (1.75, 0.25)."
+        },
+        "2,0": {
+          title: "Dual Complementary Bindus",
+          coords: "Tile (2, 0) | x ∈ [2, 3], y ∈ [0, 1]",
+          chapter: "NCERT Ch. 10: Circles & Reflection Symmetry",
+          equations: [
+            "Axis of Symmetry: x = 2.5",
+            "Left Circle: (x − 2.275)² + (y − 0.5)² ≤ (0.225t)²",
+            "Right Circle: (x − 2.725)² + (y − 0.5)² ≤ (0.225t)²"
+          ],
+          viva: "The vertical line x = 2.5 splits the tile into indigo-navy and warm parchment-tan halves. Two equal circles of radius 0.225 are mirror reflections across x = 2.5 and touch externally at (2.5, 0.5)."
+        },
+        "3,0": {
+          title: "Dual Nested V-Pyramids (Top & Bottom)",
+          coords: "Tile (3, 0) | x ∈ [3, 4], y ∈ [0, 1]",
+          chapter: "NCERT Ch. 9 & 2: Similar Triangles & Modulus",
+          equations: [
+            "Diagonals: y − 0.5 = ±(x − 3.5) (Vermilion L | Navy R)",
+            "Top 5 V-Layers: 1 − s·t + |x − 3.5| ≤ y ≤ 1",
+            "  s_top ∈ {0.50, 0.45, 0.39, 0.33, 0.21}",
+            "Bottom 4 Pyramids: 0 ≤ y ≤ s·t − |x − 3.5|",
+            "  s_bot ∈ {0.50, 0.40, 0.30, 0.21}"
+          ],
+          viva: "Both the upper and lower quadrants contain families of nested similar triangles formed by modulus inequalities. Reflecting y = |x − 3.5| vertically creates the 5 downward V-layers on top and 4 upward pyramids below."
+        },
+        "4,0": {
+          title: "Great Black Bindu on 4-Quadrant Field",
+          coords: "Tile (4, 0) | x ∈ [4, 5], y ∈ [0, 1]",
+          chapter: "NCERT Ch. 10: Standard Equation of a Circle",
+          equations: [
+            "Quadrant Axes: x = 4.5 & y = 0.5",
+            "  Left: Gold (TL) / Muted Greenish-Ochre (BL)",
+            "  Right: Crimson Red (TR) / Pale Sage Green (BR)",
+            "Bindu Circle: (x − 4.5)² + (y − 0.5)² ≤ (0.465t)²"
+          ],
+          viva: "The perpendicular lines x = 4.5 and y = 0.5 divide the square into four distinct colour quadrants—gold, muted greenish-ochre, crimson red, and pale sage green—framing the bold black Bindu circle of radius 0.465 centered at (4.5, 0.5)."
+        },
+        "5,0": {
+          title: "Bindu Over 5 Nested V-Wedges",
+          coords: "Tile (5, 0) | x ∈ [5, 6], y ∈ [0, 1]",
+          chapter: "NCERT Ch. 2 & 10: Circles & Nested Modulus",
+          equations: [
+            "Top Circle: (x − 5.5)² + (y − 0.75)² ≤ (0.23t)²",
+            "Bottom Base Split: Cobalt (x ≤ 5.5) | Maroon (x ≥ 5.5)",
+            "5 Wedges: 0.5 − s·t + |x − 5.5| ≤ y ≤ 0.5",
+            "  s ∈ {0.47, 0.39, 0.31, 0.22, 0.12}"
+          ],
+          viva: "The top half frames a bright orange circle on crimson at (5.5, 0.75), while the bottom half splits vertically into cobalt blue and deep burgundy behind five nested inverted modulus triangles along y = 0.5."
+        }
+      };
+
+      /* =========================================================
+         4. PROCEDURAL CANVAS TEXTURE (OFFSCREEN)
+         ========================================================= */
+      let textureCanvas = null;
+      let texturePattern = null;
+
+      function createCanvasTexture() {
+        const tex = document.createElement("canvas");
+        tex.width = 180;
+        tex.height = 180;
+        const tctx = tex.getContext("2d");
+
+        // Subtle linen weave lines
+        tctx.strokeStyle = "rgba(255, 250, 240, 0.09)";
+        tctx.lineWidth = 1;
+        for (let i = 0; i < 180; i += 4) {
+          tctx.beginPath();
+          tctx.moveTo(i, 0);
+          tctx.lineTo(i, 180);
+          tctx.stroke();
+
+          tctx.beginPath();
+          tctx.moveTo(0, i);
+          tctx.lineTo(180, i);
+          tctx.stroke();
+        }
+
+        // Fine acrylic pigment grain & warm brushstrokes
+        const imgData = tctx.getImageData(0, 0, 180, 180);
+        const data = imgData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const grain = (Math.random() - 0.5) * 52;
+          data[i] = Math.max(0, Math.min(255, 132 + grain));
+          data[i + 1] = Math.max(0, Math.min(255, 128 + grain));
+          data[i + 2] = Math.max(0, Math.min(255, 120 + grain));
+          data[i + 3] = 32; // Richer hand-painted acrylic grain
+        }
+        tctx.putImageData(imgData, 0, 0);
+        textureCanvas = tex;
+        return ctx.createPattern(tex, "repeat");
+      }
+
+      /* =========================================================
+         5. COORDINATE SYSTEM HELPERS
+         ========================================================= */
+      // Art & Lens modes terminate flush at the 0.10-unit painted border (no black frame);
+      // Grid & Blueprint modes add a slim margin for axis labels 0..6 and 1..4.
+      function getWorldBounds(appMode) {
+        if (appMode === "grid" || appMode === "blueprint") {
+          return { minX: -0.32, maxX: 6.20, minY: -0.32, maxY: 4.20 };
+        }
+        return { minX: -0.10, maxX: 6.10, minY: -0.10, maxY: 4.10 };
+      }
+
+      function getTransform(width, height, appMode = state.mode) {
+        const bounds = getWorldBounds(appMode);
+        const worldW = bounds.maxX - bounds.minX;
+        const worldH = bounds.maxY - bounds.minY;
+        const scale = Math.min(width / worldW, height / worldH);
+        const offsetX = (width - worldW * scale) / 2 - bounds.minX * scale;
+        const offsetY = (height - worldH * scale) / 2 + bounds.maxY * scale;
+
+        return {
+          scale,
+          toPxX: (x) => offsetX + x * scale,
+          toPxY: (y) => offsetY - y * scale,
+          toWorldX: (px) => (px - offsetX) / scale,
+          toWorldY: (py) => (offsetY - py) / scale
+        };
+      }
+
+      /* =========================================================
+         6. CORE GEOMETRY RENDERER (SUPPORTS ART & BLUEPRINT)
+         ========================================================= */
+      function drawArtwork(targetCtx, width, height, renderMode, t, showTexture, showSeams, appMode = state.mode) {
+        const tf = getTransform(width, height, appMode);
+        const isBP = renderMode === "blueprint";
+
+        // Helper primitives that automatically adapt to Art vs Blueprint mode
+        function fillRect(x, y, w, h, color, bpStroke = "#38bdf8") {
+          const px = tf.toPxX(x);
+          const py = tf.toPxY(y + h);
+          const pw = w * tf.scale;
+          const ph = h * tf.scale;
+          if (!isBP) {
+            targetCtx.fillStyle = color;
+            targetCtx.fillRect(px, py, pw + 0.4, ph + 0.4);
+          } else {
+            targetCtx.strokeStyle = bpStroke;
+            targetCtx.lineWidth = 1.1;
+            targetCtx.strokeRect(px, py, pw, ph);
+          }
+        }
+
+        function fillPoly(pts, color, bpStroke = "#38bdf8", centerPt = null) {
+          if (!pts.length) return;
+          targetCtx.beginPath();
+          targetCtx.moveTo(tf.toPxX(pts[0][0]), tf.toPxY(pts[0][1]));
+          for (let i = 1; i < pts.length; i++) {
+            targetCtx.lineTo(tf.toPxX(pts[i][0]), tf.toPxY(pts[i][1]));
+          }
+          targetCtx.closePath();
+          if (!isBP) {
+            targetCtx.fillStyle = color;
+            targetCtx.fill();
+          } else {
+            targetCtx.strokeStyle = bpStroke;
+            targetCtx.lineWidth = 1.15;
+            targetCtx.stroke();
+            if (centerPt) drawCenterDot(centerPt[0], centerPt[1]);
+          }
+        }
+
+        function fillCircle(cx, cy, r, color, bpStroke = "#fbbf24") {
+          const rad = Math.max(0.001, r * t) * tf.scale;
+          const px = tf.toPxX(cx);
+          const py = tf.toPxY(cy);
+          targetCtx.beginPath();
+          targetCtx.arc(px, py, rad, 0, Math.PI * 2);
+          if (!isBP) {
+            targetCtx.fillStyle = color;
+            targetCtx.fill();
+          } else {
+            targetCtx.strokeStyle = bpStroke;
+            targetCtx.lineWidth = 1.25;
+            targetCtx.stroke();
+            drawCenterDot(cx, cy);
+          }
+        }
+
+        function fillWedge(cx, cy, r, startDeg, endDeg, color, bpStroke = "#fbbf24") {
+          const rad = Math.max(0.001, r * t) * tf.scale;
+          const px = tf.toPxX(cx);
+          const py = tf.toPxY(cy);
+          // Canvas angles go clockwise; negate mathematical CCW degrees
+          const a1 = (-endDeg * Math.PI) / 180;
+          const a2 = (-startDeg * Math.PI) / 180;
+          targetCtx.beginPath();
+          targetCtx.moveTo(px, py);
+          targetCtx.arc(px, py, rad, a1, a2);
+          targetCtx.closePath();
+          if (!isBP) {
+            targetCtx.fillStyle = color;
+            targetCtx.fill();
+          } else {
+            targetCtx.strokeStyle = bpStroke;
+            targetCtx.lineWidth = 1.25;
+            targetCtx.stroke();
+            drawCenterDot(cx, cy);
+          }
+        }
+
+        function fillDiamond(cx, cy, r, color) {
+          const s = r * t;
+          fillPoly(
+            [[cx, cy + s], [cx + s, cy], [cx, cy - s], [cx - s, cy]],
+            color,
+            "#fbbf24",
+            [cx, cy]
+          );
+        }
+
+        function drawCenterDot(cx, cy) {
+          if (!isBP) return;
+          targetCtx.fillStyle = "#fbbf24";
+          targetCtx.beginPath();
+          targetCtx.arc(tf.toPxX(cx), tf.toPxY(cy), 2.6, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+
+        // Helper to scale polygon vertices smoothly toward a center point by growth parameter t
+        function scaledPoly(pts, cx, cy) {
+          return pts.map(([x, y]) => [
+            cx + (x - cx) * t,
+            cy + (y - cy) * t
+          ]);
+        }
+
+        // Helper for subtle pale diagonal/triangle seams in Art Mode
+        function drawPaleSeam(x1, y1, x2, y2, alpha = 0.45) {
+          if (isBP || !showSeams) return;
+          targetCtx.save();
+          targetCtx.strokeStyle = `rgba(232, 222, 200, ${alpha})`;
+          targetCtx.lineWidth = 1;
+          targetCtx.beginPath();
+          targetCtx.moveTo(tf.toPxX(x1), tf.toPxY(y1));
+          targetCtx.lineTo(tf.toPxX(x2), tf.toPxY(y2));
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        // --- BACKGROUND ---
+        targetCtx.fillStyle = isBP ? "#061121" : "#090b10";
+        targetCtx.fillRect(0, 0, width, height);
+
+        // --- OUTER 4-COLOR BORDER (0.10 units) ---
+        const b = 0.10;
+        if (!isBP) {
+          fillRect(-b, 2.0, 3.0 + b, 2.0 + b, "#464C2C");  // Top-left deep olive
+          fillRect(3.0, 2.0, 3.0 + b, 2.0 + b, "#D11B24"); // Top-right rich crimson red
+          fillRect(-b, -b, 3.0 + b, 2.0 + b, "#849D6E");   // Bottom-left sage green
+          fillRect(3.0, -b, 3.0 + b, 2.0 + b, "#CF9432");  // Bottom-right golden ochre
+        } else {
+          fillRect(-b, -b, 6 + 2 * b, 4 + 2 * b, "", "rgba(56, 189, 248, 0.35)");
+        }
+
+        // =========================================================
+        // ROW 3 (TOP ROW: y in [3, 4])
+        // =========================================================
+        // Tile (0, 3): Concentric Diamonds (compact inner black diamond)
+        fillRect(0, 3, 1, 1, "#EC441D");
+        [
+          [0.50, "#F6931D"],
+          [0.42, "#EF5A20"],
+          [0.34, "#E22924"],
+          [0.24, "#A61922"],
+          [0.13, "#0C0D0F"]
+        ].forEach(([r, c]) => fillDiamond(0.5, 3.5, r, c));
+
+        // Tile (1, 3): 4 Triangles meeting at (1.5, 3.5)
+        fillRect(1, 3, 1, 1, "#1B365E");
+        fillPoly(scaledPoly([[1, 3], [1, 4], [1.5, 3.5]], 1.5, 3.5), "#4B699E", "#38bdf8", [1.5, 3.5]);
+        fillPoly(scaledPoly([[1, 4], [2, 4], [1.5, 3.5]], 1.5, 3.5), "#EC4920");
+        fillPoly(scaledPoly([[2, 4], [2, 3], [1.5, 3.5]], 1.5, 3.5), "#1B365E");
+        fillPoly(scaledPoly([[1, 3], [2, 3], [1.5, 3.5]], 1.5, 3.5), "#515C34");
+        drawPaleSeam(1, 3, 2, 4, 0.45);
+        drawPaleSeam(1, 4, 2, 3, 0.45);
+
+        // Tile (2, 3): Concentric Red/Orange Circles (larger outer ring nearly touching edges)
+        fillRect(2, 3, 1, 1, "#F79E15");
+        if (!isBP && showTexture) {
+          // Subtle warm reddish-orange painterly wash in the top-left corner behind the circles
+          const gx = tf.toPxX(2.0);
+          const gy = tf.toPxY(4.0);
+          const g23 = targetCtx.createRadialGradient(gx, gy, 0, gx, gy, 0.62 * tf.scale);
+          g23.addColorStop(0, "rgba(220, 56, 20, 0.34)");
+          g23.addColorStop(0.55, "rgba(225, 72, 24, 0.14)");
+          g23.addColorStop(1, "rgba(225, 72, 24, 0)");
+          targetCtx.fillStyle = g23;
+          targetCtx.fillRect(tf.toPxX(2), tf.toPxY(4), tf.scale, tf.scale);
+        }
+        [
+          [0.495, "#F27918"],
+          [0.43, "#EC4C1E"],
+          [0.355, "#DC1C24"]
+        ].forEach(([r, c]) => fillCircle(2.5, 3.5, r, c));
+
+        // Tile (3, 3): Dual Touching Semicircles
+        fillRect(3, 3.5, 1, 0.5, "#3E5B8E");
+        fillRect(3, 3.0, 1, 0.5, "#4B5D36");
+        fillWedge(3.0, 3.5, 0.50, -90, 90, "#1A3054");
+        fillWedge(4.0, 3.5, 0.50, 90, 270, "#F57A1A");
+
+        // Tile (4, 3): Diagonal Black, Ochre & Maroon Triangles
+        fillRect(4, 3, 1, 1, "#5E2C2E");
+        fillPoly(scaledPoly([[4, 4], [5, 4], [5, 3]], 4.5, 3.5), "#0D0E10", "#38bdf8", [4.5, 3.5]);
+        fillPoly(scaledPoly([[4, 4], [4, 3], [4.5, 3.5]], 4.5, 3.5), "#DAA042");
+        fillPoly(scaledPoly([[4, 3], [5, 3], [4.5, 3.5]], 4.5, 3.5), "#5E2C2E");
+        drawPaleSeam(4, 4, 5, 3, 0.4);
+        drawPaleSeam(4, 3, 4.5, 3.5, 0.4);
+
+        // Tile (5, 3): Diagonal Navy, Olive & Dark Brown Triangles
+        fillRect(5, 3, 1, 1, "#442A24");
+        fillPoly(scaledPoly([[5, 4], [6, 4], [5, 3]], 5.5, 3.5), "#1B365E", "#38bdf8", [5.5, 3.5]);
+        fillPoly(scaledPoly([[6, 4], [6, 3], [5.5, 3.5]], 5.5, 3.5), "#4B542E");
+        fillPoly(scaledPoly([[5, 3], [6, 3], [5.5, 3.5]], 5.5, 3.5), "#442A24");
+        drawPaleSeam(5, 3, 6, 4, 0.45);
+        drawPaleSeam(5.5, 3.5, 6, 3, 0.45);
+
+        // =========================================================
+        // ROW 2 (y in [2, 3])
+        // =========================================================
+        // Tile (0, 2): Navy + Crimson Circle (top) & 7 Stripes + White-Outlined Black Triangle (bottom)
+        fillRect(0, 2.5, 1, 0.5, "#162F54");
+        fillCircle(0.5, 2.75, 0.22, "#7E161E");
+        const stripes02 = [
+          "#3C5044", "#E6D2A2", "#4E5D34", "#DDA94A", "#222721", "#E4CB94", "#6B2425"
+        ];
+        const stripeH = 0.5 / stripes02.length;
+        stripes02.forEach((c, i) => {
+          const yTop = 2.5 - (i + 1) * stripeH;
+          fillRect(0, yTop, 1, stripeH, c, "rgba(56,189,248,0.4)");
+        });
+        const apex02 = 2.5 - 0.5 * t;
+        fillPoly([[0, 2.5], [1, 2.5], [0.5, apex02]], "#0C0D0F", "#fbbf24");
+        if (!isBP) {
+          // Delicate, thinner cream-white painted outline: crispest on right diagonal, fainter/broken on left
+          targetCtx.save();
+          const thinW = Math.max(0.75, tf.scale * 0.0075);
+          // Right diagonal edge (crispest & delicate)
+          targetCtx.strokeStyle = "rgba(242, 234, 216, 0.72)";
+          targetCtx.lineWidth = thinW;
+          targetCtx.beginPath();
+          targetCtx.moveTo(tf.toPxX(1), tf.toPxY(2.5));
+          targetCtx.lineTo(tf.toPxX(0.5), tf.toPxY(apex02));
+          targetCtx.stroke();
+          // Left diagonal edge (fainter & slightly broken like hand-brushed pigment)
+          targetCtx.strokeStyle = "rgba(242, 234, 216, 0.34)";
+          targetCtx.lineWidth = thinW * 0.85;
+          targetCtx.setLineDash([tf.scale * 0.12, tf.scale * 0.04, tf.scale * 0.07, tf.scale * 0.03]);
+          targetCtx.beginPath();
+          targetCtx.moveTo(tf.toPxX(0), tf.toPxY(2.5));
+          targetCtx.lineTo(tf.toPxX(0.5), tf.toPxY(apex02));
+          targetCtx.stroke();
+          targetCtx.setLineDash([]);
+          // Faint horizontal top edge
+          targetCtx.strokeStyle = "rgba(242, 234, 216, 0.28)";
+          targetCtx.lineWidth = thinW * 0.8;
+          targetCtx.beginPath();
+          targetCtx.moveTo(tf.toPxX(0), tf.toPxY(2.5));
+          targetCtx.lineTo(tf.toPxX(1), tf.toPxY(2.5));
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        // Tile (1, 2): 5 Horizontal Sunset Gradient Stripes
+        const sunset = ["#EC421F", "#F0581F", "#F4721C", "#F89019", "#FDB416"];
+        sunset.forEach((c, i) => {
+          fillRect(1, 2.0 + i * 0.2, 1, 0.2, c);
+          if (!isBP && i > 0) {
+            drawPaleSeam(1, 2.0 + i * 0.2, 2, 2.0 + i * 0.2, 0.65);
+          }
+        });
+
+        // Tile (4, 2): 4-Corner Background + Vermilion Diamond
+        fillRect(4, 2, 1, 1, "#1B355C", "rgba(56,189,248,0.25)");
+        fillPoly([[4, 3], [4.5, 3], [4, 2.5]], "#3D5E94");
+        fillPoly([[4.5, 3], [5, 3], [5, 2.5]], "#1B355C");
+        fillPoly([[4, 2], [4.5, 2], [4, 2.5]], "#515C34");
+        fillPoly([[4.5, 2], [5, 2], [5, 2.5]], "#264272");
+        fillDiamond(4.5, 2.5, 0.5, "#F24C21");
+
+        // =========================================================
+        // ROW 1 (y in [1, 2])
+        // =========================================================
+        // Tile (0, 1): Concentric Solar Circles (wider outer ring closer to edges)
+        fillRect(0, 1, 1, 1, "#43649F");
+        [
+          [0.465, "#EC561A"],
+          [0.39, "#F58416"],
+          [0.305, "#FAAC16"],
+          [0.21, "#FED018"]
+        ].forEach(([r, c]) => fillCircle(0.5, 1.5, r, c));
+
+        // Tile (1, 1): Stacked Triangles + Symmetric Perpendicular Lower-Corner Splits
+        // Top half (y: 1.5..2.0)
+        fillRect(1, 1.5, 1, 0.5, "#1A355C", "#38bdf8");
+        fillPoly([[1, 2.0], [1, 1.5], [1.5, 1.5]], "#D8A756");
+        fillPoly([[2, 2.0], [2, 1.5], [1.5, 1.5]], "#2B4568");
+        const apex11Top = 2.0 - 0.5 * t;
+        fillPoly([[1, 2.0], [2, 2.0], [1.5, apex11Top]], "#183359", "#fbbf24");
+        drawPaleSeam(1, 2.0, 1.5, apex11Top, 0.5);
+        drawPaleSeam(2, 2.0, 1.5, apex11Top, 0.5);
+
+        // Bottom half (y: 1.0..1.5) — Center olive downward triangle + warm earthy corner splits
+        fillRect(1, 1.0, 1, 0.5, "#4D5B32", "#38bdf8");
+        const mid11L = [1.0 + 0.25 * t, 1.5 - 0.25 * t];
+        const mid11R = [2.0 - 0.25 * t, 1.5 - 0.25 * t];
+        const apex11Bot = 1.5 - 0.5 * t;
+        // Left corner split (warm olive-khaki & deep navy)
+        fillPoly([[1, 1.5], [1, 1.0], mid11L], "#5B563A");
+        fillPoly([[1, 1.0], [1.5, 1.0], mid11L], "#183054");
+        // Right corner split (deep charcoal-olive & deep burgundy-maroon)
+        fillPoly([[2, 1.5], [2, 1.0], mid11R], "#3A3F2F");
+        fillPoly([[1.5, 1.0], [2, 1.0], mid11R], "#5C2728");
+        // Center olive-green downward triangle
+        fillPoly([[1, 1.5], [2, 1.5], [1.5, apex11Bot]], "#4D5B32", "#fbbf24");
+        drawPaleSeam(1, 1.5, 2, 1.5, 0.45);
+        drawPaleSeam(1, 1.5, 1.5, apex11Bot, 0.48);
+        drawPaleSeam(2, 1.5, 1.5, apex11Bot, 0.48);
+        drawPaleSeam(1, 1.0, mid11L[0], mid11L[1], 0.48);
+        drawPaleSeam(2, 1.0, mid11R[0], mid11R[1], 0.48);
+
+        // Tile (4, 1): 4 Flush Stacked Bands + 4 Progressive Downward V-Triangles + Asymmetric Base Corners
+        // Quarter 1 (y: 1.75..2.00): Deep black bar with narrow downward slate-blue V-triangle at top
+        fillRect(4, 1.75, 1, 0.25, "#0F1115", "#38bdf8");
+        const v41Q1W = 0.13 * t;
+        const v41Q1Apex = 2.00 - 0.10 * t;
+        fillPoly([[4.5 - v41Q1W, 2.00], [4.5 + v41Q1W, 2.00], [4.5, v41Q1Apex]], "#3B598A", "#fbbf24");
+        drawPaleSeam(4.5 - v41Q1W, 2.00, 4.5, v41Q1Apex, 0.45);
+        drawPaleSeam(4.5 + v41Q1W, 2.00, 4.5, v41Q1Apex, 0.45);
+
+        // Quarter 2 (y: 1.50..1.75): Deep burgundy-maroon bar with 2nd downward deep-black V-triangle
+        fillRect(4, 1.50, 1, 0.25, "#57232B", "#38bdf8");
+        const v41Q2W = 0.26 * t;
+        const v41Q2Apex = 1.75 - 0.14 * t;
+        fillPoly([[4.5 - v41Q2W, 1.75], [4.5 + v41Q2W, 1.75], [4.5, v41Q2Apex]], "#0F1115", "#fbbf24");
+        drawPaleSeam(4.0, 1.75, 4.5 - v41Q2W, 1.75, 0.45);
+        drawPaleSeam(4.5 - v41Q2W, 1.75, 4.5, v41Q2Apex, 0.45);
+        drawPaleSeam(4.5, v41Q2Apex, 4.5 + v41Q2W, 1.75, 0.45);
+        drawPaleSeam(4.5 + v41Q2W, 1.75, 5.0, 1.75, 0.45);
+
+        // Quarter 3 (y: 1.25..1.50): Bright golden-ochre bar with 3rd downward charcoal-navy V-triangle
+        fillRect(4, 1.25, 1, 0.25, "#E2A53E", "#38bdf8");
+        const v41Q3W = 0.38 * t;
+        const v41Q3Apex = 1.50 - 0.19 * t;
+        fillPoly([[4.5 - v41Q3W, 1.50], [4.5 + v41Q3W, 1.50], [4.5, v41Q3Apex]], "#101620", "#fbbf24");
+        drawPaleSeam(4.0, 1.50, 5.0, 1.50, 0.35);
+        drawPaleSeam(4.5 - v41Q3W, 1.50, 4.5, v41Q3Apex, 0.35);
+        drawPaleSeam(4.5 + v41Q3W, 1.50, 4.5, v41Q3Apex, 0.35);
+
+        // Quarter 4 (y: 1.00..1.25): Full-width black downward wedge over warm cream (left) & cobalt blue (right) corners
+        fillRect(4, 1.00, 1, 0.25, "#0D0E11", "#38bdf8");
+        fillPoly([[4.0, 1.0], [4.5, 1.0], [4.0, 1.0 + 0.16 * t]], "#D6B582", "#fbbf24");
+        fillPoly([[4.5, 1.0], [5.0, 1.0], [5.0, 1.0 + 0.24 * t]], "#42649B", "#fbbf24");
+        drawPaleSeam(4.0, 1.25, 5.0, 1.25, 0.35);
+        drawPaleSeam(4.0, 1.0 + 0.16 * t, 4.5, 1.0, 0.4);
+        drawPaleSeam(5.0, 1.0 + 0.24 * t, 4.5, 1.0, 0.4);
+
+        // =========================================================
+        // COLUMN 6, ROWS 1 & 2 (10 Equal Bands + 5 Straddling Bindus)
+        // =========================================================
+        const totemBands = [
+          "#46261E", "#5A3226", "#16263D", "#4366A2", "#6C1A32",
+          "#8E1D37", "#CE4414", "#F6A718", "#D4B07A", "#FAF4E8"
+        ];
+        totemBands.forEach((bg, i) => {
+          fillRect(5, 1.0 + i * 0.2, 1, 0.2, bg, "rgba(56,189,248,0.4)");
+        });
+        [
+          [2.80, "#E3CE9E"],  // Cream-ochre Bindu
+          [2.40, "#F98116"],  // Warm luminous orange Bindu with stronger contrast over the burnt-orange lower band
+          [2.00, "#4A111F"],  // Deep wine-maroon Bindu
+          [1.60, "#10203E"],  // Deep midnight-navy Bindu
+          [1.20, "#1A120E"]   // Very dark warm brown-black Bindu
+        ].forEach(([cy, c]) => fillCircle(5.5, cy, 0.145, c));
+
+        // =========================================================
+        // CENTER 2x2 CONCENTRIC SQUARES (x in [2,4], y in [1,3])
+        // =========================================================
+        fillRect(2, 1, 2, 2, "#101216");
+        const centerLayers = [
+          [2.00, "#101216"],
+          [1.78, "#1C3458"],
+          [1.58, "#82141E"],
+          [1.38, "#DA1B24"],
+          [1.18, "#ED4A21"],
+          [1.00, "#F4721B"],
+          [0.84, "#F89B1B"],
+          [0.68, "#F2E0B4"]
+        ];
+        centerLayers.forEach(([side, c]) => {
+          const s = side * t;
+          fillRect(3 - s / 2, 2 - s / 2, s, s, c, "#fbbf24");
+        });
+        // Broad, soft organic impasto brushwork & palette-knife texture filling the central cream square
+        if (!isBP && showTexture && t > 0.35) {
+          const s = 0.68 * t;
+          const x0 = tf.toPxX(3 - s / 2);
+          const y0 = tf.toPxY(2 + s / 2);
+          const sp = s * tf.scale;
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.rect(x0, y0, sp, sp);
+          targetCtx.clip();
+
+          // Soft mottled base wash across the entire cream square
+          const baseGrad = targetCtx.createLinearGradient(x0, y0 + sp, x0 + sp, y0);
+          baseGrad.addColorStop(0, "rgba(218, 194, 142, 0.20)");
+          baseGrad.addColorStop(0.45, "rgba(255, 248, 224, 0.16)");
+          baseGrad.addColorStop(0.75, "rgba(214, 188, 134, 0.15)");
+          baseGrad.addColorStop(1, "rgba(252, 244, 218, 0.18)");
+          targetCtx.fillStyle = baseGrad;
+          targetCtx.fillRect(x0, y0, sp, sp);
+
+          // Broad, low-contrast sweeping impasto passes using curved strokes
+          const broadPasses = [
+            [0.02, 0.82, 0.35, 0.52, 0.72, 0.16, 0.16, "rgba(255, 250, 232, 0.22)"],
+            [0.14, 0.94, 0.52, 0.62, 0.94, 0.22, 0.19, "rgba(210, 186, 134, 0.14)"],
+            [0.08, 0.56, 0.42, 0.36, 0.84, 0.08, 0.14, "rgba(255, 248, 226, 0.18)"],
+            [0.24, 0.88, 0.64, 0.68, 0.98, 0.44, 0.15, "rgba(255, 250, 234, 0.20)"],
+            [0.04, 0.34, 0.28, 0.22, 0.58, 0.04, 0.13, "rgba(212, 188, 138, 0.12)"],
+            [0.18, 0.74, 0.50, 0.48, 0.86, 0.28, 0.09, "rgba(255, 252, 240, 0.24)"],
+            [0.32, 0.92, 0.68, 0.58, 0.96, 0.36, 0.08, "rgba(202, 178, 126, 0.13)"],
+            [0.06, 0.68, 0.34, 0.60, 0.66, 0.38, 0.11, "rgba(206, 182, 130, 0.11)"]
+          ];
+          targetCtx.lineCap = "round";
+          broadPasses.forEach(([x1, y1, cx, cy, x2, y2, wRatio, col]) => {
+            targetCtx.strokeStyle = col;
+            targetCtx.lineWidth = Math.max(4, sp * wRatio);
+            targetCtx.beginPath();
+            targetCtx.moveTo(x0 + x1 * sp, y0 + y1 * sp);
+            targetCtx.quadraticCurveTo(x0 + cx * sp, y0 + cy * sp, x0 + x2 * sp, y0 + y2 * sp);
+            targetCtx.stroke();
+          });
+
+          // Subtle soft palette-knife feathered ridges (low contrast, no crisp bevel)
+          const softRidges = [
+            [0.16, 0.78, 0.44, 0.50, 0.74, 0.26, 0.045, "rgba(255, 252, 238, 0.26)"],
+            [0.30, 0.82, 0.58, 0.60, 0.88, 0.38, 0.04, "rgba(196, 172, 122, 0.14)"],
+            [0.12, 0.48, 0.38, 0.32, 0.68, 0.14, 0.038, "rgba(255, 251, 236, 0.22)"]
+          ];
+          softRidges.forEach(([x1, y1, cx, cy, x2, y2, wRatio, col]) => {
+            targetCtx.strokeStyle = col;
+            targetCtx.lineWidth = Math.max(2, sp * wRatio);
+            targetCtx.beginPath();
+            targetCtx.moveTo(x0 + x1 * sp, y0 + y1 * sp);
+            targetCtx.quadraticCurveTo(x0 + cx * sp, y0 + cy * sp, x0 + x2 * sp, y0 + y2 * sp);
+            targetCtx.stroke();
+          });
+
+          targetCtx.restore();
+        }
+        drawCenterDot(3, 2);
+
+        // =========================================================
+        // ROW 0 (BOTTOM ROW: y in [0, 1])
+        // =========================================================
+        // Tile (0, 0): Diagonal Split Square + Diagonal Split Bindu Circle
+        fillPoly([[0, 1], [1, 1], [1, 0]], "#E61B1D");
+        fillPoly([[0, 1], [0, 0], [1, 0]], "#0C100D");
+        fillWedge(0.5, 0.5, 0.38, -45, 135, "#75131A");
+        fillWedge(0.5, 0.5, 0.38, 135, 315, "#143B72");
+        drawPaleSeam(0, 1, 1, 0, 0.3);
+
+        // Tile (1, 0): Two Stacked Triangles + Perpendicular Lower-Corner Splits
+        // Top half (y: 0.5..1.0)
+        fillRect(1, 0.5, 1, 0.5, "#43271A", "#38bdf8");
+        fillPoly([[1, 1.0], [1, 0.5], [1.5, 0.5]], "#464B3E");
+        fillPoly([[2, 1.0], [2, 0.5], [1.5, 0.5]], "#544B34");
+        const apex10Top = 1.0 - 0.5 * t;
+        fillPoly([[1, 1.0], [2, 1.0], [1.5, apex10Top]], "#43271A", "#fbbf24");
+        drawPaleSeam(1, 1.0, 1.5, apex10Top, 0.45);
+        drawPaleSeam(2, 1.0, 1.5, apex10Top, 0.45);
+
+        // Bottom half (y: 0.0..0.5) — Left & right corners bisected orthogonally at (1.25,0.25) & (1.75,0.25)
+        fillRect(1, 0.0, 1, 0.5, "#0B0C0E", "#38bdf8");
+        const mid10L = [1.0 + 0.25 * t, 0.5 - 0.25 * t];
+        const mid10R = [2.0 - 0.25 * t, 0.5 - 0.25 * t];
+        const apex10Bot = 0.5 - 0.5 * t;
+        // Left corner split
+        fillPoly([[1, 0.5], [1, 0.0], mid10L], "#6C4C33");
+        fillPoly([[1, 0.0], [1.5, 0.0], mid10L], "#542824");
+        // Right corner split
+        fillPoly([[2, 0.5], [2, 0.0], mid10R], "#4B3124");
+        fillPoly([[1.5, 0.0], [2, 0.0], mid10R], "#CF943F");
+        // Center black downward triangle
+        fillPoly([[1, 0.5], [2, 0.5], [1.5, apex10Bot]], "#0B0C0E", "#fbbf24");
+        drawPaleSeam(1, 0.5, 1.5, apex10Bot, 0.45);
+        drawPaleSeam(2, 0.5, 1.5, apex10Bot, 0.45);
+        drawPaleSeam(1, 0.0, mid10L[0], mid10L[1], 0.45);
+        drawPaleSeam(2, 0.0, mid10R[0], mid10R[1], 0.45);
+
+        // Tile (2, 0): Vertical Split + Dual Tangent Circles (Distinct Indigo/Midnight & Ivory/Tan Tones)
+        fillRect(2.0, 0, 0.5, 1, "#1E3862");
+        fillRect(2.5, 0, 0.5, 1, "#DFBF88");
+        fillCircle(2.275, 0.5, 0.225, "#EFE0B6");
+        fillCircle(2.725, 0.5, 0.225, "#0A1C40");
+
+        // Tile (3, 0): HIGH-DETAIL DUAL NESTED V-TRIANGLES (TOP & BOTTOM)
+        fillRect(3, 0, 1, 1, "#0E254A");
+        fillPoly(scaledPoly([[3, 0], [3, 1], [3.5, 0.5]], 3.5, 0.5), "#EE3418");
+        fillPoly(scaledPoly([[4, 0], [4, 1], [3.5, 0.5]], 3.5, 0.5), "#0E254A");
+
+        // Top Quadrant: 5 Nested Downward V-Triangles sharing y = 1
+        [
+          [0.50, "#0D0E10"],
+          [0.45, "#4B5232"],
+          [0.39, "#543222"],
+          [0.33, "#DC1A1F"],
+          [0.21, "#E69522"]
+        ].forEach(([s, c]) => {
+          const st = s * t;
+          fillPoly([[3.5 - st, 1], [3.5 + st, 1], [3.5, 1 - st]], c, "#fbbf24");
+        });
+
+        // Bottom Quadrant: 4 Nested Upward Triangles sharing y = 0
+        [
+          [0.50, "#444F29"],
+          [0.40, "#CE983A"],
+          [0.30, "#97A680"],
+          [0.21, "#0A0B0D"]
+        ].forEach(([s, c]) => {
+          const st = s * t;
+          fillPoly([[3.5 - st, 0], [3.5 + st, 0], [3.5, st]], c, "#fbbf24");
+        });
+        // Tiny dark/shadowed apex tip where the bottom V meets the center X intersection
+        if (!isBP && t > 0.7) {
+          const tip = 0.042 * t;
+          fillPoly(
+            [[3.5, 0.5], [3.5 - tip * 0.85, 0.5 - tip], [3.5 + tip * 0.85, 0.5 - tip]],
+            "rgba(20, 18, 15, 0.62)"
+          );
+        }
+
+        // Tile (4, 0): 4-Quadrant Field (Gold / Muted Greenish-Ochre / Crimson Red / Pale Sage Green) + Great Black Bindu
+        fillRect(4.0, 0.5, 0.5, 0.5, "#F5B81A"); // Top-left golden yellow
+        fillRect(4.0, 0.0, 0.5, 0.5, "#B8AE74"); // Bottom-left paler, dull greenish-ochre
+        fillRect(4.5, 0.5, 0.5, 0.5, "#DC2620"); // Top-right vibrant crimson red
+        fillRect(4.5, 0.0, 0.5, 0.5, "#9BB089"); // Bottom-right pale sage / grey-green
+        fillCircle(4.5, 0.5, 0.465, "#0B0C0E");
+
+        // Tile (5, 0): Crimson + Orange Bindu (top) & Cobalt/Maroon Split + 5 Nested V-Wedges (bottom)
+        fillRect(5, 0.5, 1, 0.5, "#E01B22");
+        fillCircle(5.5, 0.75, 0.23, "#F4641F");
+        fillRect(5.0, 0.0, 0.5, 0.5, "#42639C"); // Bottom-left cobalt blue
+        fillRect(5.5, 0.0, 0.5, 0.5, "#562328"); // Bottom-right deep burgundy-maroon
+        [
+          [0.47, "#26406B"],
+          [0.39, "#4D693D"],
+          [0.31, "#8E222E"],
+          [0.22, "#D94A22"],
+          [0.12, "#EFE1B8"]
+        ].forEach(([s, c]) => {
+          const st = s * t;
+          fillPoly([[5.5 - st, 0.5], [5.5 + st, 0.5], [5.5, 0.5 - st]], c, "#fbbf24");
+        });
+        // Hand-painted fine-brush "RAZA" signature (smaller, thicker, organic uneven strokes)
+        if (!isBP && t > 0.85) {
+          targetCtx.save();
+          targetCtx.lineCap = "round";
+          targetCtx.lineJoin = "round";
+          const drawBrush = (strokes, color, widthMult) => {
+            targetCtx.strokeStyle = color;
+            targetCtx.lineWidth = Math.max(1.35, tf.scale * 0.0155 * widthMult);
+            strokes.forEach((s) => {
+              targetCtx.beginPath();
+              targetCtx.moveTo(tf.toPxX(s[0][0]), tf.toPxY(s[0][1]));
+              if (s.length === 3) {
+                targetCtx.quadraticCurveTo(
+                  tf.toPxX(s[1][0]), tf.toPxY(s[1][1]),
+                  tf.toPxX(s[2][0]), tf.toPxY(s[2][1])
+                );
+              } else {
+                for (let i = 1; i < s.length; i++) {
+                  targetCtx.lineTo(tf.toPxX(s[i][0]), tf.toPxY(s[i][1]));
+                }
+              }
+              targetCtx.stroke();
+            });
+          };
+          const sigStrokes = [
+            // R (slightly tilted stem, organic small loop, kicked leg)
+            [[5.102, 0.056], [5.100, 0.084], [5.105, 0.111]],
+            [[5.104, 0.110], [5.134, 0.113], [5.130, 0.090]],
+            [[5.130, 0.090], [5.117, 0.085], [5.103, 0.086]],
+            [[5.116, 0.085], [5.125, 0.068], [5.134, 0.054]],
+            // A (slightly shorter & uneven peak)
+            [[5.150, 0.055], [5.160, 0.084], [5.169, 0.107]],
+            [[5.169, 0.107], [5.177, 0.080], [5.184, 0.056]],
+            [[5.157, 0.076], [5.170, 0.078], [5.180, 0.075]],
+            // Z (slightly uneven hand-brushed zig-zag)
+            [[5.199, 0.106], [5.215, 0.108], [5.230, 0.105]],
+            [[5.229, 0.105], [5.214, 0.081], [5.200, 0.057]],
+            [[5.200, 0.057], [5.216, 0.055], [5.233, 0.058]],
+            // A (organic height & slightly uneven crossbar)
+            [[5.247, 0.056], [5.256, 0.084], [5.266, 0.109]],
+            [[5.266, 0.109], [5.274, 0.081], [5.283, 0.055]],
+            [[5.254, 0.076], [5.266, 0.075], [5.278, 0.077]]
+          ];
+          // Soft paint-edge bleed pass + denser core brush pass
+          drawBrush(sigStrokes, "rgba(22, 26, 38, 0.30)", 1.55);
+          drawBrush(sigStrokes, "rgba(16, 19, 28, 0.72)", 0.95);
+          targetCtx.restore();
+        }
+
+        // =========================================================
+        // SUBTLE HAND-PAINTED TILE SEAMS & CANVAS TEXTURE OVERLAY
+        // =========================================================
+        if (!isBP) {
+          if (showSeams) {
+            targetCtx.save();
+            targetCtx.strokeStyle = "rgba(18, 20, 24, 0.34)";
+            targetCtx.lineWidth = 1.15;
+
+            // Vertical tile seams (skip x = 3 inside central 2x2 sanctum y in [1, 3])
+            for (let gx = 0; gx <= 6; gx++) {
+              if (gx === 3) {
+                targetCtx.beginPath();
+                targetCtx.moveTo(tf.toPxX(3), tf.toPxY(0));
+                targetCtx.lineTo(tf.toPxX(3), tf.toPxY(1));
+                targetCtx.moveTo(tf.toPxX(3), tf.toPxY(3));
+                targetCtx.lineTo(tf.toPxX(3), tf.toPxY(4));
+                targetCtx.stroke();
+              } else {
+                targetCtx.beginPath();
+                targetCtx.moveTo(tf.toPxX(gx), tf.toPxY(0));
+                targetCtx.lineTo(tf.toPxX(gx), tf.toPxY(4));
+                targetCtx.stroke();
+              }
+            }
+
+            // Horizontal tile seams (skip y = 2 inside center 2x2 [2, 4] and Col 6 middle Bindu [5, 6])
+            for (let gy = 0; gy <= 4; gy++) {
+              if (gy === 2) {
+                targetCtx.beginPath();
+                targetCtx.moveTo(tf.toPxX(0), tf.toPxY(2));
+                targetCtx.lineTo(tf.toPxX(2), tf.toPxY(2));
+                targetCtx.moveTo(tf.toPxX(4), tf.toPxY(2));
+                targetCtx.lineTo(tf.toPxX(5), tf.toPxY(2));
+                targetCtx.stroke();
+              } else {
+                targetCtx.beginPath();
+                targetCtx.moveTo(tf.toPxX(0), tf.toPxY(gy));
+                targetCtx.lineTo(tf.toPxX(6), tf.toPxY(gy));
+                targetCtx.stroke();
+              }
+            }
+
+            // Re-stroke center 2x2 outer edge cleanly
+            targetCtx.strokeStyle = "#1B1E22";
+            targetCtx.lineWidth = 2;
+            targetCtx.strokeRect(
+              tf.toPxX(2),
+              tf.toPxY(3),
+              2 * tf.scale,
+              2 * tf.scale
+            );
+            targetCtx.restore();
+          }
+
+          // Procedural Canvas Texture Overlay (bound cleanly to targetCtx for PNG export)
+          if (showTexture && textureCanvas) {
+            targetCtx.save();
+            const activePattern = targetCtx === ctx
+              ? texturePattern
+              : targetCtx.createPattern(textureCanvas, "repeat");
+            if (activePattern) {
+              targetCtx.fillStyle = activePattern;
+              targetCtx.fillRect(
+                tf.toPxX(-b),
+                tf.toPxY(4 + b),
+                (6 + 2 * b) * tf.scale,
+                (4 + 2 * b) * tf.scale
+              );
+            }
+            targetCtx.restore();
+          }
+        }
+      }
+
+      /* =========================================================
+         7. OVERLAYS: COORDINATE GRID, TILE HIGHLIGHT, X-RAY LENS
+         ========================================================= */
+      function drawCoordinateGridOverlay(targetCtx, width, height, appMode = state.mode) {
+        const tf = getTransform(width, height, appMode);
+        targetCtx.save();
+
+        // Crisp translucent white gridlines
+        targetCtx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+        targetCtx.lineWidth = 1.25;
+        targetCtx.setLineDash([5, 4]);
+        for (let x = 0; x <= 6; x++) {
+          targetCtx.beginPath();
+          targetCtx.moveTo(tf.toPxX(x), tf.toPxY(0));
+          targetCtx.lineTo(tf.toPxX(x), tf.toPxY(4));
+          targetCtx.stroke();
+        }
+        for (let y = 0; y <= 4; y++) {
+          targetCtx.beginPath();
+          targetCtx.moveTo(tf.toPxX(0), tf.toPxY(y));
+          targetCtx.lineTo(tf.toPxX(6), tf.toPxY(y));
+          targetCtx.stroke();
+        }
+        targetCtx.setLineDash([]);
+
+        // Bold X and Y Axes
+        targetCtx.strokeStyle = "#fbbf24";
+        targetCtx.lineWidth = 2.4;
+        targetCtx.beginPath();
+        targetCtx.moveTo(tf.toPxX(0), tf.toPxY(0));
+        targetCtx.lineTo(tf.toPxX(6.14), tf.toPxY(0));
+        targetCtx.moveTo(tf.toPxX(0), tf.toPxY(0));
+        targetCtx.lineTo(tf.toPxX(0), tf.toPxY(4.14));
+        targetCtx.stroke();
+
+        // Axis Labels
+        targetCtx.font = "700 12px ui-monospace, monospace";
+        targetCtx.textAlign = "center";
+        targetCtx.textBaseline = "top";
+        for (let x = 0; x <= 6; x++) {
+          const px = tf.toPxX(x);
+          const py = tf.toPxY(0) + 6;
+          targetCtx.fillStyle = "rgba(15, 17, 23, 0.85)";
+          targetCtx.fillRect(px - 10, py - 2, 20, 16);
+          targetCtx.fillStyle = "#fbbf24";
+          targetCtx.fillText(String(x), px, py);
+        }
+
+        targetCtx.textAlign = "right";
+        targetCtx.textBaseline = "middle";
+        for (let y = 1; y <= 4; y++) {
+          const px = tf.toPxX(0) - 8;
+          const py = tf.toPxY(y);
+          targetCtx.fillStyle = "rgba(15, 17, 23, 0.85)";
+          targetCtx.fillRect(px - 16, py - 8, 20, 16);
+          targetCtx.fillStyle = "#fbbf24";
+          targetCtx.fillText(String(y), px, py);
+        }
+
+        targetCtx.restore();
+      }
+
+      function drawSelectedTileHighlight(targetCtx, width, height) {
+        const key = state.lockedTileKey || state.hoveredTileKey;
+        if (!key) return;
+        const tf = getTransform(width, height, state.mode);
+        let x, y, w, h;
+        if (key === "center") {
+          x = 2; y = 1; w = 2; h = 2;
+        } else {
+          const [cx, cy] = key.split(",").map(Number);
+          x = cx; y = cy; w = 1; h = 1;
+        }
+
+        targetCtx.save();
+        targetCtx.strokeStyle = state.lockedTileKey ? "#fbbf24" : "rgba(56, 189, 248, 0.9)";
+        targetCtx.lineWidth = state.lockedTileKey ? 3.2 : 2.2;
+        targetCtx.shadowColor = state.lockedTileKey ? "#fbbf24" : "#38bdf8";
+        targetCtx.shadowBlur = 10;
+        targetCtx.strokeRect(
+          tf.toPxX(x),
+          tf.toPxY(y + h),
+          w * tf.scale,
+          h * tf.scale
+        );
+        targetCtx.restore();
+      }
+
+      function drawXRayLens(targetCtx, width, height) {
+        if (!state.mouse.active) return;
+        const { px, py, x, y } = state.mouse;
+        const radius = Math.max(75, Math.min(width, height) * 0.19);
+
+        targetCtx.save();
+        // Clip to circular lens
+        targetCtx.beginPath();
+        targetCtx.arc(px, py, radius, 0, Math.PI * 2);
+        targetCtx.clip();
+
+        // Render Blueprint strictly inside the lens (sharing Art Mode's world bounds for 1:1 alignment)
+        drawArtwork(targetCtx, width, height, "blueprint", state.t, false, false, state.mode);
+
+        // Subtle crosshair inside lens
+        targetCtx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+        targetCtx.lineWidth = 1;
+        targetCtx.beginPath();
+        targetCtx.moveTo(px - 14, py);
+        targetCtx.lineTo(px + 14, py);
+        targetCtx.moveTo(px, py - 14);
+        targetCtx.lineTo(px, py + 14);
+        targetCtx.stroke();
+        targetCtx.restore();
+
+        // Glowing outer rim of the X-Ray Lens
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.arc(px, py, radius, 0, Math.PI * 2);
+        targetCtx.strokeStyle = "#38bdf8";
+        targetCtx.lineWidth = 2.5;
+        targetCtx.shadowColor = "#38bdf8";
+        targetCtx.shadowBlur = 14;
+        targetCtx.stroke();
+
+        // Live Coordinate Badge attached to lens
+        const label = `(${x.toFixed(2)}, ${y.toFixed(2)})`;
+        targetCtx.font = "700 12px ui-monospace, monospace";
+        const tw = targetCtx.measureText(label).width + 16;
+        const bx = Math.min(width - tw - 8, Math.max(8, px - tw / 2));
+        const by = py - radius - 28 > 8 ? py - radius - 28 : py + radius + 10;
+
+        targetCtx.shadowBlur = 0;
+        targetCtx.fillStyle = "rgba(6, 17, 33, 0.92)";
+        targetCtx.strokeStyle = "#38bdf8";
+        targetCtx.lineWidth = 1.2;
+        targetCtx.beginPath();
+        if (typeof targetCtx.roundRect === "function") {
+          targetCtx.roundRect(bx, by, tw, 22, 6);
+        } else {
+          targetCtx.rect(bx, by, tw, 22);
+        }
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        targetCtx.fillStyle = "#7dd3fc";
+        targetCtx.textAlign = "center";
+        targetCtx.textBaseline = "middle";
+        targetCtx.fillText(label, bx + tw / 2, by + 11);
+        targetCtx.restore();
+      }
+
+      /* =========================================================
+         8. MAIN RENDER PIPELINE
+         ========================================================= */
+      function render() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = wrapper.getBoundingClientRect();
+        const width = Math.max(300, Math.floor(rect.width));
+        const height = Math.max(200, Math.floor(rect.height));
+
+        if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        if (state.mode === "blueprint") {
+          drawArtwork(ctx, width, height, "blueprint", state.t, false, false, state.mode);
+          drawCoordinateGridOverlay(ctx, width, height, state.mode);
+        } else {
+          drawArtwork(ctx, width, height, "art", state.t, state.textureOn, state.seamsOn, state.mode);
+          if (state.mode === "grid") {
+            drawCoordinateGridOverlay(ctx, width, height, state.mode);
+          }
+        }
+
+        drawSelectedTileHighlight(ctx, width, height);
+
+        if (state.mode === "lens") {
+          drawXRayLens(ctx, width, height);
+        }
+
+        ctx.restore();
+      }
+
+      /* =========================================================
+         9. TILE DETECTION & INSPECTOR UPDATES
+         ========================================================= */
+      function getTileKeyAt(wx, wy) {
+        if (wx < 0 || wx > 6 || wy < 0 || wy > 4) return null;
+        if (wx >= 2 && wx <= 4 && wy >= 1 && wy <= 3) return "center";
+        const gx = Math.min(5, Math.max(0, Math.floor(wx)));
+        const gy = Math.min(3, Math.max(0, Math.floor(wy)));
+        return `${gx},${gy}`;
+      }
+
+      function updateInspector() {
+        const key = state.lockedTileKey || state.hoveredTileKey || "center";
+        const info = TILE_INFO[key] || TILE_INFO["center"];
+
+        inspTitle.textContent = info.title;
+        inspCoords.textContent = info.coords;
+        inspChapter.textContent = info.chapter;
+        inspViva.textContent = info.viva;
+
+        inspEquations.innerHTML = "";
+        info.equations.forEach((line) => {
+          const div = document.createElement("div");
+          div.className = "eq-line";
+          div.textContent = line;
+          inspEquations.appendChild(div);
+        });
+
+        if (state.lockedTileKey) {
+          lockBadge.textContent = "Locked • Click to Unlock";
+          lockBadge.classList.add("locked");
+        } else {
+          lockBadge.textContent = "Hover Mode";
+          lockBadge.classList.remove("locked");
+        }
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      }
+
+      /* =========================================================
+         10. EVENT LISTENERS (MOUSE, TOUCH, CONTROLS)
+         ========================================================= */
+      function handlePointerMove(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        const tf = getTransform(rect.width, rect.height, state.mode);
+        const wx = tf.toWorldX(px);
+        const wy = tf.toWorldY(py);
+
+        state.mouse = { active: true, px, py, x: wx, y: wy };
+        coordPill.innerHTML = `Cursor: <span>(${wx.toFixed(2)}, ${wy.toFixed(2)})</span>`;
+
+        const key = getTileKeyAt(wx, wy);
+        if (key && key !== state.hoveredTileKey) {
+          state.hoveredTileKey = key;
+          if (!state.lockedTileKey) updateInspector();
+        }
+        render();
+      }
+
+      canvas.addEventListener("mousemove", (e) => handlePointerMove(e.clientX, e.clientY));
+      canvas.addEventListener("mouseleave", () => {
+        state.mouse.active = false;
+        render();
+      });
+
+      canvas.addEventListener("click", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const tf = getTransform(rect.width, rect.height, state.mode);
+        const key = getTileKeyAt(tf.toWorldX(e.clientX - rect.left), tf.toWorldY(e.clientY - rect.top));
+        if (!key) return;
+        state.lockedTileKey = state.lockedTileKey === key ? null : key;
+        updateInspector();
+        render();
+      });
+
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length > 0) {
+          const touch = e.touches[0];
+          handlePointerMove(touch.clientX, touch.clientY);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (e.touches.length > 0) {
+          const touch = e.touches[0];
+          handlePointerMove(touch.clientX, touch.clientY);
+        }
+      }, { passive: true });
+
+      lockBadge.addEventListener("click", () => {
+        if (state.lockedTileKey) {
+          state.lockedTileKey = null;
+          updateInspector();
+          render();
+        }
+      });
+
+      // View Mode Switcher
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modeButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.mode = btn.dataset.mode;
+          if (state.mode === "lens") {
+            showToast("Move cursor over the painting to use the X-Ray Lens");
+          }
+          render();
+        });
+      });
+
+      // Growth Parameter Slider & Play/Pause Loop
+      tSlider.addEventListener("input", () => {
+        state.t = parseFloat(tSlider.value);
+        tValue.textContent = state.t.toFixed(2);
+        render();
+      });
+
+      function animLoop(timestamp) {
+        if (!state.isPlaying) return;
+        if (!state.lastFrameTime) state.lastFrameTime = timestamp;
+        const dt = (timestamp - state.lastFrameTime) / 1000;
+        state.lastFrameTime = timestamp;
+
+        state.t += state.playDir * dt * 0.42;
+        if (state.t >= 1) {
+          state.t = 1;
+          state.playDir = -1;
+        } else if (state.t <= 0.02) {
+          state.t = 0.02;
+          state.playDir = 1;
+        }
+        tSlider.value = state.t.toFixed(3);
+        tValue.textContent = state.t.toFixed(2);
+        render();
+        requestAnimationFrame(animLoop);
+      }
+
+      btnPlay.addEventListener("click", () => {
+        state.isPlaying = !state.isPlaying;
+        if (state.isPlaying) {
+          if (state.t >= 0.99) {
+            state.t = 0.02;
+            state.playDir = 1;
+          }
+          btnPlay.textContent = "❚❚ Pause";
+          state.lastFrameTime = 0;
+          requestAnimationFrame(animLoop);
+        } else {
+          btnPlay.textContent = "▶ Play";
+        }
+      });
+
+      // Canvas Texture Toggle
+      btnTexture.addEventListener("click", () => {
+        state.textureOn = !state.textureOn;
+        btnTexture.textContent = `Canvas Texture: ${state.textureOn ? "ON" : "OFF"}`;
+        btnTexture.classList.toggle("active-toggle", state.textureOn);
+        render();
+      });
+
+      // Tile Seams Toggle
+      btnSeams.addEventListener("click", () => {
+        state.seamsOn = !state.seamsOn;
+        btnSeams.textContent = `Tile Seams: ${state.seamsOn ? "ON" : "OFF"}`;
+        btnSeams.classList.toggle("active-toggle", state.seamsOn);
+        render();
+      });
+
+      // High-Resolution PNG Export (2480x1680 matches exact 6.2:4.2 painted border ratio)
+      btnDownload.addEventListener("click", () => {
+        try {
+          const expCanvas = document.createElement("canvas");
+          expCanvas.width = 2480;
+          expCanvas.height = 1680;
+          const ectx = expCanvas.getContext("2d");
+
+          if (state.mode === "blueprint") {
+            drawArtwork(ectx, expCanvas.width, expCanvas.height, "blueprint", state.t, false, false, state.mode);
+            drawCoordinateGridOverlay(ectx, expCanvas.width, expCanvas.height, state.mode);
+          } else {
+            drawArtwork(ectx, expCanvas.width, expCanvas.height, "art", state.t, state.textureOn, state.seamsOn, state.mode);
+            if (state.mode === "grid") {
+              drawCoordinateGridOverlay(ectx, expCanvas.width, expCanvas.height, state.mode);
+            }
+          }
+
+          const link = document.createElement("a");
+          link.download = `raza_bindu_${state.mode}_t${state.t.toFixed(2)}.png`;
+          link.href = expCanvas.toDataURL("image/png");
+          link.click();
+          showToast("High-res PNG downloaded!");
+        } catch (err) {
+          showToast("Export failed in this browser context.");
+        }
+      });
+
+      // Fullscreen Toggle
+      btnFullscreen.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {
+            showToast("Fullscreen unavailable in this view.");
+          });
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      window.addEventListener("resize", render);
+
+      /* =========================================================
+         11. INITIALIZATION
+         ========================================================= */
+      function initApp() {
+        texturePattern = createCanvasTexture();
+        updateInspector();
+        render();
+      }
+
+      if (document.readyState === "complete") {
+        initApp();
+      } else {
+        window.addEventListener("load", initApp);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>String Art Cardioid — Art-Integrated Mathematics (CBSE Class XI, NEP 2020)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — GALLERY-GRADE MUSEUM EXHIBITION AESTHETIC (100% OFFLINE)
+       ========================================================================== */
+    :root {
+      --chrome-bg: #0f172a;
+      --chrome-surface: #1e293b;
+      --chrome-border: #334155;
+      --chrome-text: #f8fafc;
+      --chrome-muted: #94a3b8;
+
+      --panel-bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --card-alt: #f8fafc;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --crimson: #e11d48;
+      --crimson-soft: #ffe4e6;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+
+      --radius-sm: 7px;
+      --radius-md: 11px;
+      --radius-lg: 15px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.22);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --transition: 170ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      background: var(--chrome-bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       APP SHELL
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* TOP EXHIBITION CHROME BAR */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--chrome-bg);
+      border-bottom: 1px solid var(--chrome-border);
+      color: var(--chrome-text);
+      flex-shrink: 0;
+      z-index: 30;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0284c7 0%, #f59e0b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(2, 132, 199, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      color: var(--chrome-muted);
+    }
+
+    .team-badge {
+      padding: 1px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+
+    /* TOP BAR CONTROLS */
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pills {
+      display: inline-flex;
+      background: var(--chrome-surface);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--chrome-border);
+      gap: 2px;
+    }
+
+    .mode-pill {
+      border: none;
+      background: transparent;
+      color: var(--chrome-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .mode-pill:hover { color: #f8fafc; }
+
+    .mode-pill.active {
+      background: #f8fafc;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .mode-pill.active[data-mode="blueprint"] {
+      background: #0ea5e9;
+      color: #040916;
+    }
+
+    .preset-pills {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--chrome-border);
+      background: var(--chrome-surface);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .preset-btn:hover { border-color: #38bdf8; color: #ffffff; }
+    .preset-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .viz-status-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .viz-status-pill.visible { display: inline-flex; }
+
+    .viz-clear-btn {
+      border: none;
+      background: rgba(251, 191, 36, 0.28);
+      color: #ffffff;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.72rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viz-clear-btn:hover { background: #f59e0b; color: #0f172a; }
+
+    .btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--chrome-border);
+      background: var(--chrome-surface);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-top:hover { background: #334155; border-color: #64748b; }
+
+    .btn-top.primary {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-top.primary:hover { background: #0369a1; }
+
+    /* ==========================================================================
+       MAIN SPLIT WORKSPACE
+       ========================================================================== */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* CANVAS STAGE */
+    .stage-panel {
+      flex: 1 1 64%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #dfe4ec;
+      min-width: 0;
+      overflow: hidden;
+      transition: background-color 260ms ease;
+    }
+
+    .stage-panel.mode-grid { background: #eef2f6; }
+    .stage-panel.mode-blueprint { background: #040916; }
+
+    .canvas-container {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #mainCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* STAGE FLOATING OVERLAYS */
+    .stage-caption {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      pointer-events: none;
+      box-shadow: var(--shadow-sm);
+      z-index: 5;
+    }
+
+    .stage-panel.mode-blueprint .stage-caption {
+      background: rgba(10, 20, 44, 0.85);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+
+    .caption-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* COLLAPSIBLE COFFEE CUP CAUSTIC CARD ON STAGE */
+    .caustic-stage-card {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: min(295px, 44%);
+      border-radius: var(--radius-md);
+      background: rgba(255, 251, 235, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(217, 119, 6, 0.38);
+      box-shadow: var(--shadow-md);
+      font-size: 0.74rem;
+      line-height: 1.42;
+      color: #78350f;
+      z-index: 8;
+      overflow: hidden;
+    }
+
+    .stage-panel.mode-blueprint .caustic-stage-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+    }
+
+    .caustic-stage-card summary {
+      padding: 7px 11px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .caustic-stage-card summary::-webkit-details-marker { display: none; }
+    .caustic-stage-card summary::after { content: "▾"; transition: transform var(--transition); }
+    .caustic-stage-card[open] summary::after { transform: rotate(180deg); }
+
+    .caustic-stage-body {
+      padding: 0 11px 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-top: 1px solid rgba(217, 119, 6, 0.2);
+      padding-top: 7px;
+    }
+
+    /* BOTTOM PLAYBACK BAR */
+    .playback-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 690px);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f8fafc;
+      z-index: 10;
+    }
+
+    .play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #0284c7;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .play-btn:hover { background: #0369a1; transform: scale(1.06); }
+
+    .pb-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pb-icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .speed-btn {
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 42px;
+      flex-shrink: 0;
+    }
+
+    .weave-slider-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 110px;
+    }
+
+    .weave-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .weave-counter {
+      font-family: var(--font-mono);
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RIGHT SIDEBAR — 3 CLEAN TABS
+       ========================================================================== */
+    .sidebar {
+      width: 440px;
+      max-width: 38vw;
+      min-width: 340px;
+      background: var(--panel-bg);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #0f172a;
+      padding: 6px 8px 0 8px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 9px 9px 0 0;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-btn:hover { color: #f8fafc; background: rgba(255, 255, 255, 0.12); }
+
+    .tab-btn.active {
+      background: var(--panel-bg);
+      color: #0f172a;
+    }
+
+    .tab-panel {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 13px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-panel.active { display: flex; }
+
+    /* CARDS & FORM CONTROLS */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .control-group { margin-bottom: 11px; }
+    .control-group:last-child { margin-bottom: 0; }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .val-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--card-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+    }
+
+    .feas-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      margin-left: 4px;
+    }
+
+    .feas-badge.ok { background: var(--emerald-soft); color: #065f46; }
+    .feas-badge.warn { background: var(--amber-soft); color: #92400e; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(2, 132, 199, 0.38);
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 9px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .toggle-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .switch { position: relative; width: 38px; height: 20px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider-switch {
+      position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: background var(--transition);
+    }
+    .slider-switch::before {
+      content: ""; position: absolute; height: 14px; width: 14px; left: 3px; bottom: 3px;
+      background: #ffffff; border-radius: 50%; transition: transform var(--transition);
+    }
+    .switch input:checked + .slider-switch { background: var(--accent); }
+    .switch input:checked + .slider-switch::before { transform: translateX(18px); }
+
+    /* INSPECTOR STYLES */
+    .lock-badge {
+      display: none;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .lock-badge.visible { display: inline-flex; }
+
+    .unlock-btn {
+      display: none;
+      border: 1px solid var(--border-strong);
+      background: var(--card-alt);
+      color: var(--text-primary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .unlock-btn.visible { display: inline-flex; }
+
+    .status-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .status-chip {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .status-chip.warn { background: var(--amber-soft); color: #92400e; }
+    .status-chip.crimson { background: var(--crimson-soft); color: var(--crimson); }
+
+    .inspector-empty {
+      padding: 15px 10px;
+      text-align: center;
+      background: var(--card-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .inspector-content { display: none; flex-direction: column; gap: 8px; }
+    .inspector-content.visible { display: flex; }
+
+    .math-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .math-box-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .math-eq {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      line-height: 1.46;
+      word-break: break-word;
+    }
+
+    .math-eq strong { color: var(--accent); }
+
+    .viva-box {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-size: 0.77rem;
+      line-height: 1.48;
+      color: #065f46;
+    }
+
+    .viva-box .viva-title {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+      margin-bottom: 3px;
+    }
+
+    /* TAB 2: CBSE XI SYLLABUS (14 CHAPTERS) */
+    .unit-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .unit-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .unit-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .unit-pill.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+
+    .ch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ch-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ch-card.hidden { display: none; }
+
+    .ch-card summary {
+      padding: 10px 12px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .ch-card summary::-webkit-details-marker { display: none; }
+    .ch-card summary::after { content: "▸"; color: var(--text-muted); transition: transform var(--transition); }
+    .ch-card[open] summary::after { transform: rotate(90deg); color: var(--accent); }
+    .ch-card[open] summary { border-bottom: 1px solid var(--border-subtle); background: var(--card-alt); }
+
+    .ch-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .ch-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ch-body {
+      padding: 10px 12px;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ch-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 6px 8px;
+      color: var(--text-primary);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .viz-toggle-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .viz-toggle-btn:hover { background: var(--accent); color: #ffffff; }
+    .viz-toggle-btn.active {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .viz-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hist-wrap {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 6px;
+    }
+
+    /* TAB 3: VIVA & SUMMARY */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+    }
+
+    .summary-table th, .summary-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 6px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .summary-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .summary-table tr:nth-child(even) td { background: var(--card-alt); }
+
+    .viva-script-card {
+      background: var(--card-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 9px 11px;
+      font-size: 0.77rem;
+      line-height: 1.48;
+    }
+
+    .viva-script-card h4 {
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .shortcuts-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding: 2px 2px 6px 2px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 200ms ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      html, body { overflow: auto; }
+      .app-shell { height: auto; min-height: 100vh; overflow: visible; }
+      .workspace { flex-direction: column; overflow: visible; }
+      .stage-panel { height: 65vh; min-height: 440px; }
+      .sidebar { width: 100%; max-width: 100%; min-width: 0; border-left: none; border-top: 1px solid var(--border-strong); }
+    }
+
+    /* ==========================================================================
+       CLEAN A4 PRINT HANDOUT STYLES (@media print)
+       ========================================================================== */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body { background: #ffffff !important; color: #000000 !important; overflow: visible !important; height: auto !important; }
+      .top-bar, .stage-panel, .sidebar-tabs, #tabControls, #tabSyllabus, .no-print, .toast { display: none !important; }
+      .app-shell, .workspace, .sidebar, #tabViva {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .print-header { display: block !important; margin-bottom: 12px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; margin-bottom: 10px; }
+      .summary-table th { background: #1e293b !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    .print-header { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP EXHIBITION CHROME BAR -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5" stroke-opacity="0.5"></circle>
+            <path d="M12 2.5C17 6 19.5 11 16 15.5C13.5 18.5 12 16 12 12C12 16 10.5 18.5 8 15.5C4.5 11 7 6 12 2.5Z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>String Art Cardioid &mdash; Art-Integrated Mathematics</h1>
+          <div class="brand-meta">
+            <span>CBSE Class XI (Code 041) &bull; NEP 2020</span>
+            <span class="team-badge">Hardik Tare XI &amp; Team</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <!-- 3 Visual Modes -->
+        <nav class="mode-pills" role="tablist" aria-label="Exhibition Visual Modes">
+          <button class="mode-pill active" data-mode="board" role="tab">Plywood Board</button>
+          <button class="mode-pill" data-mode="grid" role="tab">Coordinate Grid</button>
+          <button class="mode-pill" data-mode="blueprint" role="tab">Blueprint / X-Ray</button>
+        </nav>
+
+        <!-- Quick k-Presets -->
+        <div class="preset-pills" id="topPresets" aria-label="Curve Presets">
+          <button class="preset-btn active" data-k="2">k=2 Cardioid</button>
+          <button class="preset-btn" data-k="3">k=3 Nephroid</button>
+          <button class="preset-btn" data-k="4">k=4 3-Cusp</button>
+          <button class="preset-btn" data-k="51">k=51 Mod Star</button>
+        </div>
+
+        <!-- Active Chapter Visualizer Pill -->
+        <div class="viz-status-pill" id="vizStatusPill">
+          <span id="vizStatusText">Overlay Active</span>
+          <button class="viz-clear-btn" id="btnClearViz" title="Clear Chapter Overlay (Esc)">&times;</button>
+        </div>
+
+        <!-- Exhibition Utilities -->
+        <button class="btn-top" id="btnFullscreen" title="Fullscreen (F)">Fullscreen</button>
+        <button class="btn-top primary" id="btnExportPng" title="Export 2400x1800 High-Res Exhibition PNG">Export PNG</button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: INTERACTIVE CANVAS STAGE -->
+      <section class="stage-panel" id="stagePanel">
+        <div class="stage-caption">
+          <span class="caption-dot"></span>
+          <span id="captionText">55 cm &times; 40 cm Sunmica Plywood &bull; R = 16.0 cm &bull; N = 120 &bull; k = 2</span>
+        </div>
+
+        <!-- Collapsible Coffee Cup Caustic Card -->
+        <details class="caustic-stage-card">
+          <summary>Coffee Cup Caustic (Optics)</summary>
+          <div class="caustic-stage-body">
+            <div><strong>k = 2 (Cardioid):</strong> Light from a <em>point source on the rim</em> of a circular mug reflects along these exact chords, focusing into a bright Cardioid with its cusp at (&minus;R/3, 0).</div>
+            <div><strong>k = 3 (Nephroid):</strong> <em>Parallel sunlight rays</em> reflecting inside a circular coffee cup create a crisp 2-cusped Nephroid light curve!</div>
+          </div>
+        </details>
+
+        <div class="canvas-container" id="canvasContainer">
+          <canvas id="mainCanvas"></canvas>
+        </div>
+
+        <!-- Bottom Playback Bar -->
+        <div class="playback-bar" aria-label="Live Thread-Weaving Animation">
+          <button class="play-btn" id="btnPlayPause" title="Play / Pause (Space)">
+            <svg id="iconPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="iconPause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="pb-icon-btn" id="btnResetWeave" title="Reset Weaving (R)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </button>
+          <button class="speed-btn" id="btnSpeed" title="Cycle Playback Speed">1&times;</button>
+          <div class="weave-slider-wrap">
+            <div class="weave-label-row">
+              <span>Live Thread-Weaving Progress</span>
+              <span class="weave-counter" id="weaveCounter">120 / 120</span>
+            </div>
+            <input type="range" id="sliderWeave" min="0" max="120" value="120" step="1" />
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR (3 CLEAN TABS) -->
+      <aside class="sidebar">
+        <div class="sidebar-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="tabControls" role="tab">Controls &amp; Inspector</button>
+          <button class="tab-btn" data-tab="tabSyllabus" role="tab">CBSE XI Syllabus (14 Ch.)</button>
+          <button class="tab-btn" data-tab="tabViva" role="tab">Viva &amp; Summary</button>
+        </div>
+
+        <!-- ================================================================
+             TAB 1: CONTROLS & INSPECTOR
+             ================================================================ -->
+        <div class="tab-panel active" id="tabControls">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Physical Model &amp; Curve Parameters</span>
+            </div>
+
+            <!-- Nails N -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderN">Number of Nails (N)</label>
+                <span class="val-pill" id="valN">120</span>
+              </div>
+              <input type="range" id="sliderN" min="12" max="240" value="120" step="1" />
+            </div>
+
+            <!-- Multiplier k -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderK">Multiplier (k)</label>
+                <span class="val-pill" id="valK">2 (Cardioid)</span>
+              </div>
+              <input type="range" id="sliderK" min="2" max="60" value="2" step="1" />
+            </div>
+
+            <!-- Radius R with Ch 5 Feasible Badge -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderR">Circle Radius (R cm) <span class="feas-badge ok" id="feasBadgeTop">OPTIMAL</span></label>
+                <span class="val-pill" id="valR">16.0 cm</span>
+              </div>
+              <input type="range" id="sliderR" min="10" max="18" value="16" step="0.5" />
+            </div>
+
+            <!-- Thread Opacity & Weight -->
+            <div class="grid-2">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="sliderOpacity">Thread Opacity</label>
+                  <span class="val-pill" id="valOpacity">75%</span>
+                </div>
+                <input type="range" id="sliderOpacity" min="15" max="100" value="75" step="5" />
+              </div>
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="sliderWeight">Thread Weight</label>
+                  <span class="val-pill" id="valWeight">1.0 px</span>
+                </div>
+                <input type="range" id="sliderWeight" min="0.5" max="2.5" value="1.0" step="0.1" />
+              </div>
+            </div>
+
+            <!-- Overlays -->
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span>True Analytical Curve<span class="toggle-sub">Exact epicycloid envelope x(t), y(t)</span></span>
+                <span class="switch"><input type="checkbox" id="toggleCurve" /><span class="slider-switch"></span></span>
+              </label>
+              <label class="toggle-row">
+                <span>Cusps &amp; Tangency Point T<span class="toggle-sub">Cusp markers + 1:k Section Formula dot T</span></span>
+                <span class="switch"><input type="checkbox" id="toggleCusps" checked /><span class="slider-switch"></span></span>
+              </label>
+              <label class="toggle-row">
+                <span>Nail Numbers<span class="toggle-sub">Major nail indices around perimeter</span></span>
+                <span class="switch"><input type="checkbox" id="toggleLabels" /><span class="slider-switch"></span></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE NAIL & THREAD MATH INSPECTOR -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Nail &amp; Thread Math Inspector</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="lock-badge" id="lockBadge">LOCKED</span>
+                <button class="unlock-btn" id="btnUnlock">Unlock (Esc)</button>
+              </div>
+            </div>
+
+            <div class="inspector-empty" id="inspectorEmpty">
+              Hover over any <strong>nail</strong> or <strong>thread chord</strong> on the board to inspect its Class 11 equations.<br>
+              <strong>Click</strong> to lock for judges, then use <strong>&larr; / &rarr;</strong> keys to step nail-by-nail.
+            </div>
+
+            <div class="inspector-content" id="inspectorContent">
+              <div class="status-chips" id="inspBadges"></div>
+
+              <div class="math-box">
+                <div class="math-box-label">Modular Mapping: i &rarr; (k &middot; i) mod N</div>
+                <div class="math-eq" id="inspMapping"></div>
+              </div>
+
+              <div class="grid-2">
+                <div class="math-box">
+                  <div class="math-box-label">Start Angle (&theta;&#8321;)</div>
+                  <div class="math-eq" id="inspTheta1"></div>
+                </div>
+                <div class="math-box">
+                  <div class="math-box-label">End Angle (&theta;&#8322;)</div>
+                  <div class="math-eq" id="inspTheta2"></div>
+                </div>
+              </div>
+
+              <div class="math-box">
+                <div class="math-box-label">Endpoints P&#7522;(x&#8321;, y&#8321;) &amp; Q&#7522;(x&#8322;, y&#8322;)</div>
+                <div class="math-eq" id="inspCoords"></div>
+              </div>
+
+              <div class="math-box">
+                <div class="math-box-label">Chord Length L&#7522;, Origin Distance d&#7522; &amp; 1:k Tangency T&#7522;</div>
+                <div class="math-eq" id="inspMetrics"></div>
+              </div>
+
+              <div class="math-box">
+                <div class="math-box-label">Class 11 Straight-Line Equations</div>
+                <div class="math-eq" id="inspLineEq"></div>
+              </div>
+
+              <div class="viva-box">
+                <div class="viva-title">2-Sentence Viva Explanation</div>
+                <div id="inspViva"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="shortcuts-bar">
+            <span><span class="kbd">Space</span> Play/Pause</span>
+            <span><span class="kbd">R</span> Reset</span>
+            <span><span class="kbd">F</span> Fullscreen</span>
+            <span><span class="kbd">Esc</span> Unlock / Clear</span>
+            <span><span class="kbd">&larr;</span><span class="kbd">&rarr;</span> Step Nail</span>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             TAB 2: CBSE XI SYLLABUS (14 CHAPTERS)
+             ================================================================ -->
+        <div class="tab-panel" id="tabSyllabus">
+          <div class="unit-filter-bar" id="unitFilterBar">
+            <button class="unit-pill active" data-unit="all">All (14)</button>
+            <button class="unit-pill" data-unit="1">I. Sets &amp; Func (1&ndash;3)</button>
+            <button class="unit-pill" data-unit="2">II. Algebra (4&ndash;8)</button>
+            <button class="unit-pill" data-unit="3">III. Coord Geom (9&ndash;11)</button>
+            <button class="unit-pill" data-unit="4">IV. Calculus (12)</button>
+            <button class="unit-pill" data-unit="5">V. Stats &amp; Prob (13&ndash;14)</button>
+          </div>
+
+          <div class="ch-list" id="chList">
+            <!-- Ch 1 -->
+            <details class="ch-card" data-unit="1" open>
+              <summary><span class="ch-title-wrap"><span class="ch-num">1</span> Sets</span></summary>
+              <div class="ch-body">
+                <div class="ch-mono" id="ch1Content"></div>
+                <button class="viz-toggle-btn" data-viz="ch1">Highlight Sets (Range / Unused / Fixed F)</button>
+              </div>
+            </details>
+
+            <!-- Ch 2 -->
+            <details class="ch-card" data-unit="1">
+              <summary><span class="ch-title-wrap"><span class="ch-num">2</span> Relations &amp; Functions</span></summary>
+              <div class="ch-body"><div class="ch-mono" id="ch2Content"></div></div>
+            </details>
+
+            <!-- Ch 3 -->
+            <details class="ch-card" data-unit="1">
+              <summary><span class="ch-title-wrap"><span class="ch-num">3</span> Trigonometric Functions</span></summary>
+              <div class="ch-body"><div class="ch-mono" id="ch3Content"></div></div>
+            </details>
+
+            <!-- Ch 4 -->
+            <details class="ch-card" data-unit="2">
+              <summary><span class="ch-title-wrap"><span class="ch-num">4</span> Complex Numbers &amp; Quadratics</span></summary>
+              <div class="ch-body">
+                <div class="ch-mono" id="ch4Content"></div>
+                <button class="viz-toggle-btn" data-viz="ch4">Show Argand Conjugate &amp; Incoming Roots</button>
+              </div>
+            </details>
+
+            <!-- Ch 5 -->
+            <details class="ch-card" data-unit="2">
+              <summary><span class="ch-title-wrap"><span class="ch-num">5</span> Linear Inequalities</span></summary>
+              <div class="ch-body"><div class="ch-mono" id="ch5Content"></div></div>
+            </details>
+
+            <!-- Ch 6 -->
+            <details class="ch-card" data-unit="2">
+              <summary><span class="ch-title-wrap"><span class="ch-num">6</span> Permutations &amp; Combinations</span></summary>
+              <div class="ch-body"><div class="ch-mono" id="ch6Content"></div></div>
+            </details>
+
+            <!-- Ch 7 -->
+            <details class="ch-card" data-unit="2">
+              <summary><span class="ch-title-wrap"><span class="ch-num">7</span> Binomial Theorem</span></summary>
+              <div class="ch-body"><div class="ch-mono" id="ch7Content"></div></div>
+            </details>
+
+            <!-- Ch 8 -->
+            <details class="ch-card" data-unit="2">
+              <summary><span class="ch-title-wrap"><span class="ch-num">8</span> Sequences &amp; Series</span></summary>
+              <div class="ch-body">
+                <div class="ch-mono" id="ch8Content"></div>
+                <button class="viz-toggle-btn" data-viz="ch8">Trace G.P. Orbit on Board</button>
+              </div>
+            </details>
+
+            <!-- Ch 9 -->
+            <details class="ch-card" data-unit="3">
+              <summary><span class="ch-title-wrap"><span class="ch-num">9</span> Straight Lines</span></summary>
+              <div class="ch-body">
+                <div class="ch-mono" id="ch9Content"></div>
+                <button class="viz-toggle-btn" data-viz="ch9">Draw Normal Distance d&#7522;</button>
+              </div>
+            </details>
+
+            <!-- Ch 10 -->
+            <details class="ch-card" data-unit="3">
+              <summary><span class="ch-title-wrap"><span class="ch-num">10</span> Conic Sections</span></summary>
+              <div class="ch-body">
+                <div class="ch-mono" id="ch10Content"></div>
+                <button class="viz-toggle-btn" data-viz="ch10">Show Rolling Epicycloid Circle</button>
+              </div>
+            </details>
+
+            <!-- Ch 11 -->
+            <details class="ch-card" data-unit="3">
+              <summary><span class="ch-title-wrap"><span class="ch-num">11</span> Introduction to 3D Geometry</span></summary>
+              <div class="ch-body">
+                <div class="control-label-row" style="margin-bottom:2px;">
+                  <label for="sliderDz">Nail Height Difference (&Delta;z cm)</label>
+                  <span class="val-pill" id="valDz">0.5 cm</span>
+                </div>
+                <input type="range" id="sliderDz" min="0" max="1.5" value="0.5" step="0.1" />
+                <div class="ch-mono" id="ch11Content"></div>
+              </div>
+            </details>
+
+            <!-- Ch 12 -->
+            <details class="ch-card" data-unit="4">
+              <summary><span class="ch-title-wrap"><span class="ch-num">12</span> Limits &amp; Derivatives</span></summary>
+              <div class="ch-body"><div class="ch-mono" id="ch12Content"></div></div>
+            </details>
+
+            <!-- Ch 13 -->
+            <details class="ch-card" data-unit="5">
+              <summary><span class="ch-title-wrap"><span class="ch-num">13</span> Statistics</span></summary>
+              <div class="ch-body">
+                <div class="ch-mono" id="ch13Content"></div>
+                <div class="hist-wrap" id="ch13Histogram"></div>
+              </div>
+            </details>
+
+            <!-- Ch 14 -->
+            <details class="ch-card" data-unit="5">
+              <summary><span class="ch-title-wrap"><span class="ch-num">14</span> Probability</span></summary>
+              <div class="ch-body">
+                <div class="ch-mono" id="ch14Content"></div>
+                <div class="viz-btn-row">
+                  <button class="viz-toggle-btn" data-viz="ch14A">Highlight Event A (L &gt; R)</button>
+                  <button class="viz-toggle-btn" data-viz="ch14B">Highlight Event B (d &lt; R/2)</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             TAB 3: VIVA & SUMMARY
+             ================================================================ -->
+        <div class="tab-panel" id="tabViva">
+          <div class="print-header">
+            <h2 style="font-size:16pt;margin-bottom:4px;">String Art Cardioid &mdash; Complete CBSE Class XI Mathematics Map</h2>
+            <p style="font-size:10pt;color:#334155;" id="printMetaLine">Hardik Tare XI &amp; Team &bull; Art-Integrated Mathematics (NEP 2020) &bull; 55 cm &times; 40 cm Plywood, N = 120, R = 16.0 cm, k = 2</p>
+          </div>
+
+          <div class="card no-print" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <div style="font-size:0.82rem;font-weight:700;">Judge Handout &amp; Viva Sheet</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">Prints clean A4 table + 4-student script</div>
+            </div>
+            <button class="btn-top primary" id="btnPrintHandout">Print A4 Syllabus Handout</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><span class="card-title">Live 14-Chapter Syllabus Summary Table</span></div>
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th style="width:12%;">Ch.</th>
+                  <th style="width:30%;">Chapter Name</th>
+                  <th>Live Role in Model</th>
+                </tr>
+              </thead>
+              <tbody id="summaryTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+            <div class="card-header" style="margin-bottom:2px;"><span class="card-title">4-Student Exhibition Viva Script (~4 min)</span></div>
+
+            <div class="viva-script-card">
+              <h4>Presenter 1 &mdash; Foundations &amp; Craft (Ch 1, 2, 3, 5)</h4>
+              &ldquo;Welcome! Our 55&times;40 cm Sunmica plywood holds <strong>N = 120</strong> nails at radius <strong>R = 16 cm</strong>&mdash;proven optimal by <strong>Linear Inequalities</strong> so the wood never splits. Every nail belongs to universal set U = {0..119}, and the many-one function <strong>f(i) = 2i mod 120</strong> maps every thread to an even nail. Using <strong>Trigonometric Functions</strong>, each chord has exact length 2R sin(&theta;/2) and slope &minus;cot(3&theta;/2).&rdquo;
+            </div>
+
+            <div class="viva-script-card" style="border-left-color:#d97706;">
+              <h4>Presenter 2 &mdash; Algebra &amp; Hidden Patterns (Ch 4, 6, 7, 8)</h4>
+              &ldquo;In the <strong>Argand Plane</strong>, our cardioid rule is simply complex squaring <strong>z &rarr; z&sup2;/R</strong>, with conjugate symmetry across the x-axis. Out of 7,140 possible chords (<strong><sup>120</sup>C<sub>2</sub></strong>), just <strong>118 distinct threads (1.65%)</strong> build the entire heart! Expanding (cos&theta; + &iota;sin&theta;)<sup>k</sup> via the <strong>Binomial Theorem</strong> unlocks Nephroids and star curves, while continuous threads trace <strong>G.P. orbits</strong> (1&rarr;2&rarr;4&rarr;8&rarr;16&rarr;32&rarr;64&rarr;8) totaling ~24.45 m.&rdquo;
+            </div>
+
+            <div class="viva-script-card" style="border-left-color:#059669;">
+              <h4>Presenter 3 &mdash; Geometry &amp; Calculus Proof (Ch 9, 10, 11, 12)</h4>
+              &ldquo;Each straight thread rotates by a constant <strong>4.5&deg;</strong> in <strong>Normal Form</strong>, creating the envelope of a rolling circle of radius R/3 (<strong>Conic Sections</strong>). In <strong>3D Geometry</strong>, nail height places all strings in Octants I&ndash;IV, and the 1:2 Section Formula gives the exact tangency point T. Finally, <strong>Limits &amp; Derivatives</strong> prove via the Product Rule that the curve&rsquo;s tangent slope equals the thread&rsquo;s straight-line slope at every point!&rdquo;
+            </div>
+
+            <div class="viva-script-card" style="border-left-color:#7c3aed;">
+              <h4>Presenter 4 &mdash; Data, Probability &amp; Optics (Ch 13, 14)</h4>
+              &ldquo;Analyzing all 120 thread lengths in <strong>Statistics</strong> gives Mean 20.37 cm, Median 22.63 cm (negatively skewed toward the dark cusp), and Standard Deviation 9.85 cm. In <strong>Probability</strong>, picking a random nail gives P(L &gt; R) = 79/120 and P(odd destination) = 0. Best of all, light reflecting inside a circular coffee mug follows these exact chords&mdash;turning Class 11 math into visible art!&rdquo;
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         CONSTANTS & APPLICATION STATE
+         ======================================================================== */
+      const BOARD_W = 55; // cm
+      const BOARD_H = 40; // cm
+      const SPEEDS = [0.5, 1, 2, 4];
+
+      const state = {
+        mode: 'board',          // 'board' | 'grid' | 'blueprint'
+        N: 120,                 // 12..240
+        k: 2,                   // 2..60
+        R: 16.0,                // 10.0..18.0 cm
+        opacity: 75,            // 15..100 %
+        weight: 1.0,            // 0.5..2.5 px
+        dz: 0.5,                // 0.0..1.5 cm (Ch 11)
+        wovenCount: 120,
+        isPlaying: false,
+        speedIdx: 1,
+        showCurve: false,
+        showCusps: true,
+        showLabels: false,
+        activeViz: null,        // null | 'ch1' | 'ch4' | 'ch8' | 'ch9' | 'ch10' | 'ch14A' | 'ch14B'
+        hoveredIndex: null,
+        lockedIndex: null,
+        lastFrameTime: 0,
+        canvasWidth: 800,
+        canvasHeight: 600,
+        dpr: Math.min(window.devicePixelRatio || 1, 2)
+      };
+
+      /* ========================================================================
+         DOM REFERENCES
+         ======================================================================== */
+      const canvas = document.getElementById('mainCanvas');
+      const ctx = canvas.getContext('2d');
+      const canvasContainer = document.getElementById('canvasContainer');
+      const stagePanel = document.getElementById('stagePanel');
+      const captionText = document.getElementById('captionText');
+      const vizStatusPill = document.getElementById('vizStatusPill');
+      const vizStatusText = document.getElementById('vizStatusText');
+      const btnClearViz = document.getElementById('btnClearViz');
+
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const iconPlay = document.getElementById('iconPlay');
+      const iconPause = document.getElementById('iconPause');
+      const btnResetWeave = document.getElementById('btnResetWeave');
+      const btnSpeed = document.getElementById('btnSpeed');
+      const sliderWeave = document.getElementById('sliderWeave');
+      const weaveCounter = document.getElementById('weaveCounter');
+
+      const sliderN = document.getElementById('sliderN');
+      const valN = document.getElementById('valN');
+      const sliderK = document.getElementById('sliderK');
+      const valK = document.getElementById('valK');
+      const sliderR = document.getElementById('sliderR');
+      const valR = document.getElementById('valR');
+      const feasBadgeTop = document.getElementById('feasBadgeTop');
+      const sliderOpacity = document.getElementById('sliderOpacity');
+      const valOpacity = document.getElementById('valOpacity');
+      const sliderWeight = document.getElementById('sliderWeight');
+      const valWeight = document.getElementById('valWeight');
+      const sliderDz = document.getElementById('sliderDz');
+      const valDz = document.getElementById('valDz');
+
+      const toggleCurve = document.getElementById('toggleCurve');
+      const toggleCusps = document.getElementById('toggleCusps');
+      const toggleLabels = document.getElementById('toggleLabels');
+
+      const lockBadge = document.getElementById('lockBadge');
+      const btnUnlock = document.getElementById('btnUnlock');
+      const inspectorEmpty = document.getElementById('inspectorEmpty');
+      const inspectorContent = document.getElementById('inspectorContent');
+      const inspBadges = document.getElementById('inspBadges');
+      const inspMapping = document.getElementById('inspMapping');
+      const inspTheta1 = document.getElementById('inspTheta1');
+      const inspTheta2 = document.getElementById('inspTheta2');
+      const inspCoords = document.getElementById('inspCoords');
+      const inspMetrics = document.getElementById('inspMetrics');
+      const inspLineEq = document.getElementById('inspLineEq');
+      const inspViva = document.getElementById('inspViva');
+
+      const toastEl = document.getElementById('toast');
+
+      /* ========================================================================
+         MATH UTILITIES (ZERO -0.00, ZERO NaN)
+         ======================================================================== */
+      function cleanZero(v) {
+        if (!Number.isFinite(v)) return 0;
+        return Math.abs(v) < 1e-9 ? 0 : v;
+      }
+
+      function fmt(v, digits = 2) {
+        const c = cleanZero(v);
+        const s = c.toFixed(digits);
+        return s === '-0.00' || s === '-0.000' || s === '-0.0' || s === '-0' ? s.slice(1) : s;
+      }
+
+      function fmtSigned(v, digits = 2) {
+        const c = cleanZero(v);
+        return (c >= 0 ? '+ ' : '− ') + fmt(Math.abs(c), digits);
+      }
+
+      function gcd(a, b) {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b) { const t = b; b = a % b; a = t; }
+        return a || 1;
+      }
+
+      function formatPiFrac(index, N) {
+        if (index === 0) return '0 rad';
+        const num = 2 * index;
+        const g = gcd(num, N);
+        const p = num / g, q = N / g;
+        if (q === 1) return p === 1 ? 'π rad' : `${p}π rad`;
+        return p === 1 ? `π/${q} rad` : `${p}π/${q} rad`;
+      }
+
+      function getCurveName(k) {
+        if (k === 2) return 'Cardioid';
+        if (k === 3) return 'Nephroid';
+        if (k === 4) return '3-Cusp Epicycloid';
+        if (k === 51) return 'Mod Star';
+        return `${k - 1}-Cusp Epicycloid`;
+      }
+
+      function getChord(i, N, k, R) {
+        const theta1 = (2 * Math.PI * i) / N;
+        const j = (k * i) % N;
+        const theta2 = (2 * Math.PI * j) / N;
+        const x1u = cleanZero(Math.cos(theta1));
+        const y1u = cleanZero(Math.sin(theta1));
+        const x2u = cleanZero(Math.cos(theta2));
+        const y2u = cleanZero(Math.sin(theta2));
+        const x1 = cleanZero(x1u * R), y1 = cleanZero(y1u * R);
+        const x2 = cleanZero(x2u * R), y2 = cleanZero(y2u * R);
+        const dx = x2 - x1, dy = y2 - y1;
+        const L = Math.hypot(dx, dy);
+        // Perpendicular distance from origin: R * |cos((theta2 - theta1)/2)|
+        const d = cleanZero(R * Math.abs(Math.cos((theta2 - theta1) / 2)));
+        // 1:k Section Formula tangency point T
+        const txu = cleanZero((k * x1u + x2u) / (k + 1));
+        const tyu = cleanZero((k * y1u + y2u) / (k + 1));
+        const tx = cleanZero(txu * R), ty = cleanZero(tyu * R);
+        // Normal form angle omega (normalized so p >= 0)
+        let omega = ((theta1 + theta2) / 2) % (2 * Math.PI);
+        let pVal = R * Math.cos((theta2 - theta1) / 2);
+        if (pVal < -1e-9) {
+          pVal = -pVal;
+          omega = (omega + Math.PI) % (2 * Math.PI);
+        }
+        pVal = cleanZero(pVal);
+        return { i, j, theta1, theta2, x1u, y1u, x2u, y2u, x1, y1, x2, y2, dx, dy, L, d, txu, tyu, tx, ty, omega, pVal };
+      }
+
+      function computeGPOrbit(start, N, k) {
+        const seq = [];
+        const seen = new Map();
+        let cur = start % N;
+        let cycleStart = -1;
+        for (let step = 0; step <= N + 2; step++) {
+          if (seen.has(cur)) {
+            cycleStart = seen.get(cur);
+            seq.push(cur);
+            break;
+          }
+          seen.set(cur, seq.length);
+          seq.push(cur);
+          cur = (k * cur) % N;
+        }
+        return { seq, cycleStart };
+      }
+
+      /* ========================================================================
+         PROCEDURAL SUNMICA TEXTURE
+         ======================================================================== */
+      let sunmicaCanvas = null;
+      function getSunmicaPattern(targetCtx) {
+        if (!sunmicaCanvas) {
+          sunmicaCanvas = document.createElement('canvas');
+          sunmicaCanvas.width = 128;
+          sunmicaCanvas.height = 128;
+          const p = sunmicaCanvas.getContext('2d');
+          p.fillStyle = '#f5f3ee';
+          p.fillRect(0, 0, 128, 128);
+          for (let y = 0; y < 128; y += 2) {
+            for (let x = 0; x < 128; x += 2) {
+              const v = ((x * 37 + y * 17) % 19) - 9;
+              p.fillStyle = v > 0 ? 'rgba(255,255,255,0.24)' : 'rgba(176,168,154,0.06)';
+              p.fillRect(x, y, 2, 2);
+            }
+          }
+          p.strokeStyle = 'rgba(205, 198, 186, 0.14)';
+          p.lineWidth = 1;
+          for (let y = 4; y < 128; y += 16) {
+            p.beginPath(); p.moveTo(0, y); p.lineTo(128, y); p.stroke();
+          }
+        }
+        return targetCtx.createPattern(sunmicaCanvas, 'repeat');
+      }
+
+      /* ========================================================================
+         LAYOUT & COORDINATE TRANSFORM
+         ======================================================================== */
+      function computeGeom(w, h, mode, Rcm) {
+        const padTop = 52, padBottom = 82, padSide = 28;
+        const availW = Math.max(200, w - padSide * 2);
+        const availH = Math.max(200, h - padTop - padBottom);
+        const cx = w / 2;
+        const cy = padTop + availH / 2;
+
+        if (mode === 'board') {
+          const aspect = BOARD_W / BOARD_H;
+          let bw = availW, bh = bw / aspect;
+          if (bh > availH) { bh = availH; bw = bh * aspect; }
+          const cmToPx = bw / BOARD_W;
+          const R = Rcm * cmToPx;
+          return { cx, cy, R, cmToPx, bw, bh };
+        } else {
+          const R = Math.min(availW, availH) * 0.42;
+          const cmToPx = R / Rcm;
+          return { cx, cy, R, cmToPx, bw: BOARD_W * cmToPx, bh: BOARD_H * cmToPx };
+        }
+      }
+
+      function toCanvas(xu, yu, g) {
+        return { x: g.cx + xu * g.R, y: g.cy - yu * g.R };
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+
+      /* ========================================================================
+         CORE CANVAS RENDERER (LIVE + 2400x1800 PNG EXPORT)
+         ======================================================================== */
+      function renderScene(c, w, h, opt) {
+        const { mode, N, k, R: Rcm, opacity, weight, wovenCount, showCurve, showCusps, showLabels, activeViz, activeIdx, isPlaying, isExport } = opt;
+        const g = computeGeom(w, h, mode, Rcm);
+        const s = isExport ? w / 1000 : 1;
+
+        c.save();
+
+        // 1. Stage Background
+        if (mode === 'board') {
+          const bg = c.createRadialGradient(g.cx, g.cy, g.R * 0.3, g.cx, g.cy, Math.max(w, h) * 0.8);
+          bg.addColorStop(0, '#eef1f6');
+          bg.addColorStop(1, '#d8dfe9');
+          c.fillStyle = bg;
+          c.fillRect(0, 0, w, h);
+        } else if (mode === 'grid') {
+          c.fillStyle = '#f8fafc';
+          c.fillRect(0, 0, w, h);
+        } else {
+          const bp = c.createRadialGradient(g.cx, g.cy, g.R * 0.1, g.cx, g.cy, Math.max(w, h) * 0.8);
+          bp.addColorStop(0, '#0a1b3b');
+          bp.addColorStop(1, '#040916');
+          c.fillStyle = bp;
+          c.fillRect(0, 0, w, h);
+        }
+
+        // 2. Mode Backdrop
+        if (mode === 'board') {
+          const bx = g.cx - g.bw / 2, by = g.cy - g.bh / 2;
+          const rim = Math.max(6, 9 * s), cr = 10 * s;
+
+          c.save();
+          c.shadowColor = 'rgba(15, 23, 42, 0.25)';
+          c.shadowBlur = 30 * s;
+          c.shadowOffsetY = 12 * s;
+          const wg = c.createLinearGradient(bx, by, bx + g.bw, by + g.bh);
+          wg.addColorStop(0, '#c89d6c');
+          wg.addColorStop(0.5, '#b08250');
+          wg.addColorStop(1, '#855c34');
+          roundRect(c, bx - rim, by - rim, g.bw + rim * 2, g.bh + rim * 2, cr + 3 * s);
+          c.fillStyle = wg;
+          c.fill();
+          c.restore();
+
+          // Sunmica laminate
+          c.save();
+          roundRect(c, bx, by, g.bw, g.bh, cr);
+          c.fillStyle = getSunmicaPattern(c);
+          c.fill();
+          c.strokeStyle = 'rgba(120, 90, 58, 0.35)';
+          c.lineWidth = 1.4 * s;
+          c.stroke();
+
+          // Subtle pencil compass circle
+          c.beginPath();
+          c.arc(g.cx, g.cy, g.R, 0, Math.PI * 2);
+          c.strokeStyle = 'rgba(100, 116, 139, 0.24)';
+          c.lineWidth = 1 * s;
+          c.stroke();
+
+          // Engraved Brass Plaque at bottom-right
+          const pw = 210 * s, ph = 25 * s;
+          const px = bx + g.bw - pw - 12 * s, py = by + g.bh - ph - 10 * s;
+          const pg = c.createLinearGradient(px, py, px + pw, py + ph);
+          pg.addColorStop(0, '#2a231b');
+          pg.addColorStop(0.5, '#1c1813');
+          pg.addColorStop(1, '#342b20');
+          roundRect(c, px, py, pw, ph, 4 * s);
+          c.fillStyle = pg;
+          c.fill();
+          c.strokeStyle = '#d4af37';
+          c.lineWidth = 1.2 * s;
+          c.stroke();
+          c.fillStyle = '#f3d98b';
+          c.font = `700 ${Math.round(9.5 * s)}px ${getComputedStyle(document.body).fontFamily}`;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText('Hardik Tare XI & Team | Class XI CBSE', px + pw / 2, py + ph / 2 + 0.5 * s);
+          c.restore();
+        } else if (mode === 'grid') {
+          drawCoordinateGrid(c, w, h, g, Rcm, s);
+        } else {
+          drawBlueprintGrid(c, w, h, g, s);
+        }
+
+        // 3. Thread Chords
+        const fullChords = Math.min(Math.floor(wovenCount), N);
+        const partial = wovenCount - fullChords;
+        const alphaBase = (opacity / 100) * (mode === 'blueprint' ? 0.42 : 0.85);
+        const lw = weight * s;
+
+        c.save();
+        if (mode === 'blueprint' && !activeViz) c.globalCompositeOperation = 'lighter';
+
+        for (let i = 0; i < fullChords; i++) {
+          if (i === activeIdx) continue;
+          const ch = getChord(i, N, k, Rcm);
+          const p1 = toCanvas(ch.x1u, ch.y1u, g);
+          const p2 = toCanvas(ch.x2u, ch.y2u, g);
+
+          let strokeColor;
+          let lineW = lw;
+
+          if (activeViz === 'ch14A') {
+            const match = ch.L > Rcm + 1e-6;
+            strokeColor = match ? 'rgba(5, 150, 105, 0.88)' : 'rgba(148, 163, 184, 0.16)';
+            lineW = match ? lw * 1.25 : lw * 0.7;
+          } else if (activeViz === 'ch14B') {
+            const match = ch.d < Rcm / 2 - 1e-6;
+            strokeColor = match ? 'rgba(124, 58, 237, 0.88)' : 'rgba(148, 163, 184, 0.16)';
+            lineW = match ? lw * 1.25 : lw * 0.7;
+          } else if (mode === 'board') {
+            strokeColor = `rgba(18, 20, 24, ${alphaBase.toFixed(3)})`;
+          } else if (mode === 'grid') {
+            strokeColor = `rgba(30, 41, 105, ${(alphaBase * 0.88).toFixed(3)})`;
+          } else {
+            const hue = 190 + (i / N) * 32;
+            strokeColor = `hsla(${hue}, 96%, 62%, ${alphaBase.toFixed(3)})`;
+          }
+
+          c.beginPath();
+          c.moveTo(p1.x, p1.y);
+          c.lineTo(p2.x, p2.y);
+          c.strokeStyle = strokeColor;
+          c.lineWidth = lineW;
+          c.stroke();
+        }
+
+        // Animated Golden Needle Spark during playback
+        if (isPlaying && fullChords < N) {
+          const ch = getChord(fullChords, N, k, Rcm);
+          const p1 = toCanvas(ch.x1u, ch.y1u, g);
+          const p2 = toCanvas(ch.x2u, ch.y2u, g);
+          const nx = p1.x + (p2.x - p1.x) * partial;
+          const ny = p1.y + (p2.y - p1.y) * partial;
+          c.beginPath();
+          c.moveTo(p1.x, p1.y);
+          c.lineTo(nx, ny);
+          c.strokeStyle = '#f59e0b';
+          c.lineWidth = 2.2 * s;
+          c.stroke();
+
+          c.beginPath();
+          c.arc(nx, ny, 7 * s, 0, Math.PI * 2);
+          c.fillStyle = 'rgba(251, 191, 36, 0.35)';
+          c.fill();
+          c.beginPath();
+          c.arc(nx, ny, 3.6 * s, 0, Math.PI * 2);
+          c.fillStyle = '#fde047';
+          c.fill();
+        }
+        c.restore();
+
+        // 4. Chapter-Specific Canvas Visualizers
+        if (activeViz) {
+          drawChapterVisualizer(c, g, opt, s);
+        }
+
+        // 5. True Analytical Envelope & Cusps
+        if (showCurve && k >= 2) {
+          drawEnvelope(c, g, k, mode, s);
+        }
+        if (showCusps && k >= 2 && k <= 12) {
+          drawCusps(c, g, k, Rcm, mode, s);
+        }
+
+        // 6. Highlighted / Locked Chord + Tangency Point T
+        if (activeIdx !== null && activeIdx >= 0 && activeIdx < N) {
+          const ch = getChord(activeIdx, N, k, Rcm);
+          const p1 = toCanvas(ch.x1u, ch.y1u, g);
+          const p2 = toCanvas(ch.x2u, ch.y2u, g);
+
+          c.save();
+          c.beginPath();
+          c.moveTo(p1.x, p1.y);
+          c.lineTo(p2.x, p2.y);
+          c.strokeStyle = mode === 'blueprint' ? 'rgba(251, 191, 36, 0.42)' : 'rgba(225, 29, 72, 0.28)';
+          c.lineWidth = 6 * s;
+          c.lineCap = 'round';
+          c.stroke();
+
+          c.beginPath();
+          c.moveTo(p1.x, p1.y);
+          c.lineTo(p2.x, p2.y);
+          c.strokeStyle = mode === 'blueprint' ? '#fbbf24' : '#e11d48';
+          c.lineWidth = 2.5 * s;
+          c.stroke();
+
+          drawRing(c, p1.x, p1.y, '#0284c7', s);
+          drawRing(c, p2.x, p2.y, mode === 'blueprint' ? '#fbbf24' : '#e11d48', s);
+
+          if (showCusps && ch.i !== ch.j) {
+            const pt = toCanvas(ch.txu, ch.tyu, g);
+            c.beginPath();
+            c.arc(pt.x, pt.y, 8 * s, 0, Math.PI * 2);
+            c.fillStyle = 'rgba(5, 150, 105, 0.28)';
+            c.fill();
+            c.beginPath();
+            c.arc(pt.x, pt.y, 4.2 * s, 0, Math.PI * 2);
+            c.fillStyle = '#10b981';
+            c.fill();
+            c.strokeStyle = '#ffffff';
+            c.lineWidth = 1.5 * s;
+            c.stroke();
+            c.fillStyle = mode === 'blueprint' ? '#6ee7b7' : '#065f46';
+            c.font = `700 ${Math.round(10.5 * s)}px ${getComputedStyle(document.body).fontFamily}`;
+            c.fillText('T', pt.x + 8 * s, pt.y - 5 * s);
+          }
+          c.restore();
+        }
+
+        // 7. Nails Around Circle (with Ch 1 Sets highlight support)
+        const rangeSet = new Set();
+        const fixedSet = new Set();
+        if (activeViz === 'ch1') {
+          for (let i = 0; i < N; i++) {
+            const j = (k * i) % N;
+            rangeSet.add(j);
+            if (j === i) fixedSet.add(i);
+          }
+        }
+
+        const nr = Math.max(1.7, (N > 180 ? 2.0 : 2.6) * s);
+        const labelStep = N <= 24 ? 1 : N <= 60 ? 5 : N <= 140 ? 10 : 20;
+
+        for (let i = 0; i < N; i++) {
+          const th = (2 * Math.PI * i) / N;
+          const p = toCanvas(Math.cos(th), Math.sin(th), g);
+
+          if (activeViz === 'ch1') {
+            c.beginPath();
+            c.arc(p.x, p.y, fixedSet.has(i) ? nr * 2.1 : nr * 1.45, 0, Math.PI * 2);
+            c.fillStyle = fixedSet.has(i) ? '#f59e0b' : rangeSet.has(i) ? '#10b981' : '#94a3b8';
+            c.fill();
+            if (fixedSet.has(i)) {
+              c.strokeStyle = '#ffffff';
+              c.lineWidth = 1.5 * s;
+              c.stroke();
+            }
+          } else if (mode === 'board') {
+            c.beginPath();
+            c.arc(p.x + 0.6 * s, p.y + 0.9 * s, nr, 0, Math.PI * 2);
+            c.fillStyle = 'rgba(15, 23, 42, 0.26)';
+            c.fill();
+            const ng = c.createRadialGradient(p.x - nr * 0.35, p.y - nr * 0.35, nr * 0.1, p.x, p.y, nr);
+            ng.addColorStop(0, '#ffffff');
+            ng.addColorStop(0.55, '#cbd5e1');
+            ng.addColorStop(1, '#475569');
+            c.beginPath();
+            c.arc(p.x, p.y, nr, 0, Math.PI * 2);
+            c.fillStyle = ng;
+            c.fill();
+          } else if (mode === 'grid') {
+            c.beginPath();
+            c.arc(p.x, p.y, nr * 0.85, 0, Math.PI * 2);
+            c.fillStyle = '#334155';
+            c.fill();
+          } else {
+            c.beginPath();
+            c.arc(p.x, p.y, nr * 0.9, 0, Math.PI * 2);
+            c.fillStyle = '#38bdf8';
+            c.fill();
+          }
+
+          const isStart = activeIdx === i;
+          const isEnd = activeIdx !== null && ((k * activeIdx) % N) === i;
+          if ((showLabels && i % labelStep === 0) || isStart || isEnd) {
+            const off = (isStart || isEnd) ? 17 * s : 13 * s;
+            const lx = g.cx + Math.cos(th) * (g.R + off);
+            const ly = g.cy - Math.sin(th) * (g.R + off);
+            c.save();
+            c.font = `${(isStart || isEnd) ? '700' : '600'} ${Math.round(((isStart || isEnd) ? 11 : 9.2) * s)}px ${getComputedStyle(document.body).fontFamily}`;
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillStyle = isStart ? '#0284c7' : isEnd ? (mode === 'blueprint' ? '#fbbf24' : '#e11d48') : (mode === 'blueprint' ? 'rgba(186,230,253,0.75)' : '#475569');
+            c.fillText(String(i), lx, ly);
+            c.restore();
+          }
+        }
+
+        c.restore();
+      }
+
+      /* ========================================================================
+         CHAPTER CANVAS VISUALIZERS (Ch 4, 8, 9, 10, 14B circle)
+         ======================================================================== */
+      function drawChapterVisualizer(c, g, opt, s) {
+        const { activeViz, N, k, R: Rcm, activeIdx, mode } = opt;
+        const idx = activeIdx !== null ? activeIdx : Math.min(15, N - 1);
+        const ch = getChord(idx, N, k, Rcm);
+
+        c.save();
+        if (activeViz === 'ch4') {
+          // Argand Conjugate z̄_i (nail N-i) + All incoming roots landing on j
+          const conjIdx = (N - idx) % N;
+          const th1 = (2 * Math.PI * idx) / N;
+          const thC = (2 * Math.PI * conjIdx) / N;
+          const p1 = toCanvas(Math.cos(th1), Math.sin(th1), g);
+          const pC = toCanvas(Math.cos(thC), Math.sin(thC), g);
+
+          // Mirror dashed line
+          c.setLineDash([5 * s, 4 * s]);
+          c.beginPath(); c.moveTo(p1.x, p1.y); c.lineTo(pC.x, pC.y);
+          c.strokeStyle = '#7c3aed'; c.lineWidth = 2 * s; c.stroke();
+          c.setLineDash([]);
+          drawRing(c, pC.x, pC.y, '#7c3aed', s);
+
+          // All incoming roots landing on ch.j
+          const pJ = toCanvas(ch.x2u, ch.y2u, g);
+          for (let m = 0; m < N; m++) {
+            if ((k * m) % N === ch.j) {
+              const pm = toCanvas(Math.cos((2 * Math.PI * m) / N), Math.sin((2 * Math.PI * m) / N), g);
+              c.beginPath(); c.moveTo(pm.x, pm.y); c.lineTo(pJ.x, pJ.y);
+              c.strokeStyle = '#f59e0b'; c.lineWidth = 2.4 * s; c.stroke();
+              drawRing(c, pm.x, pm.y, '#f59e0b', s);
+            }
+          }
+        } else if (activeViz === 'ch8') {
+          // Trace G.P. Orbit from nail 1 (or activeIdx if > 0)
+          const start = (activeIdx !== null && activeIdx > 0) ? activeIdx : 1;
+          const { seq } = computeGPOrbit(start, N, k);
+          c.lineWidth = 2.6 * s;
+          for (let m = 0; m < seq.length - 1; m++) {
+            const a = seq[m], b = seq[m + 1];
+            const pa = toCanvas(Math.cos((2 * Math.PI * a) / N), Math.sin((2 * Math.PI * a) / N), g);
+            const pb = toCanvas(Math.cos((2 * Math.PI * b) / N), Math.sin((2 * Math.PI * b) / N), g);
+            c.beginPath(); c.moveTo(pa.x, pa.y); c.lineTo(pb.x, pb.y);
+            c.strokeStyle = `hsl(${35 + (m * 28) % 240}, 92%, 52%)`;
+            c.stroke();
+            drawRing(c, pa.x, pa.y, '#f59e0b', s * 0.75);
+          }
+        } else if (activeViz === 'ch9') {
+          // Draw Perpendicular Normal Distance d_i from origin to chord
+          const pFoot = toCanvas((ch.pVal / Rcm) * Math.cos(ch.omega), (ch.pVal / Rcm) * Math.sin(ch.omega), g);
+          c.beginPath(); c.moveTo(g.cx, g.cy); c.lineTo(pFoot.x, pFoot.y);
+          c.strokeStyle = '#0284c7'; c.lineWidth = 2.6 * s; c.stroke();
+          c.beginPath(); c.arc(pFoot.x, pFoot.y, 4.5 * s, 0, Math.PI * 2);
+          c.fillStyle = '#0284c7'; c.fill();
+          c.fillStyle = mode === 'blueprint' ? '#7dd3fc' : '#0369a1';
+          c.font = `700 ${Math.round(11 * s)}px monospace`;
+          c.fillText(`d = ${fmt(ch.d)} cm`, (g.cx + pFoot.x) / 2 + 6 * s, (g.cy + pFoot.y) / 2 - 6 * s);
+        } else if (activeViz === 'ch10') {
+          // Show Fixed Inner Circle (radius (k-1)R/(k+1)) & Rolling Epicycloid Circle (radius R/(k+1))
+          const bPx = g.R / (k + 1);
+          const fixedR = (k - 1) * bPx;
+          const th = ch.theta1;
+
+          // Fixed inner circle
+          c.beginPath(); c.arc(g.cx, g.cy, fixedR, 0, Math.PI * 2);
+          c.strokeStyle = '#0284c7'; c.lineWidth = 2 * s; c.setLineDash([5 * s, 4 * s]); c.stroke(); c.setLineDash([]);
+
+          // Rolling circle centered at (k * bPx) along angle th
+          const rcx = g.cx + Math.cos(th) * (k * bPx);
+          const rcy = g.cy - Math.sin(th) * (k * bPx);
+          c.beginPath(); c.arc(rcx, rcy, bPx, 0, Math.PI * 2);
+          c.strokeStyle = '#f59e0b'; c.lineWidth = 2.2 * s; c.stroke();
+
+          // Tracing point T on rolling circle
+          const pt = toCanvas(ch.txu, ch.tyu, g);
+          c.beginPath(); c.moveTo(rcx, rcy); c.lineTo(pt.x, pt.y);
+          c.strokeStyle = '#10b981'; c.lineWidth = 2 * s; c.stroke();
+          c.beginPath(); c.arc(pt.x, pt.y, 5 * s, 0, Math.PI * 2);
+          c.fillStyle = '#10b981'; c.fill();
+        } else if (activeViz === 'ch14B') {
+          // Inner circle of radius R/2
+          c.beginPath(); c.arc(g.cx, g.cy, g.R / 2, 0, Math.PI * 2);
+          c.strokeStyle = '#7c3aed'; c.lineWidth = 2 * s; c.setLineDash([6 * s, 4 * s]); c.stroke(); c.setLineDash([]);
+        }
+        c.restore();
+      }
+
+      /* ========================================================================
+         GRID, BLUEPRINT, ENVELOPE & CUSP HELPERS
+         ======================================================================== */
+      function drawCoordinateGrid(c, w, h, g, Rcm, s) {
+        const step = g.cmToPx * 2;
+        c.save();
+        c.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        c.lineWidth = 1 * s;
+        for (let x = g.cx % step; x < w; x += step) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+        for (let y = g.cy % step; y < h; y += step) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+
+        // Axes
+        c.strokeStyle = '#64748b'; c.lineWidth = 1.4 * s;
+        c.beginPath(); c.moveTo(0, g.cy); c.lineTo(w, g.cy); c.moveTo(g.cx, 0); c.lineTo(g.cx, h); c.stroke();
+
+        // Dashed boundary circle x^2 + y^2 = R^2
+        c.beginPath(); c.setLineDash([6 * s, 4 * s]); c.arc(g.cx, g.cy, g.R, 0, Math.PI * 2);
+        c.strokeStyle = '#0f172a'; c.lineWidth = 1.6 * s; c.stroke(); c.setLineDash([]);
+
+        // Ticks every 4 cm
+        c.fillStyle = '#475569';
+        c.font = `600 ${Math.round(9.5 * s)}px ${getComputedStyle(document.body).fontFamily}`;
+        for (let cm = -16; cm <= 16; cm += 4) {
+          if (cm === 0) continue;
+          const tx = g.cx + cm * g.cmToPx, ty = g.cy - cm * g.cmToPx;
+          c.beginPath(); c.moveTo(tx, g.cy - 4 * s); c.lineTo(tx, g.cy + 4 * s);
+          c.moveTo(g.cx - 4 * s, ty); c.lineTo(g.cx + 4 * s, ty); c.stroke();
+          if (cm % 8 === 0) {
+            c.textAlign = 'center'; c.fillText(String(cm), tx, g.cy + 15 * s);
+            c.textAlign = 'right'; c.fillText(String(cm), g.cx - 7 * s, ty + 3 * s);
+          }
+        }
+
+        // 30° angular markings
+        c.fillStyle = '#0f172a'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        for (let deg = 0; deg < 360; deg += 30) {
+          const rad = (deg * Math.PI) / 180;
+          c.fillText(`${deg}°`, g.cx + Math.cos(rad) * (g.R + 18 * s), g.cy - Math.sin(rad) * (g.R + 18 * s));
+        }
+
+        c.fillStyle = '#1e293b'; c.font = `700 ${Math.round(10.5 * s)}px monospace`; c.textAlign = 'left';
+        c.fillText(`x² + y² = ${fmt(Rcm, 1)}²`, g.cx + g.R * 0.62, g.cy - g.R * 0.92);
+        c.restore();
+      }
+
+      function drawBlueprintGrid(c, w, h, g, s) {
+        const step = g.cmToPx * 4;
+        c.save();
+        c.strokeStyle = 'rgba(56, 189, 248, 0.08)'; c.lineWidth = 1 * s;
+        for (let x = g.cx % step; x < w; x += step) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+        for (let y = g.cy % step; y < h; y += step) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+        c.strokeStyle = 'rgba(56, 189, 248, 0.18)'; c.setLineDash([5 * s, 5 * s]);
+        c.beginPath(); c.moveTo(g.cx - g.R - 26 * s, g.cy); c.lineTo(g.cx + g.R + 26 * s, g.cy);
+        c.moveTo(g.cx, g.cy - g.R - 26 * s); c.lineTo(g.cx, g.cy + g.R + 26 * s); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.arc(g.cx, g.cy, g.R, 0, Math.PI * 2);
+        c.strokeStyle = 'rgba(56, 189, 248, 0.42)'; c.lineWidth = 1.4 * s; c.stroke();
+        c.restore();
+      }
+
+      function drawEnvelope(c, g, k, mode, s) {
+        const samples = k > 12 ? 1440 : 720;
+        c.save();
+        c.beginPath();
+        for (let m = 0; m <= samples; m++) {
+          const t = (2 * Math.PI * m) / samples;
+          const xu = (k * Math.cos(t) + Math.cos(k * t)) / (k + 1);
+          const yu = (k * Math.sin(t) + Math.sin(k * t)) / (k + 1);
+          const p = toCanvas(xu, yu, g);
+          if (m === 0) c.moveTo(p.x, p.y); else c.lineTo(p.x, p.y);
+        }
+        c.strokeStyle = mode === 'blueprint' ? '#fbbf24' : '#e11d48';
+        c.lineWidth = 2.5 * s;
+        c.stroke();
+        c.restore();
+      }
+
+      function drawCusps(c, g, k, Rcm, mode, s) {
+        const count = k - 1;
+        c.save();
+        for (let m = 0; m < count; m++) {
+          const tm = ((2 * m + 1) * Math.PI) / count;
+          const ru = (k - 1) / (k + 1);
+          const p = toCanvas(ru * Math.cos(tm), ru * Math.sin(tm), g);
+          c.beginPath(); c.arc(p.x, p.y, 4.6 * s, 0, Math.PI * 2);
+          c.fillStyle = mode === 'blueprint' ? '#fde047' : '#e11d48'; c.fill();
+          c.strokeStyle = '#ffffff'; c.lineWidth = 1.6 * s; c.stroke();
+          if (k === 2 && m === 0) {
+            c.fillStyle = mode === 'blueprint' ? '#fef08a' : '#be123c';
+            c.font = `700 ${Math.round(10 * s)}px ${getComputedStyle(document.body).fontFamily}`;
+            c.fillText(`Cusp (−R/3, 0) = (−${fmt(Rcm / 3)}, 0) cm`, p.x + 8 * s, p.y - 7 * s);
+          }
+        }
+        c.restore();
+      }
+
+      function drawRing(c, x, y, color, s) {
+        c.beginPath(); c.arc(x, y, 7.2 * s, 0, Math.PI * 2);
+        c.fillStyle = color; c.globalAlpha = 0.22; c.fill();
+        c.globalAlpha = 1; c.lineWidth = 2 * s; c.strokeStyle = color; c.stroke();
+      }
+
+      /* ========================================================================
+         LIVE 14-CHAPTER CBSE SYLLABUS ENGINE
+         ======================================================================== */
+      function updateAll14Chapters() {
+        const { N, k, R, dz } = state;
+        const idx = state.lockedIndex !== null ? state.lockedIndex : (state.hoveredIndex !== null ? state.hoveredIndex : Math.min(15, N - 1));
+        const ch = getChord(idx, N, k, R);
+        const degStep = 360 / N;
+        const arcCm = (2 * Math.PI * R) / N;
+
+        // Precompute all N chords
+        const lengths = [];
+        const rangeSet = new Set();
+        const fixedList = [];
+        const uniqueSegments = new Set();
+        let sumL = 0, sumL2 = 0, countA = 0, countB = 0;
+
+        for (let i = 0; i < N; i++) {
+          const c = getChord(i, N, k, R);
+          lengths.push(c.L);
+          rangeSet.add(c.j);
+          if (c.i === c.j) fixedList.push(i);
+          else {
+            const a = Math.min(c.i, c.j), b = Math.max(c.i, c.j);
+            uniqueSegments.add(`${a}-${b}`);
+          }
+          sumL += c.L;
+          sumL2 += c.L * c.L;
+          if (c.L > R + 1e-6) countA++;
+          if (c.d < R / 2 - 1e-6) countB++;
+        }
+
+        // Ch 1. Sets
+        const oddDestCount = Array.from(rangeSet).filter(v => v % 2 === 1).length;
+        document.getElementById('ch1Content').innerHTML =
+          `Universal Set U = {0, 1, …, ${N - 1}}, n(U) = <strong>${N}</strong><br>` +
+          `Range |f(U)| = <strong>${rangeSet.size}</strong> nails | Unused = ${N - rangeSet.size}<br>` +
+          `Even/Odd Partition: E ∪ O = U, E ∩ O = ∅ | Odd destinations = <strong>${oddDestCount === 0 ? '∅ (0)' : oddDestCount}</strong><br>` +
+          `Fixed-Point Set F = {${fixedList.slice(0, 8).join(', ')}${fixedList.length > 8 ? ', …' : ''}} (n(F) = ${fixedList.length})<br>` +
+          `Coordinate Interval: x, y ∈ [−${fmt(R, 1)}, ${fmt(R, 1)}] cm`;
+
+        // Ch 2. Relations & Functions
+        const isBijection = gcd(k, N) === 1;
+        const qFloor = Math.floor((k * idx) / N);
+        document.getElementById('ch2Content').innerHTML =
+          `f: U → U, f(i) = (${k}i) mod ${N} | Domain = ${N}, Range = ${rangeSet.size}<br>` +
+          `Mapping Type: <strong>${isBijection ? 'Bijection (1-to-1 & Onto)' : 'Many-One & Into'}</strong> (gcd(${k},${N}) = ${gcd(k, N)})<br>` +
+          `Greatest Integer Function at i=${idx}: f(${idx}) = ${k}×${idx} − ${N}⌊${k * idx}/${N}⌋ = ${k * idx} − ${N}(${qFloor}) = <strong>${ch.j}</strong><br>` +
+          `Modulus Function: L_${idx} = 2R|sin(${k - 1}θ/2)| = <strong>${fmt(ch.L)} cm</strong>`;
+
+        // Ch 3. Trigonometric Functions
+        document.getElementById('ch3Content').innerHTML =
+          `Radian Step Δθ = 2π/${N} = <strong>${formatPiFrac(1, N)}</strong> (${fmt(degStep, 2)}°)<br>` +
+          `Physical Arc Spacing l = RΔθ = <strong>${fmt(arcCm)} cm</strong> (${fmt(arcCm * 10, 1)} mm)<br>` +
+          `At Nail ${idx}: P = (${fmt(ch.x1)}, ${fmt(ch.y1)}), Q = (${fmt(ch.x2)}, ${fmt(ch.y2)}) cm<br>` +
+          `Sum-to-Product: L = ${fmt(ch.L)} cm | m = −cot(${k + 1}θ/2) = <strong>${Math.abs(ch.dx) < 1e-6 ? 'undefined' : fmt(ch.dy / ch.dx, 3)}</strong>`;
+
+        // Ch 4. Complex Numbers & Quadratics
+        const conjIdx = (N - idx) % N;
+        const incoming = [];
+        for (let m = 0; m < N; m++) if ((k * m) % N === ch.j) incoming.push(m);
+        const modDist0 = Math.hypot(ch.x1 - R, ch.y1);
+        document.getElementById('ch4Content').innerHTML =
+          `Argand Circle |z| = ${fmt(R, 1)} cm | Power Map: <strong>z ↦ z^${k} / R^${k - 1}</strong><br>` +
+          `z_${idx} = ${fmt(ch.x1)} ${fmtSigned(ch.y1)}ι | Conjugate z̄_${idx} = Nail <strong>${conjIdx}</strong><br>` +
+          (k === 2 ? `Modulus Identity: |z²/R − z| = |z − R| = <strong>${fmt(modDist0)} cm</strong><br>` : '') +
+          `Roots landing on Nail ${ch.j} (z^${k} = w): <strong>{${incoming.join(', ')}}</strong> (${incoming.length} incoming)`;
+
+        // Ch 5. Linear Inequalities
+        const rMin = (0.8 * N) / (2 * Math.PI);
+        const rMax = 16.5;
+        const feasible = R >= rMin - 1e-6 && R <= rMax + 1e-6;
+        feasBadgeTop.textContent = feasible ? 'OPTIMAL' : 'OUT OF RANGE';
+        feasBadgeTop.className = `feas-badge ${feasible ? 'ok' : 'warn'}`;
+        document.getElementById('ch5Content').innerHTML =
+          `Board 55×40 cm (≥3.5 cm margin): R ≤ 16.5 cm & R ≤ 24 cm<br>` +
+          `Anti-Split Spacing (l ≥ 0.8 cm): R ≥ 0.8(${N})/(2π) = <strong>${fmt(rMin)} cm</strong><br>` +
+          `Feasible Interval: R ∈ [${fmt(rMin)}, ${fmt(rMax)}] cm → <strong>${feasible ? 'OPTIMAL ✓' : 'OUT OF RANGE ⚠'}</strong><br>` +
+          `Chord Bounds: 0 ≤ L_i ≤ 2R = <strong>${fmt(2 * R, 1)} cm</strong>`;
+
+        // Ch 6. Permutations & Combinations
+        const totalPossible = (N * (N - 1)) / 2;
+        const distinctCount = uniqueSegments.size;
+        const pct = (distinctCount / totalPossible) * 100;
+        document.getElementById('ch6Content').innerHTML =
+          `All Possible Chords C(${N}, 2) = <strong>${totalPossible.toLocaleString()}</strong><br>` +
+          `Distinct Physical Chords: <strong>${distinctCount}</strong> (only <strong>${fmt(pct, 2)}%</strong> of C(N,2)!)<br>` +
+          `Fixed Points Removed: ${fixedList.length} | Overlaps Deduplicated: ${N - fixedList.length - distinctCount}<br>` +
+          `F.P.C.: 3 modes × 4 presets × 3 styles = <strong>36</strong> visual states | Permutation: ${isBijection ? 'Yes' : 'No'}`;
+
+        // Ch 7. Binomial Theorem
+        let binomEq = `k=${k}: (cos θ + ι sin θ)^${k} = Σ C(${k},r) cos^(${k}-r)θ (ι sin θ)^r`;
+        if (k === 2) binomEq = `k=2 (1,2,1): cos 2θ = cos²θ − sin²θ, sin 2θ = 2sinθcosθ`;
+        else if (k === 3) binomEq = `k=3 (1,3,3,1): cos 3θ = cos³θ − 3cosθsin²θ, sin 3θ = 3cos²θsinθ − sin³θ`;
+        else if (k === 4) binomEq = `k=4 (1,4,6,4,1): cos 4θ = cos⁴θ − 6cos²θsin²θ + sin⁴θ`;
+        document.getElementById('ch7Content').innerHTML =
+          `${binomEq}<br>` +
+          `2% Radius Scaling Check: (1 + 0.02)² = <strong>1.0404</strong> (+4.04% board area vs +2.00% thread length)`;
+
+        // Ch 8. Sequences & Series
+        const orbitStart = (state.lockedIndex !== null && state.lockedIndex > 0) ? state.lockedIndex : 1;
+        const { seq, cycleStart } = computeGPOrbit(orbitStart, N, k);
+        const orbitStr = seq.slice(0, 10).join('→') + (seq.length > 10 ? '→…' : '');
+        const uniqueSpan = Array.from(uniqueSegments).reduce((acc, key) => {
+          const [a, b] = key.split('-').map(Number);
+          const p1 = { x: Math.cos((2 * Math.PI * a) / N), y: Math.sin((2 * Math.PI * a) / N) };
+          const p2 = { x: Math.cos((2 * Math.PI * b) / N), y: Math.sin((2 * Math.PI * b) / N) };
+          return acc + Math.hypot(p2.x - p1.x, p2.y - p1.y) * R;
+        }, 0);
+        document.getElementById('ch8Content').innerHTML =
+          `A.P. of Angles: a = 0°, d = 360°/${N} = <strong>${fmt(degStep, 2)}°</strong><br>` +
+          `G.P. Orbit (from Nail ${orbitStart}): <strong>${orbitStr}</strong> (cycle len: ${cycleStart >= 0 ? seq.length - 1 - cycleStart : 0})<br>` +
+          `Total Series L_total = <strong>${fmt(sumL, 1)} cm (${fmt(sumL / 100, 2)} m)</strong>` +
+          (k === 2 ? ` [= 2R cot(π/${2 * N})]` : '') + `<br>` +
+          `Net Unique Span: <strong>${fmt(uniqueSpan / 100, 2)} m</strong> | Recommended Spool: <strong>${Math.ceil((uniqueSpan / 100) * 1.25)} m</strong>`;
+
+        // Ch 9. Straight Lines
+        const turnDeg = ((k + 1) / 2) * degStep;
+        document.getElementById('ch9Content').innerHTML =
+          `Normal Form (Nail ${idx}): x cos(${fmt((ch.omega * 180) / Math.PI, 1)}°) + y sin(${fmt((ch.omega * 180) / Math.PI, 1)}°) = <strong>${fmt(ch.pVal)} cm</strong><br>` +
+          `Origin Distance d_${idx} = <strong>${fmt(ch.d)} cm</strong><br>` +
+          `Constant Consecutive Thread Turn: Δω = ((${k}+1)/2)Δθ = <strong>${fmt(turnDeg, 2)}°</strong>`;
+
+        // Ch 10. Conic Sections
+        const bRad = R / (k + 1);
+        const fixedRad = (k - 1) * bRad;
+        document.getElementById('ch10Content').innerHTML =
+          `Boundary Circle: <strong>x² + y² = ${fmt(R, 1)}² = ${fmt(R * R, 1)}</strong><br>` +
+          `Rolling Circle r = R/(${k}+1) = <strong>${fmt(bRad)} cm</strong> around fixed r = <strong>${fmt(fixedRad)} cm</strong><br>` +
+          (k === 2
+            ? `Cusp: (−${fmt(R / 3)}, 0) cm | Polar: r = ${fmt((2 * R) / 3)}(1 + cos θ)<br>Quartic: (X² + Y² − aX)² = a²(X² + Y²) (inverse of parabola)`
+            : `Epicycloid with <strong>${k - 1} cusps</strong> at radius ${fmt(((k - 1) * R) / (k + 1))} cm`);
+
+        // Ch 11. 3D Geometry
+        const L3D = Math.hypot(ch.L, dz);
+        const tz = cleanZero((k * 0 + dz) / (k + 1));
+        document.getElementById('ch11Content').innerHTML =
+          `Sunmica = xy-plane (z=0) | Nails h = 1.5 cm (Strings in Octants I–IV)<br>` +
+          `3D Chord Length (Δz = ${fmt(dz, 1)} cm): L_3D = √(${fmt(ch.L)}² + ${fmt(dz, 1)}²) = <strong>${fmt(L3D)} cm</strong><br>` +
+          `3D 1:${k} Tangency T = (<strong>${fmt(ch.tx)}, ${fmt(ch.ty)}, ${fmt(tz)}</strong>) cm<br>` +
+          `3D Real-World Link: Rotating Cardioid gives stage microphone pickup lobe.`;
+
+        // Ch 12. Limits & Derivatives
+        const polyPerim = 2 * R * N * Math.sin(Math.PI / N);
+        const trueCirc = 2 * Math.PI * R;
+        const errPct = ((trueCirc - polyPerim) / trueCirc) * 100;
+        const mChord = Math.abs(ch.dx) < 1e-6 ? 'undefined' : fmt(ch.dy / ch.dx, 3);
+        document.getElementById('ch12Content').innerHTML =
+          `Inscribed ${N}-gon = ${fmt(polyPerim)} cm vs 2πR = ${fmt(trueCirc)} cm (Err: <strong>${fmt(errPct, 4)}%</strong>)<br>` +
+          `Product Rule Proof: m_tangent = (dy/dθ)/(dx/dθ) = −cot(${k + 1}θ/2) = <strong>${mChord}</strong> = m_chord ✓<br>` +
+          `At Cusps: dx/dθ = dy/dθ = 0 (tangent reverses sharply).`;
+
+        // Ch 13. Statistics + Inline SVG Histogram
+        const sorted = [...lengths].sort((a, b) => a - b);
+        const mean = sumL / N;
+        const median = N % 2 === 0 ? (sorted[N / 2 - 1] + sorted[N / 2]) / 2 : sorted[Math.floor(N / 2)];
+        const variance = Math.max(0, sumL2 / N - mean * mean);
+        const sd = Math.sqrt(variance);
+        const md = lengths.reduce((a, v) => a + Math.abs(v - mean), 0) / N;
+        const skew = mean < median - 0.1 ? 'Negatively skewed (Mean < Median)' : mean > median + 0.1 ? 'Positively skewed' : 'Symmetric';
+
+        document.getElementById('ch13Content').innerHTML =
+          `Range = ${fmt(sorted[N - 1] - sorted[0])} cm | Mean L̄ = <strong>${fmt(mean)} cm</strong> | Median = <strong>${fmt(median)} cm</strong><br>` +
+          `Variance σ² = <strong>${fmt(variance)} cm²</strong> | SD σ = <strong>${fmt(sd)} cm</strong> | M.D.(L̄) = ${fmt(md)} cm<br>` +
+          `Distribution: ${skew}`;
+
+        renderHistogramSVG(lengths, 2 * R, mean, median);
+
+        // Ch 14. Probability
+        const gA = gcd(countA, N), gB = gcd(countB, N);
+        document.getElementById('ch14Content').innerHTML =
+          `Sample Space n(S) = ${N} (equally likely starting nails)<br>` +
+          `Event A (L > R): P(A) = <strong>${countA}/${N}</strong> (${countA / gA}/${N / gA} = ${fmt(countA / N, 3)}) | P(A') = ${N - countA}/${N}<br>` +
+          `Event B (d < R/2): P(B) = <strong>${countB}/${N}</strong> (${countB / gB}/${N / gB} = ${fmt(countB / N, 3)})<br>` +
+          `P(A ∩ B) = ${countB}/${N} | P(A ∪ B) = ${countA}/${N} | P(Odd Dest) = ${oddDestCount}/${N}`;
+
+        // Update Tab 3 Summary Table & Print Header
+        document.getElementById('printMetaLine').textContent =
+          `Hardik Tare XI & Team • Art-Integrated Mathematics (NEP 2020) • 55 cm × 40 cm Plywood, N = ${N}, R = ${fmt(R, 1)} cm, k = ${k}`;
+
+        const rows = [
+          ['1', 'Sets', `U={0..${N - 1}}, Range=${rangeSet.size}, Fixed F={${fixedList.slice(0, 4).join(',')}}`],
+          ['2', 'Relations & Functions', `${isBijection ? 'Bijection' : 'Many-one'} f(i)=(${k}i) mod ${N}; ⌊x⌋ & |x|`],
+          ['3', 'Trig. Functions', `Δθ=${fmt(degStep, 2)}°, arc l=${fmt(arcCm)} cm, m=−cot(${k + 1}θ/2)`],
+          ['4', 'Complex Numbers', `Argand |z|=${fmt(R, 1)}, z ↦ z^${k}/R^${k - 1}, conjugate symmetry`],
+          ['5', 'Linear Inequalities', `Feasible R ∈ [${fmt(rMin)}, 16.5] cm (${feasible ? 'OPTIMAL' : 'CHECK'})`],
+          ['6', 'Perm. & Comb.', `${distinctCount} distinct chords out of C(${N},2)=${totalPossible.toLocaleString()} (${fmt(pct, 2)}%)`],
+          ['7', 'Binomial Theorem', `Pascal expansion of (cosθ+ιsinθ)^${k}; +4.04% area scaling`],
+          ['8', 'Sequences & Series', `A.P. d=${fmt(degStep, 2)}°, G.P. orbits, ΣL=${fmt(sumL / 100, 2)} m`],
+          ['9', 'Straight Lines', `Normal Form p=d_i, constant Δω=${fmt(turnDeg, 2)}° turn`],
+          ['10', 'Conic Sections', `x²+y²=${fmt(R, 1)}², rolling circle r=${fmt(bRad)} cm, ${k - 1} cusp(s)`],
+          ['11', '3D Geometry', `Octants I–IV, L_3D=${fmt(L3D)} cm, 1:${k} 3D Section Formula`],
+          ['12', 'Limits & Derivatives', `N-gon err ${fmt(errPct, 4)}%; Product Rule m_tan = m_chord`],
+          ['13', 'Statistics', `Mean=${fmt(mean)} cm, Med=${fmt(median)} cm, SD=${fmt(sd)} cm`],
+          ['14', 'Probability', `P(L>R)=${countA}/${N}, P(d<R/2)=${countB}/${N}, P(Odd)=${oddDestCount}/${N}`]
+        ];
+        document.getElementById('summaryTableBody').innerHTML = rows.map(r =>
+          `<tr><td><strong>Ch ${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`
+        ).join('');
+      }
+
+      function renderHistogramSVG(lengths, maxL, mean, median) {
+        const bins = 10;
+        const counts = new Array(bins).fill(0);
+        lengths.forEach(v => {
+          const b = Math.min(bins - 1, Math.floor((v / (maxL + 1e-6)) * bins));
+          counts[b]++;
+        });
+        const maxC = Math.max(1, ...counts);
+        const W = 320, H = 92, padL = 10, padR = 10, padT = 14, padB = 18;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const bw = plotW / bins;
+
+        let bars = '';
+        for (let i = 0; i < bins; i++) {
+          const bh = (counts[i] / maxC) * plotH;
+          const x = padL + i * bw + 1.5;
+          const y = padT + (plotH - bh);
+          bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 3).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="#0284c7" opacity="0.78"/>`;
+        }
+        const mx = padL + (mean / maxL) * plotW;
+        const mdx = padL + (median / maxL) * plotW;
+
+        document.getElementById('ch13Histogram').innerHTML =
+          `<svg viewBox="0 0 ${W} ${H}" width="100%" height="92" aria-label="Chord Length Histogram">` +
+          bars +
+          `<line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${H - padB}" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3,2"/>` +
+          `<line x1="${mdx.toFixed(1)}" y1="${padT}" x2="${mdx.toFixed(1)}" y2="${H - padB}" stroke="#059669" stroke-width="1.6" stroke-dasharray="3,2"/>` +
+          `<text x="${mx.toFixed(1)}" y="10" font-size="8.5" font-weight="700" fill="#e11d48" text-anchor="middle">Mean</text>` +
+          `<text x="${mdx.toFixed(1)}" y="10" font-size="8.5" font-weight="700" fill="#059669" text-anchor="middle">Med</text>` +
+          `<text x="${padL}" y="${H - 4}" font-size="8" fill="#64748b">0 cm</text>` +
+          `<text x="${W - padR}" y="${H - 4}" font-size="8" fill="#64748b" text-anchor="end">${fmt(maxL, 1)} cm</text>` +
+          `</svg>`;
+      }
+
+      /* ========================================================================
+         INTERACTIVE NAIL & THREAD MATH INSPECTOR
+         ======================================================================== */
+      function updateInspector() {
+        const idx = state.lockedIndex !== null ? state.lockedIndex : state.hoveredIndex;
+        const isLocked = state.lockedIndex !== null;
+        lockBadge.classList.toggle('visible', isLocked);
+        btnUnlock.classList.toggle('visible', isLocked);
+
+        if (idx === null || idx < 0 || idx >= state.N) {
+          inspectorEmpty.style.display = 'block';
+          inspectorContent.classList.remove('visible');
+          return;
+        }
+
+        inspectorEmpty.style.display = 'none';
+        inspectorContent.classList.add('visible');
+
+        const { N, k, R } = state;
+        const ch = getChord(idx, N, k, R);
+        const badges = [];
+        const isFixed = ch.i === ch.j;
+        const isOverlap = !isFixed && ((k * ch.j) % N) === ch.i;
+        const isDiam = !isFixed && Math.abs(ch.L - 2 * R) < 1e-3;
+        const isVert = !isFixed && Math.abs(ch.dx) < 1e-6;
+        const isHoriz = !isFixed && Math.abs(ch.dy) < 1e-6;
+
+        if (isFixed) badges.push(`<span class="status-chip crimson">Fixed Point</span>`);
+        if (isDiam) badges.push(`<span class="status-chip">Diameter</span>`);
+        if (isVert) badges.push(`<span class="status-chip warn">Vertical</span>`);
+        if (isHoriz) badges.push(`<span class="status-chip warn">Horizontal</span>`);
+        if (isOverlap) badges.push(`<span class="status-chip crimson">Overlapping Pair (${ch.i}↔${ch.j})</span>`);
+        inspBadges.innerHTML = badges.join('');
+
+        inspMapping.innerHTML = `Nail <strong>${idx}</strong> → (${k} × ${idx}) mod ${N} = <strong>${ch.j}</strong>`;
+        inspTheta1.innerHTML = `${fmt((ch.theta1 * 180) / Math.PI, 1)}°<br>${formatPiFrac(ch.i, N)}`;
+        inspTheta2.innerHTML = `${fmt((ch.theta2 * 180) / Math.PI, 1)}°<br>${formatPiFrac(ch.j, N)}`;
+
+        inspCoords.innerHTML =
+          `P(${fmt(ch.x1)}, ${fmt(ch.y1)}) cm <span style="color:#64748b">[Unit: (${fmt(ch.x1u)}, ${fmt(ch.y1u)})]</span><br>` +
+          `Q(${fmt(ch.x2)}, ${fmt(ch.y2)}) cm <span style="color:#64748b">[Unit: (${fmt(ch.x2u)}, ${fmt(ch.y2u)})]</span>`;
+
+        inspMetrics.innerHTML =
+          `L = <strong>${fmt(ch.L)} cm</strong> | Origin Dist d = <strong>${fmt(ch.d)} cm</strong><br>` +
+          `1:${k} Tangency T = <strong>(${fmt(ch.tx)}, ${fmt(ch.ty)}) cm</strong>`;
+
+        const curveName = getCurveName(k);
+        const omegaDeg = fmt((ch.omega * 180) / Math.PI, 1);
+
+        if (isFixed) {
+          inspLineEq.innerHTML = `<strong>Fixed Point (Self-Loop):</strong> length = 0 cm at (${fmt(ch.x1)}, ${fmt(ch.y1)}) cm.`;
+          inspViva.textContent = `At Nail ${idx}, the rule (${k}×${idx}) mod ${N} maps back onto itself, creating a zero-length fixed point on x² + y² = ${fmt(R, 1)}². This point anchors the symmetry of the ${curveName}.`;
+        } else if (isVert) {
+          inspLineEq.innerHTML =
+            `Slope m = <strong>undefined</strong> | Eq: <strong>x = ${fmt(ch.x1)} cm</strong><br>` +
+            `Standard: <strong>x ${fmtSigned(-ch.x1)} = 0</strong><br>` +
+            `Normal: x cos(${omegaDeg}°) + y sin(${omegaDeg}°) = ${fmt(ch.pVal)}`;
+          inspViva.textContent = `This vertical thread connects Nail ${idx} to Nail ${ch.j} along x = ${fmt(ch.x1)} cm with undefined slope. By the 1:${k} Section Formula, it touches the ${curveName} tangentially at T(${fmt(ch.tx)}, ${fmt(ch.ty)}) cm.`;
+        } else if (isHoriz) {
+          inspLineEq.innerHTML =
+            `Slope m = <strong>0</strong> | Eq: <strong>y = ${fmt(ch.y1)} cm</strong><br>` +
+            `Standard: <strong>y ${fmtSigned(-ch.y1)} = 0</strong><br>` +
+            `Normal: x cos(${omegaDeg}°) + y sin(${omegaDeg}°) = ${fmt(ch.pVal)}`;
+          inspViva.textContent = `This horizontal ${isDiam ? 'diameter' : 'chord'} connects Nail ${idx} to Nail ${ch.j} along y = ${fmt(ch.y1)} cm with slope m = 0. It is tangent to the ${curveName} envelope at T(${fmt(ch.tx)}, ${fmt(ch.ty)}) cm.`;
+        } else {
+          const m = ch.dy / ch.dx;
+          const cVal = ch.y1 - m * ch.x1;
+          let A = -m, B = 1, C = -cVal;
+          if (A < 0) { A = -A; B = -B; C = -C; }
+          inspLineEq.innerHTML =
+            `Slope m = <strong>${fmt(m, 3)}</strong> | <strong>y = ${fmt(m, 3)}x ${fmtSigned(cVal)}</strong><br>` +
+            `Standard: <strong>${fmt(A, 3)}x ${fmtSigned(B, 3)}y ${fmtSigned(C)} = 0</strong><br>` +
+            `Normal: x cos(${omegaDeg}°) + y sin(${omegaDeg}°) = <strong>${fmt(ch.pVal)}</strong>`;
+          inspViva.textContent = `This straight thread connects Nail ${idx} to Nail ${ch.j} via i → (${k}i) mod ${N} with slope m = ${fmt(m, 3)}. Although it is purely a straight chord of x² + y² = ${fmt(R, 1)}², it kisses the ${curveName} tangentially at T(${fmt(ch.tx)}, ${fmt(ch.ty)}) cm.`;
+        }
+      }
+
+      /* ========================================================================
+         HIT TESTING, ANIMATION & EXPORT
+         ======================================================================== */
+      function pointSegDist(px, py, x1, y1, x2, y2) {
+        const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+        if (l2 < 1e-6) return Math.hypot(px - x1, py - y1);
+        const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2));
+        return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+      }
+
+      function hitTest(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = clientX - rect.left, my = clientY - rect.top;
+        const g = computeGeom(state.canvasWidth, state.canvasHeight, state.mode, state.R);
+
+        let best = null, bestD = 12;
+        for (let i = 0; i < state.N; i++) {
+          const th = (2 * Math.PI * i) / state.N;
+          const p = toCanvas(Math.cos(th), Math.sin(th), g);
+          const d = Math.hypot(mx - p.x, my - p.y);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        if (best !== null) return best;
+
+        const maxC = Math.min(Math.floor(state.wovenCount), state.N);
+        bestD = 8;
+        for (let i = 0; i < maxC; i++) {
+          const ch = getChord(i, state.N, state.k, state.R);
+          const p1 = toCanvas(ch.x1u, ch.y1u, g), p2 = toCanvas(ch.x2u, ch.y2u, g);
+          const d = pointSegDist(mx, my, p1.x, p1.y, p2.x, p2.y);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+      }
+
+      function draw() {
+        const activeIdx = state.lockedIndex !== null ? state.lockedIndex : state.hoveredIndex;
+        renderScene(ctx, state.canvasWidth, state.canvasHeight, {
+          ...state, activeIdx, isExport: false
+        });
+      }
+
+      function animate(ts) {
+        if (!state.lastFrameTime) state.lastFrameTime = ts;
+        const dt = Math.min((ts - state.lastFrameTime) / 1000, 0.1);
+        state.lastFrameTime = ts;
+        if (state.isPlaying) {
+          state.wovenCount += (state.N / 10) * SPEEDS[state.speedIdx] * dt;
+          if (state.wovenCount >= state.N) { state.wovenCount = state.N; setPlaying(false); }
+          syncWeaveUI();
+          draw();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      function syncWeaveUI() {
+        const m = Math.round(state.wovenCount);
+        sliderWeave.max = state.N;
+        sliderWeave.value = m;
+        weaveCounter.textContent = `${m} / ${state.N}`;
+      }
+
+      function setPlaying(p) {
+        state.isPlaying = p;
+        iconPlay.style.display = p ? 'none' : 'block';
+        iconPause.style.display = p ? 'block' : 'none';
+      }
+
+      function syncAllUI() {
+        valN.textContent = state.N;
+        valK.textContent = `${state.k} (${getCurveName(state.k)})`;
+        valR.textContent = `${fmt(state.R, 1)} cm`;
+        valOpacity.textContent = `${state.opacity}%`;
+        valWeight.textContent = `${fmt(state.weight, 1)} px`;
+        valDz.textContent = `${fmt(state.dz, 1)} cm`;
+        captionText.textContent = `55 cm × 40 cm Sunmica Plywood • R = ${fmt(state.R, 1)} cm • N = ${state.N} • k = ${state.k}`;
+
+        document.querySelectorAll('#topPresets .preset-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.k) === state.k);
+        });
+
+        const vizLabels = {
+          ch1: 'Ch 1: Sets Highlight',
+          ch4: 'Ch 4: Argand Conjugate & Roots',
+          ch8: 'Ch 8: G.P. Thread Orbit',
+          ch9: 'Ch 9: Normal Distance dᵢ',
+          ch10: 'Ch 10: Rolling Epicycloid Circle',
+          ch14A: 'Ch 14: Event A (L > R)',
+          ch14B: 'Ch 14: Event B (d < R/2)'
+        };
+        vizStatusPill.classList.toggle('visible', Boolean(state.activeViz));
+        if (state.activeViz) vizStatusText.textContent = vizLabels[state.activeViz];
+
+        document.querySelectorAll('.viz-toggle-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.viz === state.activeViz);
+        });
+
+        syncWeaveUI();
+        updateInspector();
+        updateAll14Chapters();
+        draw();
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      function exportPNG() {
+        const expW = 2400, expH = 1800, footH = 104;
+        const off = document.createElement('canvas');
+        off.width = expW; off.height = expH;
+        const octx = off.getContext('2d');
+        renderScene(octx, expW, expH - footH, {
+          ...state, activeIdx: state.lockedIndex, isPlaying: false, isExport: true
+        });
+        octx.fillStyle = '#0f172a';
+        octx.fillRect(0, expH - footH, expW, footH);
+        octx.fillStyle = '#f8fafc';
+        octx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        octx.textAlign = 'left'; octx.textBaseline = 'middle';
+        const vizTxt = state.activeViz ? ` | Visualizer: ${state.activeViz.toUpperCase()}` : '';
+        octx.fillText(
+          `String Art Cardioid | N=${state.N}, k=${state.k}, R=${fmt(state.R, 1)} cm${vizTxt} | Hardik Tare XI & Team (CBSE Class XI)`,
+          56, expH - footH / 2
+        );
+        const a = document.createElement('a');
+        a.download = `String_Art_Cardioid_N${state.N}_k${state.k}_${state.mode}.png`;
+        a.href = off.toDataURL('image/png');
+        a.click();
+        showToast('Exported 2400×1800 Exhibition PNG!');
+      }
+
+      function resizeCanvas() {
+        const r = canvasContainer.getBoundingClientRect();
+        state.canvasWidth = Math.max(300, r.width);
+        state.canvasHeight = Math.max(300, r.height);
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(state.canvasWidth * state.dpr);
+        canvas.height = Math.round(state.canvasHeight * state.dpr);
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+        draw();
+      }
+
+      /* ========================================================================
+         EVENT LISTENERS
+         ======================================================================== */
+      // Sidebar Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+        });
+      });
+
+      // Unit Filter Pills
+      document.getElementById('unitFilterBar').addEventListener('click', e => {
+        const pill = e.target.closest('.unit-pill');
+        if (!pill) return;
+        const unit = pill.dataset.unit;
+        document.querySelectorAll('.unit-pill').forEach(p => p.classList.toggle('active', p === pill));
+        document.querySelectorAll('.ch-card').forEach(card => {
+          card.classList.toggle('hidden', unit !== 'all' && card.dataset.unit !== unit);
+        });
+      });
+
+      // Chapter Visualizer Toggle Buttons
+      document.querySelectorAll('.viz-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeViz = state.activeViz === btn.dataset.viz ? null : btn.dataset.viz;
+          syncAllUI();
+        });
+      });
+
+      btnClearViz.addEventListener('click', () => { state.activeViz = null; syncAllUI(); });
+
+      // Mode Pills
+      document.querySelectorAll('.mode-pill').forEach(p => {
+        p.addEventListener('click', () => {
+          state.mode = p.dataset.mode;
+          document.querySelectorAll('.mode-pill').forEach(x => x.classList.toggle('active', x === p));
+          stagePanel.className = `stage-panel mode-${state.mode}`;
+          draw();
+        });
+      });
+
+      // Top k-Presets
+      document.getElementById('topPresets').addEventListener('click', e => {
+        const b = e.target.closest('.preset-btn');
+        if (!b) return;
+        state.k = parseInt(b.dataset.k, 10);
+        sliderK.value = state.k;
+        syncAllUI();
+      });
+
+      // Parameter Sliders
+      sliderN.addEventListener('input', () => {
+        const wasFull = Math.round(state.wovenCount) >= state.N;
+        state.N = parseInt(sliderN.value, 10);
+        if (wasFull || state.wovenCount > state.N) state.wovenCount = state.N;
+        if (state.lockedIndex !== null && state.lockedIndex >= state.N) state.lockedIndex = null;
+        syncAllUI();
+      });
+
+      sliderK.addEventListener('input', () => { state.k = parseInt(sliderK.value, 10); syncAllUI(); });
+      sliderR.addEventListener('input', () => { state.R = parseFloat(sliderR.value); syncAllUI(); });
+      sliderOpacity.addEventListener('input', () => { state.opacity = parseInt(sliderOpacity.value, 10); syncAllUI(); });
+      sliderWeight.addEventListener('input', () => { state.weight = parseFloat(sliderWeight.value); syncAllUI(); });
+      sliderDz.addEventListener('input', () => { state.dz = parseFloat(sliderDz.value); syncAllUI(); });
+
+      toggleCurve.addEventListener('change', () => { state.showCurve = toggleCurve.checked; draw(); });
+      toggleCusps.addEventListener('change', () => { state.showCusps = toggleCusps.checked; draw(); });
+      toggleLabels.addEventListener('change', () => { state.showLabels = toggleLabels.checked; draw(); });
+
+      // Playback
+      btnPlayPause.addEventListener('click', () => {
+        if (state.isPlaying) setPlaying(false);
+        else { if (state.wovenCount >= state.N) state.wovenCount = 0; setPlaying(true); }
+        draw();
+      });
+      btnResetWeave.addEventListener('click', () => { setPlaying(false); state.wovenCount = 0; syncWeaveUI(); draw(); });
+      btnSpeed.addEventListener('click', () => {
+        state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+        btnSpeed.textContent = `${SPEEDS[state.speedIdx]}×`;
+      });
+      sliderWeave.addEventListener('input', () => { setPlaying(false); state.wovenCount = parseInt(sliderWeave.value, 10); syncWeaveUI(); draw(); });
+
+      // Canvas Pointer Events
+      canvas.addEventListener('mousemove', e => {
+        const hit = hitTest(e.clientX, e.clientY);
+        if (hit !== state.hoveredIndex) {
+          state.hoveredIndex = hit;
+          canvas.style.cursor = hit !== null ? 'pointer' : 'crosshair';
+          if (state.lockedIndex === null) { updateInspector(); updateAll14Chapters(); draw(); }
+        }
+      });
+      canvas.addEventListener('mouseleave', () => {
+        if (state.hoveredIndex !== null) {
+          state.hoveredIndex = null;
+          if (state.lockedIndex === null) { updateInspector(); draw(); }
+        }
+      });
+      canvas.addEventListener('click', e => {
+        const hit = hitTest(e.clientX, e.clientY);
+        state.lockedIndex = hit !== null ? (state.lockedIndex === hit ? null : hit) : null;
+        updateInspector(); updateAll14Chapters(); draw();
+      });
+      btnUnlock.addEventListener('click', () => { state.lockedIndex = null; updateInspector(); updateAll14Chapters(); draw(); });
+
+      // Utilities
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => showToast('Fullscreen blocked by frame.'));
+        else document.exitFullscreen().catch(() => {});
+      });
+      document.getElementById('btnExportPng').addEventListener('click', exportPNG);
+      document.getElementById('btnPrintHandout').addEventListener('click', () => window.print());
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+        if (e.code === 'Space') { e.preventDefault(); btnPlayPause.click(); }
+        else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); btnResetWeave.click(); }
+        else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); document.getElementById('btnFullscreen').click(); }
+        else if (e.key === 'Escape') {
+          if (state.lockedIndex !== null || state.activeViz !== null) {
+            state.lockedIndex = null; state.activeViz = null; syncAllUI();
+          }
+        } else if (e.key === 'ArrowRight' && state.lockedIndex !== null) {
+          e.preventDefault(); state.lockedIndex = (state.lockedIndex + 1) % state.N; syncAllUI();
+        } else if (e.key === 'ArrowLeft' && state.lockedIndex !== null) {
+          e.preventDefault(); state.lockedIndex = (state.lockedIndex - 1 + state.N) % state.N; syncAllUI();
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      /* ========================================================================
+         INIT ON WINDOW LOAD
+         ======================================================================== */
+      window.onload = function () {
+        syncAllUI();
+        resizeCanvas();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
