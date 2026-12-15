@@ -252,10 +252,11 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 header[tabindex="-1"]:focus{outline:none}
 .gallery-progress{height:6px;margin-top:12px;overflow:hidden;border-radius:999px;background:rgb(187 47 38 / 12%)}
 .gallery-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--festive-yellow),var(--festive-orange),var(--festive-red))}
-.gallery-progress.is-running span{animation:gallery-progress 7s linear forwards}
 .gallery-slide:not([hidden]){animation:gallery-slide-fade 450ms ease}
-@keyframes gallery-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gallery-slide.is-loading .gallery-placeholder{display:none}
+.gallery-slide.is-loading::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:4px solid rgb(187 47 38 / 25%);border-top-color:#bb2f26;border-radius:50%;animation:gallery-spin .9s linear infinite;pointer-events:none;z-index:2}
 @keyframes gallery-slide-fade{from{opacity:0}to{opacity:1}}
+@keyframes gallery-spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -468,26 +469,90 @@ document.querySelectorAll("[data-proposal-gallery]").forEach((gallery) => {
     console.error("Proposal gallery is missing its slides or controls.");
     return;
   }
+  const AUTOPLAY_MS = 7000;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = 0;
-  let autoplayTimer = null;
-  let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  slides.forEach((slide) => {
+  let isPaused = reduceMotion;
+  let elapsed = 0;
+  let lastFrame = 0;
+  let autoplayFrame = null;
+  function renderProgress() {
+    if (!progress) return;
+    const fill = progress.querySelector("span");
+    if (!fill) return;
+    fill.style.transform = reduceMotion ? "scaleX(0)" : "scaleX(" + Math.min(1, elapsed / AUTOPLAY_MS) + ")";
+  }
+  function stopFrame() {
+    if (autoplayFrame !== null) window.cancelAnimationFrame(autoplayFrame);
+    autoplayFrame = null;
+  }
+  function loadSlideImage(slide) {
+    if (!slide) return;
+    const image = slide.querySelector(".gallery-photo");
+    if (!image) return;
+    if (!image.getAttribute("src") && image.dataset.src) {
+      slide.classList.add("is-loading");
+      if (image.dataset.srcset) image.setAttribute("srcset", image.dataset.srcset);
+      image.setAttribute("src", image.dataset.src);
+    }
+  }
+  function preloadNextSlide() {
+    loadSlideImage(slides[(current + 1) % slides.length]);
+  }
+  function startAutoplay() {
+    stopFrame();
+    if (isPaused) return;
+    lastFrame = performance.now();
+    autoplayFrame = window.requestAnimationFrame(step);
+  }
+  function step(now) {
+    if (isPaused) return;
+    const delta = now - lastFrame;
+    lastFrame = now;
+    elapsed += delta;
+    if (elapsed >= AUTOPLAY_MS) {
+      showSlide(current + 1, false);
+      return;
+    }
+    renderProgress();
+    autoplayFrame = window.requestAnimationFrame(step);
+  }
+  slides.forEach((slide, slideIndex) => {
     const image = slide.querySelector(".gallery-photo");
     if (!image) {
       console.error("Proposal gallery slide is missing its image.");
       return;
     }
-    image.addEventListener("load", () => slide.classList.add("image-loaded"));
-    image.addEventListener("error", () => slide.classList.remove("image-loaded"));
-    if (image.complete && image.naturalWidth > 0) slide.classList.add("image-loaded");
+    if (slideIndex > 0) {
+      if (image.getAttribute("src")) {
+        image.dataset.src = image.getAttribute("src");
+        if (image.hasAttribute("srcset")) image.dataset.srcset = image.getAttribute("srcset");
+        image.removeAttribute("srcset");
+        image.removeAttribute("src");
+      }
+    }
+    image.addEventListener("load", () => {
+      slide.classList.remove("is-loading");
+      slide.classList.add("image-loaded");
+      if (slide === slides[current]) preloadNextSlide();
+    });
+    image.addEventListener("error", () => {
+      slide.classList.remove("is-loading");
+      slide.classList.remove("image-loaded");
+      if (slide === slides[current]) preloadNextSlide();
+    });
+    if (slideIndex === 0) {
+      if (image.complete && image.naturalWidth > 0) {
+        slide.classList.add("image-loaded");
+      } else if (!image.complete) {
+        slide.classList.add("is-loading");
+      } else {
+        slide.classList.remove("is-loading");
+        slide.classList.remove("image-loaded");
+      }
+    }
   });
-  function resetProgress() {
-    if (!progress) return;
-    progress.classList.remove("is-running");
-    void progress.offsetWidth;
-    if (!isPaused) progress.classList.add("is-running");
-  }
-  function showSlide(index) {
+  function showSlide(index, keepProgress) {
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => {
       const active = slideIndex === current;
@@ -495,7 +560,12 @@ document.querySelectorAll("[data-proposal-gallery]").forEach((gallery) => {
       slide.setAttribute("aria-hidden", String(!active));
     });
     status.textContent = `Image ${current + 1} of ${slides.length}`;
-    resetProgress();
+    loadSlideImage(slides[current]);
+    const currentImage = slides[current].querySelector(".gallery-photo");
+    if (slides[current].classList.contains("image-loaded") || (currentImage && currentImage.complete && currentImage.naturalWidth === 0)) preloadNextSlide();
+    if (!keepProgress) elapsed = 0;
+    renderProgress();
+    if (!isPaused) startAutoplay();
   }
   function updateAutoplayButton() {
     const label = isPaused ? "Resume slideshow" : "Pause slideshow";
@@ -503,33 +573,34 @@ document.querySelectorAll("[data-proposal-gallery]").forEach((gallery) => {
     toggle.setAttribute("aria-label", label);
     toggle.setAttribute("aria-pressed", String(isPaused));
   }
-  function startAutoplay() {
-    window.clearInterval(autoplayTimer);
-    autoplayTimer = null;
-    if (!isPaused) autoplayTimer = window.setInterval(() => showSlide(current + 1), 7000);
-    resetProgress();
-  }
   function stopAutoplay() {
     isPaused = true;
     updateAutoplayButton();
-    startAutoplay();
+    stopFrame();
+    renderProgress();
   }
   previous.addEventListener("click", () => {
     stopAutoplay();
-    showSlide(current - 1);
+    showSlide(current - 1, true);
   });
   next.addEventListener("click", () => {
     stopAutoplay();
-    showSlide(current + 1);
+    showSlide(current + 1, true);
   });
   toggle.addEventListener("click", () => {
     isPaused = !isPaused;
     updateAutoplayButton();
-    startAutoplay();
+    if (isPaused) {
+      stopFrame();
+      renderProgress();
+    } else {
+      startAutoplay();
+    }
   });
-  showSlide(current);
+  elapsed = 0;
+  renderProgress();
+  showSlide(current, true);
   updateAutoplayButton();
-  startAutoplay();
 });
 </script>
 
