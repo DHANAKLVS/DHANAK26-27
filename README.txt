@@ -1,5 +1,5 @@
 DHANAK 2026–27 — MULTI-PAGE STATIC WEBSITE
-
+IMPORTANT : THIS SHOULD BE PLATFORM INDEPENDENT 
 Files:
 - index.html: Festive-themed main page with proposal galleries and the Management and Zones category.
 - proposal-1.html through proposal-9.html: Festive-themed proposal pages with image galleries.
