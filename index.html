@@ -72,7 +72,7 @@ section{padding:85px 8%}
 .message p{color:#d2def0;margin-top:20px;line-height:1.9}
 footer{padding:35px 20px;text-align:center;border-top:1px solid #263452;color:var(--muted);line-height:2}
 footer strong{color:var(--cyan)}
-@media(max-width:1260px){
+@media(max-width:1340px){
  nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:#101a30;padding:25px;flex-direction:column;text-align:center}
  nav ul.show{display:flex}.menu{display:block}
 }
@@ -119,7 +119,7 @@ nav { background: rgb(255 249 232 / 96%); border-bottom-color: #e6b84a; box-shad
 nav a { color: #48251b; }
 .logo, .proposal-type, .proposal-section h4, .materials-list li::marker, footer strong { color: var(--festive-gold); }
 .highlight, .stat h3 { color: var(--festive-red); }
-nav a:hover, .site-nav a.active, .back-link { color: var(--festive-orange); }
+nav a:hover, .site-nav a.active, .back-link { color: var(--festive-red); }
 .menu { min-width: 44px; min-height: 44px; color: #7e291d; }
 .hero {
   isolation: isolate;
@@ -141,7 +141,7 @@ nav a:hover, .site-nav a.active, .back-link { color: var(--festive-orange); }
 .card:hover { border-color: var(--festive-orange); box-shadow: 0 12px 30px rgb(117 66 20 / 14%); }
 .card p, .proposal-section p, .materials-list, .about, .message p, .page-hero p, .section-title p, .note, footer, .stat p { color: var(--muted); }
 .proposal-title, .proposal-section p strong { color: var(--white); }
-.proposal-subtitle, .detail-divider { color: var(--festive-orange) !important; }
+.proposal-subtitle, .detail-divider { color: var(--festive-red) !important; }
 .proposal-section { border-top-color: #e3c88e; }
 .proposal-section.vision { background: #fff0ca; border-color: #e4ad43; }
 .proposal-meta span { color: #553018; background: #ffe4a3; }
@@ -153,7 +153,7 @@ nav a:hover, .site-nav a.active, .back-link { color: var(--festive-orange); }
 .page-hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 50% 0, rgb(255 198 65 / 45%) 0, transparent 65%), #fff4d5; }
 .page-hero:before, .page-hero:after { content: ""; position: absolute; z-index: -1; width: 92px; height: 92px; left: 5%; top: 22%; border: 1px solid rgb(187 47 38 / 42%); border-radius: 50%; box-shadow: 0 0 28px rgb(242 139 39 / 20%), inset 0 0 20px rgb(223 59 47 / 10%); pointer-events: none; animation: festive-drift 26s ease-in-out infinite; }
 .page-hero:after { width: 125px; height: 125px; left: auto; right: 7%; top: 42%; border-color: rgb(220 95 21 / 48%); animation-delay: -9s; }
-.back-link:hover { color: var(--festive-yellow); }
+.back-link:hover { color: var(--festive-red); }
 footer { border-top-color: #e6b84a; }
 :focus-visible { outline: 3px solid var(--festive-red); outline-offset: 4px; }
 .gallery-section { padding-top: 20px; }
@@ -178,7 +178,7 @@ footer { border-top-color: #e6b84a; }
 body.menu-open { overflow: hidden; }
 body.menu-open::before { content: ""; position: fixed; inset: 0; z-index: 199; background: rgb(56 27 15 / 22%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 body.menu-open > :not(nav) { filter: blur(3px); pointer-events: none; user-select: none; }
-@media (max-width: 1260px) {
+@media (max-width: 1340px) {
   nav ul { display: flex; position: fixed; inset: 0 0 0 auto; width: min(84vw, 320px); height: 100vh; height: 100dvh; max-height: 100vh; overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 12px; padding: 92px 28px 28px; background: #fff6dc; border-left: 1px solid #e6b84a; box-shadow: -16px 0 42px rgb(75 39 15 / 20%); text-align: left; transform: translateX(105%); visibility: hidden; pointer-events: none; transition: transform 240ms ease, visibility 240ms ease; z-index: 2; }
   nav ul.show { transform: translateX(0); visibility: visible; pointer-events: auto; }
   nav ul a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid #edd49c; color: #48251b; font-size: 17px; }
@@ -228,10 +228,93 @@ body.menu-open > :not(nav) { filter: blur(3px); pointer-events: none; user-selec
 nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 @media (prefers-reduced-motion: reduce) { .reveal-ready .reveal { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; animation: none !important; } .icon, .gallery-placeholder strong { animation: none !important; } }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
-@media (min-width: 1261px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
+@media (min-width: 1341px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
 .skip-link{position:fixed;top:-100px;left:16px;z-index:300;padding:10px 16px;border:1px solid #e6b84a;border-radius:10px;background:#fff6dc;color:#3b1a14;font-weight:700;text-decoration:none}
 .skip-link:focus{top:12px}
 header[tabindex="-1"]:focus{outline:none}
+.hero .hero-tagline { text-align: center; font-size: clamp(16px, 3vw, 22px); font-weight: 500; letter-spacing: 1px; color: var(--festive-gold); margin: 10px auto 0; line-height: 1.4; }
+.nav-item-search { display: flex; align-items: center; }
+.nav-search-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.nav-search-icon { display: block; width: 20px; height: 20px; flex: 0 0 auto; }
+@media (min-width: 1341px) {
+  nav ul a.nav-search-link { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid #e6b84a; border-radius: 50%; background: #fff3dc; color: #70331b; }
+  nav ul a.nav-search-link:hover { background: #ffe5a7; border-color: #b94a20; color: #70331b; }
+  nav ul a.nav-search-link:focus-visible { outline: 3px solid var(--festive-red); outline-offset: 3px; }
+  nav ul a.nav-search-link .nav-search-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+@media (max-width: 1340px) {
+  .nav-item-search { display: block; }
+  nav ul a.nav-search-link { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 48px; padding: 8px 0; border-bottom: 1px solid #edd49c; color: #48251b; font-size: 17px; text-align: left; }
+  nav ul a.nav-search-link:hover { color: var(--festive-red); }
+  nav ul a.nav-search-link .nav-search-text { position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip: auto; white-space: normal; border: 0; }
+  nav ul .nav-search-icon { width: 22px; height: 22px; }
+}
+.search-panel { max-width: 980px; margin: 0 auto; padding: clamp(18px, 3vw, 30px); border: 1px solid #e8bb67; border-radius: 20px; background: linear-gradient(145deg, #fffdf7, #fff0d2); box-shadow: 0 12px 30px rgb(117 66 20 / 10%); }
+.search-intro { text-align: center; margin-bottom: 22px; }
+.search-intro h2 { font-size: clamp(28px, 5vw, 36px); color: #3b1a14; margin-bottom: 10px; }
+.search-intro p { color: var(--muted); line-height: 1.7; max-width: 680px; margin: 0 auto; }
+.search-form { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+.search-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.search-label { color: #553018; font-size: 13px; font-weight: 700; }
+.search-input-wrap { position: relative; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #8a5100; pointer-events: none; }
+.search-field input, .search-field select { width: 100%; min-height: 48px; border: 1px solid #d5a34c; border-radius: 12px; background: #fffdf7; color: #3b1a14; font: inherit; font-size: 16px; }
+.search-field input { padding: 11px 14px 11px 44px; }
+.search-field select { padding: 10px 12px; }
+.search-field input::placeholder { color: #8b6a4e; opacity: 1; }
+.search-field input:focus-visible, .search-field select:focus-visible, .search-clear:focus-visible, .search-view-btn:focus-visible { outline: 3px solid var(--festive-red); outline-offset: 2px; }
+.search-actions { display: flex; }
+.search-clear { min-height: 48px; padding: 10px 18px; border: 1px solid #b94a20; border-radius: 24px; background: #fff3dc; color: #70331b; font: inherit; font-weight: 700; cursor: pointer; }
+.search-clear:hover { background: #ffe5a7; }
+.search-view-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.search-view-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.search-view-label { color: #553018; font-size: 14px; font-weight: 700; }
+.search-view-btn { min-height: 44px; padding: 8px 18px; border: 1px solid #d5a34c; border-radius: 24px; background: #fffdf7; color: #70331b; font: inherit; font-weight: 700; cursor: pointer; }
+.search-view-btn:hover { background: #ffe5a7; }
+.search-view-btn.is-active, .search-view-btn[aria-pressed="true"] { border-color: #b94a20; background: linear-gradient(100deg, var(--festive-yellow), var(--festive-orange)); color: #28100b; }
+.search-results { margin-top: 18px; }
+.search-results.has-results { max-height: min(60vh, 520px); overflow-y: auto; padding-right: 8px; overscroll-behavior: contain; }
+.search-summary { margin-bottom: 14px; color: #553018; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.search-group { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e3c88e; }
+.search-summary + .search-group { margin-top: 0; padding-top: 0; border-top: 0; }
+.search-group-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; color: #3b1a14; font-size: 18px; line-height: 1.3; }
+.search-count { color: #8a5100; font-size: 14px; font-weight: 700; }
+.search-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.search-result { display: block; min-width: 0; padding: 14px 16px; border: 1px solid #e8bb67; border-radius: 14px; background: #fffdf7; color: #3b1a14; text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.search-result:hover { border-color: var(--festive-orange); box-shadow: 0 6px 16px rgb(117 66 20 / 10%); }
+.search-result:focus-visible { outline: 3px solid var(--festive-red); outline-offset: 3px; }
+.search-result-type { display: block; margin-bottom: 5px; color: #8a5100; font-size: 11px; font-weight: 700; letter-spacing: 1px; line-height: 1.4; text-transform: uppercase; }
+.search-result-title { display: block; margin-bottom: 6px; color: #3b1a14; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.search-result-subtitle { display: block; margin: -2px 0 6px; color: var(--festive-red); font-size: 12px; font-weight: 600; line-height: 1.45; }
+.search-result-copy { display: block; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.search-result-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.search-result-meta span { padding: 4px 8px; border-radius: 16px; background: #ffe4a3; color: #553018; font-size: 11px; line-height: 1.35; }
+.search-person-name { display: block; margin-bottom: 3px; color: #3b1a14; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.search-person-team { display: block; color: #553018; font-size: 13px; font-weight: 600; line-height: 1.45; }
+.search-empty, .search-no-match, .search-hint { margin: 0; padding: 18px; border: 1px dashed #d5a34c; border-radius: 14px; background: #fffdf7; color: #553018; line-height: 1.6; text-align: center; }
+@media (max-width: 900px) {
+  .search-form { grid-template-columns: 1fr 1fr; }
+  .search-field-query { grid-column: 1 / -1; }
+  .search-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .search-section { padding-top: 36px; padding-bottom: 36px; }
+  .search-panel { padding: 14px; }
+  .search-intro { margin-bottom: 14px; }
+  .search-intro p { font-size: 14px; line-height: 1.5; }
+  .search-form { grid-template-columns: 1fr; gap: 10px; }
+  .search-field-query { grid-column: auto; }
+  .search-field { gap: 4px; }
+  .search-actions { grid-column: auto; }
+  .search-clear { width: 100%; }
+  .search-view-row { margin-top: 14px; }
+  .search-view-controls { width: 100%; flex-wrap: nowrap; gap: 8px; }
+  .search-view-label { display: none; }
+  .search-view-btn { flex: 1 1 auto; padding: 8px 10px; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+  .search-results { margin-top: 14px; }
+  .search-empty, .search-no-match, .search-hint { padding: 14px; font-size: 14px; line-height: 1.5; }
+  .search-results.has-results { padding-right: 6px; }
+}
 </style>
 </head>
 <body>
@@ -248,6 +331,7 @@ header[tabindex="-1"]:focus{outline:none}
     <li><a href="index.html#creative-zones">Creative Zones</a></li>
     <li><a href="index.html#management-zones">Management &amp; Zones</a></li>
     <li><a href="index.html#more-installations">More Installations</a></li>
+    <li class="nav-item-search"><a class="nav-search-link" href="index.html#search" aria-label="Search the site"><svg class="nav-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.65" y1="16.65" x2="21" y2="21"></line></svg><span class="nav-search-text">Search</span></a></li>
   </ul>
 </nav>
 
@@ -258,10 +342,62 @@ header[tabindex="-1"]:focus{outline:none}
   <div class="tag">LOTUS VALLEY SCHOOL PRESENTS</div>
     <h1>DHANAK</h1>
     <h2>2026 – 27</h2>
+    <p class="hero-tagline">from mahabhart to mahanbharat</p>
     <p>A celebration of creativity, teamwork, dedication and innovation. Together, we turn dreams into reality.</p>
     <a href="#proposals" class="btn">EXPLORE DHANAK ↓</a>
   </div>
 </header>
+
+<section id="search" class="search-section" data-site-search-section aria-labelledby="search-title">
+  <div class="search-panel">
+    <div class="search-intro">
+      <h2 id="search-title">Search <span class="highlight">DHANAK</span></h2>
+      <p>Find installations, departments, zones, teams and students across DHANAK 2026–27.</p>
+    </div>
+    <form class="search-form" data-site-search-form role="search" novalidate>
+      <div class="search-field search-field-query">
+        <label class="search-label" for="site-search-query">Search the site</label>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.65" y1="16.65" x2="21" y2="21"></line></svg>
+          <input id="site-search-query" name="q" type="search" placeholder="Search names, teams, installations..." autocomplete="off" aria-label="Search installations, departments, zones, teams and students">
+        </div>
+      </div>
+      <div class="search-field">
+        <label class="search-label" for="site-search-category">Category</label>
+        <select id="site-search-category" name="category" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option value="Installations">Installations</option>
+          <option value="Subject Zones">Subject Zones</option>
+          <option value="Creative Zones">Creative Zones</option>
+          <option value="Management &amp; Zones">Management &amp; Zones</option>
+          <option value="More Installations">More Installations</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label class="search-label" for="site-search-class">Class</label>
+        <select id="site-search-class" name="class" aria-label="Filter by class">
+          <option value="">All classes</option>
+          <option value="Class 7th Daisy">Class 7th Daisy</option>
+          <option value="Class 9th Daisy">Class 9th Daisy</option>
+          <option value="Class 11th Humanities">Class 11th Humanities</option>
+        </select>
+      </div>
+      <div class="search-actions">
+        <button class="search-clear" type="button" data-search-clear aria-label="Clear search and filters">Clear</button>
+      </div>
+    </form>
+    <div class="search-view-row">
+      <div class="search-view-controls" role="group" aria-label="Search view">
+        <span class="search-view-label" id="search-view-label">View</span>
+        <button class="search-view-btn is-active" type="button" data-search-view="everything" aria-pressed="true" aria-controls="search-results">Everything</button>
+        <button class="search-view-btn" type="button" data-search-view="people" aria-pressed="false" aria-controls="search-results">Find a team or student</button>
+      </div>
+    </div>
+    <div id="search-results" class="search-results" data-search-results role="region" aria-label="Search results" aria-live="polite" aria-atomic="false">
+      <p class="search-empty">Search results will appear here as you type.</p>
+    </div>
+  </div>
+</section>
 <section id="about">
   <div class="section-title">
     <h2>Beyond The <span class="highlight">Stage</span></h2>
@@ -291,7 +427,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">ART &amp; CRAFT INSTALLATION</span>
       <h3 class="proposal-title">Conch Shell – Symbol of Mahabharata</h3>
       <p class="card-copy">A clay 3D Shankh model inspired by the Mahabharata and the cultural legacy of Mahan Bharat.</p>
-      <div class="proposal-meta"><span>Aarav Hingad and Arham Jain</span><span>Class 9th Daisy</span></div>
+      <div class="proposal-meta"><span>Members: Aarav Hingad and Arham Jain</span><span>Class 9th Daisy</span></div>
       <a class="btn" href="proposal-2%20-%20Copy.html">VIEW FULL INSTALLATION →</a>
     </article>
 
@@ -300,7 +436,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">ART &amp; CRAFT INSTALLATION</span>
       <h3 class="proposal-title">3D Display Base for Seven Elements</h3>
       <p class="card-copy">A sturdy, decorative 3D display stand to present the Seven Elements in an organised way.</p>
-      <div class="proposal-meta"><span>Vidhan Jain</span><span>Class 7th Daisy</span></div>
+      <div class="proposal-meta"><span>Members: Vidhan Jain</span><span>Class 7th Daisy</span></div>
       <a class="btn" href="proposal-4%20-%20Copy.html">VIEW FULL INSTALLATION →</a>
     </article>
 
@@ -326,7 +462,7 @@ header[tabindex="-1"]:focus{outline:none}
       <h3 class="proposal-title">The Game of Dharma</h3>
       <p class="proposal-subtitle">Mahabharata – The Game of Dice and Kurukshetra</p>
       <p class="card-copy">A Mahabharata-themed installation follows the journey from the Game of Dice in Hastinapur to the battle of Kurukshetra. Its throne, court scene, battlefield and chariot wheel explore Dharma, justice, leadership and the consequences of silence in the face of injustice.</p>
-      <div class="proposal-meta"><span>Team Leader: Shubhi Agrawal</span><span>Shourvee Chhajjed</span><span>Chaheti</span><span>Nirvi Kabra</span><span>Nishita Kumavat</span></div>
+      <div class="proposal-meta"><span>Leader: Shubhi Agrawal</span><span>Members: Shourvee Chhajjed, Chaheti, Nirvi Kabra, Nishita Kumavat</span></div>
       <a class="btn" href="game-of-dharma.html">VIEW FULL INSTALLATION &rarr;</a>
     </article>
 
@@ -351,7 +487,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">GEOGRAPHY SUBJECT ZONE</span>
       <h3 class="proposal-title">Madhya Pradesh: Ek Zila Ek Utpaad & 3D Tourism Map</h3>
       <p class="card-copy">Exploring Madhya Pradesh's district identity, traditional products, cultural heritage and tourism attractions.</p>
-      <div class="proposal-meta"><span>Lisha Motwani</span><span>Class 11th Humanities</span></div>
+      <div class="proposal-meta"><span>Members: Lisha Motwani</span><span>Class 11th Humanities</span></div>
       <a class="btn" href="proposal-1%20-%20Copy.html">VIEW GEOGRAPHY ZONE GALLERY →</a>
     </article>
 
@@ -361,7 +497,7 @@ header[tabindex="-1"]:focus{outline:none}
       <h3 class="proposal-title">Indian Knowledge System (IKS)</h3>
       <p class="proposal-subtitle">The Wisdom of Ancient India</p>
       <p class="card-copy">An exhibition exploring India's ancient intellectual, scientific, philosophical and cultural heritage through the Vedas, Upanishads, Puranas and six schools of philosophy.</p>
-      <div class="proposal-meta"><span>Proposer not specified</span></div>
+      <div class="proposal-meta"><span>Proposer: Not specified</span></div>
       <a class="btn" href="proposal-5%20-%20Copy.html">VIEW INDIAN KNOWLEDGE SYSTEM ZONE GALLERY →</a>
     </article>
   </div>
@@ -377,7 +513,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">CREATIVE ZONE</span>
       <h3 class="proposal-title">Stage Creation</h3>
       <p class="card-copy">Meet the team leading stage creation for DHANAK 2026–27.</p>
-      <div class="proposal-meta"><span>Leader: Chirranjeeev</span><span>Parth Nahar</span><span>Meet Chaurasia</span><span>Additional members to be added</span></div>
+      <div class="proposal-meta"><span>Leader: Chirranjeeev</span><span>Members: Parth Nahar, Meet Chaurasia</span><span>Members: To be added</span></div>
       <a class="btn" href="stage-creation%20-%20Copy.html">VIEW ZONE DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -386,7 +522,7 @@ header[tabindex="-1"]:focus{outline:none}
       <h3 class="proposal-title">Dimensions of Imagination</h3>
       <p class="proposal-subtitle">Exploring Art, Mathematics &amp; Creativity</p>
       <p class="card-copy">Discover two interactive explorations where artistic ideas meet mathematical patterns.</p>
-      <div class="proposal-meta"><span>Naquiyah</span><span>Kavya Mehta</span><span>Hardik Tare</span><span>Dapendar Singh</span><span>Dawood Dalal</span></div>
+      <div class="proposal-meta"><span>Members: Naquiyah, Kavya Mehta, Hardik Tare, Dapendar Singh, Dawood Dalal</span></div>
       <a class="btn" href="dimensions-of-imagination.html">EXPLORE THE ZONE →</a>
     </article>
   </div>
@@ -403,7 +539,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 01</span>
       <h3 class="proposal-title">Research Department</h3>
       <p class="card-copy">Research and fact-checking to support DHANAK planning and creative work.</p>
-      <div class="proposal-meta"><span>Leaders: Anay Parikh and Puneet Fagwar</span><span>Members: None</span></div>
+      <div class="proposal-meta"><span>Leader: Anay Parikh and Puneet Fagwar</span><span>Members: None listed</span></div>
       <a class="btn" href="research-department%20-%20Copy.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -419,7 +555,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 03</span>
       <h3 class="proposal-title">Student Management Department</h3>
       <p class="card-copy">Supports student coordination and helps students contribute to DHANAK.</p>
-      <div class="proposal-meta"><span>Leader: Deshna Jain</span><span>Member: Vihaan Jain</span></div>
+      <div class="proposal-meta"><span>Leader: Deshna Jain</span><span>Members: Vihaan Jain</span></div>
       <a class="btn" href="student-management.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -427,7 +563,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 04</span>
       <h3 class="proposal-title">Props Department</h3>
       <p class="card-copy">Coordinates props for DHANAK presentations and event spaces.</p>
-      <div class="proposal-meta"><span>Leaders: Keshav Patidar and Manaswi Bhawsar</span><span>Additional members to be added</span></div>
+      <div class="proposal-meta"><span>Leader: Keshav Patidar and Manaswi Bhawsar</span><span>Members: To be added</span></div>
       <a class="btn" href="props.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -435,7 +571,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 05</span>
       <h3 class="proposal-title">Installation Management Department</h3>
       <p class="card-copy">Supports the planning and coordination of DHANAK installations.</p>
-      <div class="proposal-meta"><span>Leader: Siddharth</span><span>Member: Ankita Gurjar</span></div>
+      <div class="proposal-meta"><span>Leader: Siddharth</span><span>Members: Ankita Gurjar</span></div>
       <a class="btn" href="proposal-management.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -443,7 +579,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 06</span>
       <h3 class="proposal-title">Media House</h3>
       <p class="card-copy">Documents DHANAK activities and supports event media coverage.</p>
-      <div class="proposal-meta"><span>Leader: Akshit Gupta</span><span>13 team members</span></div>
+      <div class="proposal-meta"><span>Leader: Akshit Gupta</span><span>Members: 13 team members</span></div>
       <a class="btn" href="media-house.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -451,7 +587,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 07</span>
       <h3 class="proposal-title">Painting Department</h3>
       <p class="card-copy">Creates painted artwork and visual details for DHANAK.</p>
-      <div class="proposal-meta"><span>Leaders: Riddhim Jain and Manikesk Dosi</span><span>Additional members to be added</span></div>
+      <div class="proposal-meta"><span>Leader: Riddhim Jain and Manikesk Dosi</span><span>Members: To be added</span></div>
       <a class="btn" href="painting-department.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -459,7 +595,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 08</span>
       <h3 class="proposal-title">Terracotta and Sculpting Department</h3>
       <p class="card-copy">Leads terracotta and sculpting work for DHANAK.</p>
-      <div class="proposal-meta"><span>Leader: Kerav Nahar</span><span>Additional members to be added</span></div>
+      <div class="proposal-meta"><span>Leader: Kerav Nahar</span><span>Members: To be added</span></div>
       <a class="btn" href="terracotta-sculpting-department.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -467,7 +603,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 09</span>
       <h3 class="proposal-title">Notice and Meetings Department</h3>
       <p class="card-copy">Coordinates notices, announcements, and DHANAK meetings.</p>
-      <div class="proposal-meta"><span>Leader: Navya Jain</span><span>Additional members to be added</span></div>
+      <div class="proposal-meta"><span>Leader: Navya Jain</span><span>Members: To be added</span></div>
       <a class="btn" href="notice-and-meetings-department.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -475,7 +611,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 10</span>
       <h3 class="proposal-title">Regulation Department</h3>
       <p class="card-copy">Supports clear guidelines and orderly coordination for DHANAK.</p>
-      <div class="proposal-meta"><span>Leader: Arna Jain</span><span>Additional members to be added</span></div>
+      <div class="proposal-meta"><span>Leader: Arna Jain</span><span>Members: To be added</span></div>
       <a class="btn" href="regulation-department.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -483,7 +619,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 11</span>
       <h3 class="proposal-title">Time Management Department</h3>
       <p class="card-copy">Helps coordinate schedules and timing across DHANAK activities.</p>
-      <div class="proposal-meta"><span>Leader: Jiyansh Agrawal</span><span>Additional members to be added</span></div>
+      <div class="proposal-meta"><span>Leader: Jiyansh Agrawal</span><span>Members: To be added</span></div>
       <a class="btn" href="time-management-department.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -491,7 +627,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 12</span>
       <h3 class="proposal-title">Art and Craft Area Management</h3>
       <p class="card-copy">Supports the organization and management of the art and craft area.</p>
-      <div class="proposal-meta"><span>Leader: Akshaj Marchya</span><span>Member: Balkrisn</span></div>
+      <div class="proposal-meta"><span>Leader: Akshaj Marchya</span><span>Members: Balkrisn</span></div>
       <a class="btn" href="art-and-craft-area-management.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
     <article class="card proposal-summary">
@@ -499,7 +635,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MANAGEMENT AND ZONES · 13</span>
       <h3 class="proposal-title">Management and Coordination Department</h3>
       <p class="card-copy">Connects teams and supports coordination across DHANAK.</p>
-      <div class="proposal-meta"><span>Leaders: Jinal Patidar and Himanshi Metadwal</span><span>Member: Devanshi Sharma</span></div>
+      <div class="proposal-meta"><span>Leader: Jinal Patidar and Himanshi Metadwal</span><span>Members: Devanshi Sharma</span></div>
       <a class="btn" href="management-and-coordination-department.html">VIEW DEPARTMENT DETAILS →</a>
     </article>
   </div>
@@ -515,7 +651,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">MORE INSTALLATIONS</span>
       <h3 class="proposal-title">Humanoid Mobile Phones: Friends in a Digital Age</h3>
       <p class="card-copy">Humanoid mobile phones explore how digital connections can replace in-person friendships and how social media lets anyone pretend to be someone else.</p>
-      <div class="proposal-meta"><span>Arpan Bhandari</span></div>
+      <div class="proposal-meta"><span>Leader: Arpan Bhandari</span></div>
       <a class="btn" href="proposal-7%20-%20Copy.html">VIEW FULL INSTALLATION &rarr;</a>
     </article>
 
@@ -524,7 +660,7 @@ header[tabindex="-1"]:focus{outline:none}
       <span class="proposal-type">ART &amp; CRAFT INSTALLATION</span>
       <h3 class="proposal-title">3D DHANAK Poster with Hanging Lotus Flowers</h3>
       <p class="card-copy">A colourful 3D DHANAK display made with cardboard lettering and decorative hanging lotus flowers.</p>
-      <div class="proposal-meta"><span>Anas Ali</span><span>Art & Craft</span></div>
+      <div class="proposal-meta"><span>Members: Anas Ali</span><span>Category: Art &amp; Craft</span></div>
       <a class="btn" href="proposal-3%20-%20Copy.html">VIEW FULL INSTALLATION →</a>
     </article>
   </div>
@@ -627,5 +763,6 @@ document.addEventListener("keydown", (event) => {
   });
 })();
 </script>
+<script src="site-search.js"></script>
 </body>
 </html>
