@@ -1,5 +1,6 @@
 DHANAK 2026–27 — MULTI-PAGE STATIC WEBSITE
 IMPORTANT : THIS SHOULD BE PLATFORM INDEPENDENT 
+SPROCKET PLEASE CONTACT ME AT before any commits on this repo do it on your fork so i can see then we will commit and push  : DHANAK26-27@proton.me or LotusWebsitetemp@proton.me or anayparikhschool@gmail.com 
 Files:
 - index.html: Festive-themed main page with proposal galleries and the Management and Zones category.
 - proposal-1.html through proposal-9.html: Festive-themed proposal pages with image galleries.
