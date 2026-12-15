@@ -229,9 +229,13 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 @media (prefers-reduced-motion: reduce) { .reveal-ready .reveal { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; animation: none !important; } .icon, .gallery-placeholder strong { animation: none !important; } }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
 @media (min-width: 1261px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
+.skip-link{position:fixed;top:-100px;left:16px;z-index:300;padding:10px 16px;border:1px solid #e6b84a;border-radius:10px;background:#fff6dc;color:#3b1a14;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+header[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#home">Skip to main content</a>
 
 <nav class="site-nav">
   <a class="brand" href="index.html" aria-label="DHANAK 2026 home"><img class="brand-mark" src="images/dhanak-logo-126.webp" alt="DHANAK and Lotus Valley School logo" width="42" height="42" decoding="async"><div class="logo">Dhanak 2026</div></a>
@@ -248,7 +252,7 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 </nav>
 
 
-<header class="hero" id="home">
+<header class="hero" id="home" tabindex="-1">
   <div class="hero-content">
     <img class="school-logo" src="images/logo.webp" alt="Lotus Valley School logo" width="657" height="467">
   <div class="tag">LOTUS VALLEY SCHOOL PRESENTS</div>
@@ -292,15 +296,6 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
     </article>
 
     <article class="card proposal-summary">
-      <div class="icon">🌸</div>
-      <span class="proposal-type">ART &amp; CRAFT INSTALLATION</span>
-      <h3 class="proposal-title">3D DHANAK Poster with Hanging Lotus Flowers</h3>
-      <p class="card-copy">A colourful 3D DHANAK display made with cardboard lettering and decorative hanging lotus flowers.</p>
-      <div class="proposal-meta"><span>Anas Ali</span><span>Art & Craft</span></div>
-      <a class="btn" href="proposal-3%20-%20Copy.html">VIEW FULL INSTALLATION →</a>
-    </article>
-
-    <article class="card proposal-summary">
       <div class="icon">🎨</div>
       <span class="proposal-type">ART &amp; CRAFT INSTALLATION</span>
       <h3 class="proposal-title">3D Display Base for Seven Elements</h3>
@@ -333,6 +328,15 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
       <p class="card-copy">A Mahabharata-themed installation follows the journey from the Game of Dice in Hastinapur to the battle of Kurukshetra. Its throne, court scene, battlefield and chariot wheel explore Dharma, justice, leadership and the consequences of silence in the face of injustice.</p>
       <div class="proposal-meta"><span>Team Leader: Shubhi Agrawal</span><span>Shourvee Chhajjed</span><span>Chaheti</span><span>Nirvi Kabra</span><span>Nishita Kumavat</span></div>
       <a class="btn" href="game-of-dharma.html">VIEW FULL INSTALLATION &rarr;</a>
+    </article>
+
+    <article class="card proposal-summary">
+      <div class="icon">🏹</div>
+      <span class="proposal-type">ART &amp; CRAFT INSTALLATION</span>
+      <h3 class="proposal-title">3 Bows – Arrows Through India's Eras</h3>
+      <p class="card-copy">Three bows and arrows point to different eras in India's history, turning a simple form into a journey across time.</p>
+      <div class="proposal-meta"><span>Leader: Bhumika Dhakad</span><span>Members: Sidheshwari Sisodiya and Himanshi Manwani</span></div>
+      <a class="btn" href="three-bows.html">VIEW FULL INSTALLATION →</a>
     </article>
     </div>
 </section>
@@ -513,6 +517,15 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
       <p class="card-copy">Humanoid mobile phones explore how digital connections can replace in-person friendships and how social media lets anyone pretend to be someone else.</p>
       <div class="proposal-meta"><span>Arpan Bhandari</span></div>
       <a class="btn" href="proposal-7%20-%20Copy.html">VIEW FULL INSTALLATION &rarr;</a>
+    </article>
+
+    <article class="card proposal-summary">
+      <div class="icon">🌸</div>
+      <span class="proposal-type">ART &amp; CRAFT INSTALLATION</span>
+      <h3 class="proposal-title">3D DHANAK Poster with Hanging Lotus Flowers</h3>
+      <p class="card-copy">A colourful 3D DHANAK display made with cardboard lettering and decorative hanging lotus flowers.</p>
+      <div class="proposal-meta"><span>Anas Ali</span><span>Art & Craft</span></div>
+      <a class="btn" href="proposal-3%20-%20Copy.html">VIEW FULL INSTALLATION →</a>
     </article>
   </div>
 </section>

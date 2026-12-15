@@ -247,9 +247,20 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 @media (prefers-reduced-motion: reduce) { .reveal-ready .reveal { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; animation: none !important; } .icon, .gallery-placeholder strong { animation: none !important; } }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
 @media (min-width: 1261px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
+.skip-link{position:fixed;top:-100px;left:16px;z-index:300;padding:10px 16px;border:1px solid #e6b84a;border-radius:10px;background:#fff6dc;color:#3b1a14;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+header[tabindex="-1"]:focus{outline:none}
+.gallery-progress{height:6px;margin-top:12px;overflow:hidden;border-radius:999px;background:rgb(187 47 38 / 12%)}
+.gallery-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--festive-yellow),var(--festive-orange),var(--festive-red))}
+.gallery-slide:not([hidden]){animation:gallery-slide-fade 450ms ease}
+.gallery-slide.is-loading .gallery-placeholder{display:none}
+.gallery-slide.is-loading::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:4px solid rgb(187 47 38 / 25%);border-top-color:#bb2f26;border-radius:50%;animation:gallery-spin .9s linear infinite;pointer-events:none;z-index:2}
+@keyframes gallery-slide-fade{from{opacity:0}to{opacity:1}}
+@keyframes gallery-spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <nav class="site-nav">
   <a class="brand" href="index.html" aria-label="DHANAK 2026 home"><img class="brand-mark" src="images/dhanak-logo-126.webp" alt="DHANAK and Lotus Valley School logo" width="42" height="42" decoding="async"><div class="logo">Dhanak 2026</div></a>
@@ -264,7 +275,7 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
 </nav>
 
 
-<header class="page-hero">
+<header class="page-hero" id="main-content" tabindex="-1">
   <img class="school-logo" src="images/logo.webp" alt="Lotus Valley School logo" width="657" height="467">
   <div class="tag">DHANAK 2026–27 · ART &amp; CRAFT INSTALLATION</div>
   <h1>Conch Shell – Symbol of Mahabharata</h1>
@@ -278,12 +289,12 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
   <div class="proposal-gallery" data-proposal-gallery>
     <div class="gallery-viewport">
       <figure class="gallery-slide" aria-hidden="false">
-        <img class="gallery-photo" src="images/arham/arham jain proposal.webp" alt="Installation image 1 of 10" decoding="async" loading="lazy">
+        <img class="gallery-photo" src="images/arham/arham jain proposal.webp" alt="Installation image 1 of 10" decoding="async" loading="lazy" srcset="images/arham/arham%20jain%20proposal-800.webp 800w, images/arham/arham%20jain%20proposal-1200.webp 1200w, images/arham/arham%20jain%20proposal.webp 1600w" sizes="(max-width: 700px) 82vw, (max-width: 1000px) 78vw, 900px">
         <div class="gallery-placeholder" aria-hidden="true"><strong>Image 1</strong><span>Place image1.jpg in this folder to display it.</span></div>
         <figcaption>Image 1</figcaption>
       </figure>
       <figure class="gallery-slide" hidden aria-hidden="true">
-        <img class="gallery-photo" src="images/arham/DSC02052.webp" alt="Installation image 2 of 10" decoding="async" loading="lazy">
+        <img class="gallery-photo" src="images/arham/DSC02052.webp" alt="Installation image 2 of 10" decoding="async" loading="lazy" srcset="images/arham/DSC02052-800.webp 800w, images/arham/DSC02052-1200.webp 1200w, images/arham/DSC02052.webp 1600w" sizes="(max-width: 700px) 82vw, (max-width: 1000px) 78vw, 900px">
         <div class="gallery-placeholder" aria-hidden="true"><strong>Image 2</strong><span>Place image2.jpg in this folder to display it.</span></div>
         <figcaption>Image 2</figcaption>
       </figure>
@@ -328,6 +339,7 @@ nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
         <figcaption>Image 10</figcaption>
       </figure>
     </div>
+    <div class="gallery-progress" aria-hidden="true"><span></span></div>
     <div class="gallery-controls">
       <button class="gallery-arrow" type="button" data-gallery-previous aria-label="Show previous image">&#8592;</button>
       <p class="gallery-status" aria-live="polite" aria-atomic="true">Image 1 of 10</p>
@@ -446,24 +458,95 @@ document.querySelectorAll("[data-proposal-gallery]").forEach((gallery) => {
   const previous = gallery.querySelector("[data-gallery-previous]");
   const next = gallery.querySelector("[data-gallery-next]");
   const toggle = gallery.querySelector("[data-gallery-toggle]");
+  const progress = gallery.querySelector(".gallery-progress");
   if (!slides.length || !status || !previous || !next || !toggle) {
     console.error("Proposal gallery is missing its slides or controls.");
     return;
   }
+  const AUTOPLAY_MS = 7000;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = 0;
-  let autoplayTimer = null;
-  let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  slides.forEach((slide) => {
+  let isPaused = reduceMotion;
+  let elapsed = 0;
+  let lastFrame = 0;
+  let autoplayFrame = null;
+  function renderProgress() {
+    if (!progress) return;
+    const fill = progress.querySelector("span");
+    if (!fill) return;
+    fill.style.transform = reduceMotion ? "scaleX(0)" : "scaleX(" + Math.min(1, elapsed / AUTOPLAY_MS) + ")";
+  }
+  function stopFrame() {
+    if (autoplayFrame !== null) window.cancelAnimationFrame(autoplayFrame);
+    autoplayFrame = null;
+  }
+  function loadSlideImage(slide) {
+    if (!slide) return;
+    const image = slide.querySelector(".gallery-photo");
+    if (!image) return;
+    if (!image.getAttribute("src") && image.dataset.src) {
+      slide.classList.add("is-loading");
+      if (image.dataset.srcset) image.setAttribute("srcset", image.dataset.srcset);
+      image.setAttribute("src", image.dataset.src);
+    }
+  }
+  function preloadNextSlide() {
+    loadSlideImage(slides[(current + 1) % slides.length]);
+  }
+  function startAutoplay() {
+    stopFrame();
+    if (isPaused) return;
+    lastFrame = performance.now();
+    autoplayFrame = window.requestAnimationFrame(step);
+  }
+  function step(now) {
+    if (isPaused) return;
+    const delta = now - lastFrame;
+    lastFrame = now;
+    elapsed += delta;
+    if (elapsed >= AUTOPLAY_MS) {
+      showSlide(current + 1, false);
+      return;
+    }
+    renderProgress();
+    autoplayFrame = window.requestAnimationFrame(step);
+  }
+  slides.forEach((slide, slideIndex) => {
     const image = slide.querySelector(".gallery-photo");
     if (!image) {
       console.error("Proposal gallery slide is missing its image.");
       return;
     }
-    image.addEventListener("load", () => slide.classList.add("image-loaded"));
-    image.addEventListener("error", () => slide.classList.remove("image-loaded"));
-    if (image.complete && image.naturalWidth > 0) slide.classList.add("image-loaded");
+    if (slideIndex > 0) {
+      if (image.getAttribute("src")) {
+        image.dataset.src = image.getAttribute("src");
+        if (image.hasAttribute("srcset")) image.dataset.srcset = image.getAttribute("srcset");
+        image.removeAttribute("srcset");
+        image.removeAttribute("src");
+      }
+    }
+    image.addEventListener("load", () => {
+      slide.classList.remove("is-loading");
+      slide.classList.add("image-loaded");
+      if (slide === slides[current]) preloadNextSlide();
+    });
+    image.addEventListener("error", () => {
+      slide.classList.remove("is-loading");
+      slide.classList.remove("image-loaded");
+      if (slide === slides[current]) preloadNextSlide();
+    });
+    if (slideIndex === 0) {
+      if (image.complete && image.naturalWidth > 0) {
+        slide.classList.add("image-loaded");
+      } else if (!image.complete) {
+        slide.classList.add("is-loading");
+      } else {
+        slide.classList.remove("is-loading");
+        slide.classList.remove("image-loaded");
+      }
+    }
   });
-  function showSlide(index) {
+  function showSlide(index, keepProgress) {
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => {
       const active = slideIndex === current;
@@ -471,6 +554,12 @@ document.querySelectorAll("[data-proposal-gallery]").forEach((gallery) => {
       slide.setAttribute("aria-hidden", String(!active));
     });
     status.textContent = `Image ${current + 1} of ${slides.length}`;
+    loadSlideImage(slides[current]);
+    const currentImage = slides[current].querySelector(".gallery-photo");
+    if (slides[current].classList.contains("image-loaded") || (currentImage && currentImage.complete && currentImage.naturalWidth === 0)) preloadNextSlide();
+    if (!keepProgress) elapsed = 0;
+    renderProgress();
+    if (!isPaused) startAutoplay();
   }
   function updateAutoplayButton() {
     const label = isPaused ? "Resume slideshow" : "Pause slideshow";
@@ -478,21 +567,34 @@ document.querySelectorAll("[data-proposal-gallery]").forEach((gallery) => {
     toggle.setAttribute("aria-label", label);
     toggle.setAttribute("aria-pressed", String(isPaused));
   }
-  function startAutoplay() {
-    window.clearInterval(autoplayTimer);
-    autoplayTimer = null;
-    if (!isPaused) autoplayTimer = window.setInterval(() => showSlide(current + 1), 3000);
+  function stopAutoplay() {
+    isPaused = true;
+    updateAutoplayButton();
+    stopFrame();
+    renderProgress();
   }
-  previous.addEventListener("click", () => showSlide(current - 1));
-  next.addEventListener("click", () => showSlide(current + 1));
+  previous.addEventListener("click", () => {
+    stopAutoplay();
+    showSlide(current - 1, true);
+  });
+  next.addEventListener("click", () => {
+    stopAutoplay();
+    showSlide(current + 1, true);
+  });
   toggle.addEventListener("click", () => {
     isPaused = !isPaused;
     updateAutoplayButton();
-    startAutoplay();
+    if (isPaused) {
+      stopFrame();
+      renderProgress();
+    } else {
+      startAutoplay();
+    }
   });
-  showSlide(current);
+  elapsed = 0;
+  renderProgress();
+  showSlide(current, true);
   updateAutoplayButton();
-  startAutoplay();
 });
 </script>
 
