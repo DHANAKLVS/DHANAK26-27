@@ -47,6 +47,7 @@ body.menu-open > :not(nav){filter:blur(3px);pointer-events:none;user-select:none
 :focus-visible{outline:3px solid #bb2f26;outline-offset:4px}
 @keyframes festive-drift{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}25%{transform:translate3d(6vw,-3vh,0) rotate(90deg) scale(1.04)}50%{transform:translate3d(10vw,4vh,0) rotate(180deg) scale(.98)}75%{transform:translate3d(4vw,7vh,0) rotate(270deg) scale(1.02)}100%{transform:translate3d(0,0,0) rotate(360deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;scroll-behavior:auto !important;transition-duration:.01ms !important}}
+.page-breadcrumb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;max-width:900px;margin:0 auto 12px;font-size:13px;line-height:1.5;color:#704b37}.page-breadcrumb a{color:#8a5100;font-weight:600;text-decoration:none}.page-breadcrumb a:hover{color:#a72c1d;text-decoration:underline}.page-breadcrumb [aria-current="page"]{color:#3b1a14;font-weight:600}.page-breadcrumb .crumb-sep{color:#b98a4a}
 </style>
 <style>
 /* Soft reveal for scrolled sections: content stays visible if JS does not run */
@@ -150,6 +151,7 @@ body.lightbox-open { overflow: hidden; }
 </nav>
 <header class="page-hero" id="main-content" tabindex="-1">
   <img class="school-logo" src="images/logo.webp" alt="Lotus Valley School logo" width="657" height="467">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="index.html#proposals">Installations</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">The Game of Dharma</span></nav>
   <div class="tag">DHANAK 2026–27 · ART &amp; CRAFT INSTALLATION</div>
   <h1>The Game of Dharma</h1>
   <p>Mahabharata – The Game of Dice and Kurukshetra</p>
