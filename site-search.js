@@ -18,7 +18,7 @@
         "Class 9th Daisy"
       ],
       "meta": [
-        "Aarav Hingad and Arham Jain",
+        "Members: Aarav Hingad and Arham Jain",
         "Class 9th Daisy"
       ]
     },
@@ -36,7 +36,7 @@
         "Class 7th Daisy"
       ],
       "meta": [
-        "Vidhan Jain",
+        "Members: Vidhan Jain",
         "Class 7th Daisy"
       ]
     },
@@ -86,11 +86,8 @@
       ],
       "classes": [],
       "meta": [
-        "Team Leader: Shubhi Agrawal",
-        "Shourvee Chhajjed",
-        "Chaheti",
-        "Nirvi Kabra",
-        "Nishita Kumavat"
+        "Leader: Shubhi Agrawal",
+        "Members: Shourvee Chhajjed, Chaheti, Nirvi Kabra, Nishita Kumavat"
       ]
     },
     {
@@ -125,7 +122,7 @@
         "Class 11th Humanities"
       ],
       "meta": [
-        "Lisha Motwani",
+        "Members: Lisha Motwani",
         "Class 11th Humanities"
       ]
     },
@@ -139,7 +136,7 @@
       "people": [],
       "classes": [],
       "meta": [
-        "Proposer not specified"
+        "Proposer: Not specified"
       ]
     },
     {
@@ -157,9 +154,8 @@
       "classes": [],
       "meta": [
         "Leader: Chirranjeeev",
-        "Parth Nahar",
-        "Meet Chaurasia",
-        "Additional members to be added"
+        "Members: Parth Nahar, Meet Chaurasia",
+        "Members: To be added"
       ]
     },
     {
@@ -178,11 +174,7 @@
       ],
       "classes": [],
       "meta": [
-        "Naquiyah",
-        "Kavya Mehta",
-        "Hardik Tare",
-        "Dapendar Singh",
-        "Dawood Dalal"
+        "Members: Naquiyah, Kavya Mehta, Hardik Tare, Dapendar Singh, Dawood Dalal"
       ]
     },
     {
@@ -198,8 +190,8 @@
       ],
       "classes": [],
       "meta": [
-        "Leaders: Anay Parikh and Puneet Fagwar",
-        "Members: None"
+        "Leader: Anay Parikh and Puneet Fagwar",
+        "Members: None listed"
       ]
     },
     {
@@ -232,7 +224,7 @@
       "classes": [],
       "meta": [
         "Leader: Deshna Jain",
-        "Member: Vihaan Jain"
+        "Members: Vihaan Jain"
       ]
     },
     {
@@ -248,8 +240,8 @@
       ],
       "classes": [],
       "meta": [
-        "Leaders: Keshav Patidar and Manaswi Bhawsar",
-        "Additional members to be added"
+        "Leader: Keshav Patidar and Manaswi Bhawsar",
+        "Members: To be added"
       ]
     },
     {
@@ -266,7 +258,7 @@
       "classes": [],
       "meta": [
         "Leader: Siddharth",
-        "Member: Ankita Gurjar"
+        "Members: Ankita Gurjar"
       ]
     },
     {
@@ -282,7 +274,7 @@
       "classes": [],
       "meta": [
         "Leader: Akshit Gupta",
-        "13 team members"
+        "Members: 13 team members"
       ]
     },
     {
@@ -298,8 +290,8 @@
       ],
       "classes": [],
       "meta": [
-        "Leaders: Riddhim Jain and Manikesk Dosi",
-        "Additional members to be added"
+        "Leader: Riddhim Jain and Manikesk Dosi",
+        "Members: To be added"
       ]
     },
     {
@@ -315,7 +307,7 @@
       "classes": [],
       "meta": [
         "Leader: Kerav Nahar",
-        "Additional members to be added"
+        "Members: To be added"
       ]
     },
     {
@@ -331,7 +323,7 @@
       "classes": [],
       "meta": [
         "Leader: Navya Jain",
-        "Additional members to be added"
+        "Members: To be added"
       ]
     },
     {
@@ -347,7 +339,7 @@
       "classes": [],
       "meta": [
         "Leader: Arna Jain",
-        "Additional members to be added"
+        "Members: To be added"
       ]
     },
     {
@@ -363,7 +355,7 @@
       "classes": [],
       "meta": [
         "Leader: Jiyansh Agrawal",
-        "Additional members to be added"
+        "Members: To be added"
       ]
     },
     {
@@ -380,7 +372,7 @@
       "classes": [],
       "meta": [
         "Leader: Akshaj Marchya",
-        "Member: Balkrisn"
+        "Members: Balkrisn"
       ]
     },
     {
@@ -397,8 +389,8 @@
       ],
       "classes": [],
       "meta": [
-        "Leaders: Jinal Patidar and Himanshi Metadwal",
-        "Member: Devanshi Sharma"
+        "Leader: Jinal Patidar and Himanshi Metadwal",
+        "Members: Devanshi Sharma"
       ]
     },
     {
@@ -413,7 +405,7 @@
       ],
       "classes": [],
       "meta": [
-        "Arpan Bhandari"
+        "Leader: Arpan Bhandari"
       ]
     },
     {
@@ -428,15 +420,15 @@
       ],
       "classes": [],
       "meta": [
-        "Anas Ali",
-        "Art & Craft"
+        "Members: Anas Ali",
+        "Category: Art & Craft"
       ]
     }
   ],
   "people": [
     {
       "name": "Aarav Hingad",
-      "role": "Project Team",
+      "role": "Member",
       "className": "Class 9th Daisy",
       "team": "Conch Shell – Symbol of Mahabharata",
       "category": "Installations",
@@ -445,7 +437,7 @@
     },
     {
       "name": "Arham Jain",
-      "role": "Project Team",
+      "role": "Member",
       "className": "Class 9th Daisy",
       "team": "Conch Shell – Symbol of Mahabharata",
       "category": "Installations",
@@ -454,7 +446,7 @@
     },
     {
       "name": "Vidhan Jain",
-      "role": "Project Team",
+      "role": "Member",
       "className": "Class 7th Daisy",
       "team": "3D Display Base for Seven Elements",
       "category": "Installations",
@@ -472,7 +464,7 @@
     },
     {
       "name": "Hussain Habbas",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
@@ -481,7 +473,7 @@
     },
     {
       "name": "Divya Bhandari",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
@@ -490,7 +482,7 @@
     },
     {
       "name": "Daksh Jain",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
@@ -499,7 +491,7 @@
     },
     {
       "name": "Meet Surjan",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
@@ -517,7 +509,7 @@
     },
     {
       "name": "Kratagya Pratap Singh",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "The Mahabharata: Scenes of War and Loss",
       "category": "Installations",
@@ -526,7 +518,7 @@
     },
     {
       "name": "Tanmay Patidar",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "The Mahabharata: Scenes of War and Loss",
       "category": "Installations",
@@ -535,7 +527,7 @@
     },
     {
       "name": "Aradhya Ratnawat",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "The Mahabharata: Scenes of War and Loss",
       "category": "Installations",
@@ -544,7 +536,7 @@
     },
     {
       "name": "Shubhi Agrawal",
-      "role": "Team Leader",
+      "role": "Leader",
       "className": "",
       "team": "The Game of Dharma",
       "category": "Installations",
@@ -553,7 +545,7 @@
     },
     {
       "name": "Shourvee Chhajjed",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "The Game of Dharma",
       "category": "Installations",
@@ -562,7 +554,7 @@
     },
     {
       "name": "Chaheti",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "The Game of Dharma",
       "category": "Installations",
@@ -571,7 +563,7 @@
     },
     {
       "name": "Nirvi Kabra",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "The Game of Dharma",
       "category": "Installations",
@@ -580,7 +572,7 @@
     },
     {
       "name": "Nishita Kumavat",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "The Game of Dharma",
       "category": "Installations",
@@ -616,7 +608,7 @@
     },
     {
       "name": "Lisha Motwani",
-      "role": "Project Team",
+      "role": "Member",
       "className": "Class 11th Humanities",
       "team": "Madhya Pradesh: Ek Zila Ek Utpaad & 3D Tourism Map",
       "category": "Subject Zones",
@@ -634,7 +626,7 @@
     },
     {
       "name": "Parth Nahar",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Stage Creation",
       "category": "Creative Zones",
@@ -643,7 +635,7 @@
     },
     {
       "name": "Meet Chaurasia",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Stage Creation",
       "category": "Creative Zones",
@@ -652,7 +644,7 @@
     },
     {
       "name": "Naquiyah",
-      "role": "",
+      "role": "Member",
       "className": "",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
@@ -661,7 +653,7 @@
     },
     {
       "name": "Kavya Mehta",
-      "role": "",
+      "role": "Member",
       "className": "",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
@@ -670,7 +662,7 @@
     },
     {
       "name": "Hardik Tare",
-      "role": "",
+      "role": "Member",
       "className": "",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
@@ -679,7 +671,7 @@
     },
     {
       "name": "Dapendar Singh",
-      "role": "",
+      "role": "Member",
       "className": "",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
@@ -688,7 +680,7 @@
     },
     {
       "name": "Dawood Dalal",
-      "role": "",
+      "role": "Member",
       "className": "",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
@@ -697,7 +689,7 @@
     },
     {
       "name": "Anay Parikh",
-      "role": "Leaders",
+      "role": "Leader",
       "className": "",
       "team": "Research Department",
       "category": "Management & Zones",
@@ -706,7 +698,7 @@
     },
     {
       "name": "Puneet Fagwar",
-      "role": "Leaders",
+      "role": "Leader",
       "className": "",
       "team": "Research Department",
       "category": "Management & Zones",
@@ -742,7 +734,7 @@
     },
     {
       "name": "Keshav Patidar",
-      "role": "Leaders",
+      "role": "Leader",
       "className": "",
       "team": "Props Department",
       "category": "Management & Zones",
@@ -751,7 +743,7 @@
     },
     {
       "name": "Manaswi Bhawsar",
-      "role": "Leaders",
+      "role": "Leader",
       "className": "",
       "team": "Props Department",
       "category": "Management & Zones",
@@ -787,7 +779,7 @@
     },
     {
       "name": "Anay Parikh",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -796,7 +788,7 @@
     },
     {
       "name": "Siddham Jain",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -805,7 +797,7 @@
     },
     {
       "name": "Aradhya Chabra",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -814,7 +806,7 @@
     },
     {
       "name": "Harshil Patidar",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -823,7 +815,7 @@
     },
     {
       "name": "Arnav Agrawal",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -832,7 +824,7 @@
     },
     {
       "name": "Aadhay Tomar",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -841,7 +833,7 @@
     },
     {
       "name": "Mahima Gurjar",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -850,7 +842,7 @@
     },
     {
       "name": "Yashvi Pandey",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -859,7 +851,7 @@
     },
     {
       "name": "Garv Agrawal",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -868,7 +860,7 @@
     },
     {
       "name": "Bhakti Dosi",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -877,7 +869,7 @@
     },
     {
       "name": "Somya Mehta",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -886,7 +878,7 @@
     },
     {
       "name": "Yatika Sewani",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -895,7 +887,7 @@
     },
     {
       "name": "Harshika Shrihar",
-      "role": "Team Members",
+      "role": "Member",
       "className": "",
       "team": "Media House",
       "category": "Management & Zones",
@@ -904,7 +896,7 @@
     },
     {
       "name": "Riddhim Jain",
-      "role": "Leaders",
+      "role": "Leader",
       "className": "",
       "team": "Painting Department",
       "category": "Management & Zones",
@@ -913,7 +905,7 @@
     },
     {
       "name": "Manikesk Dosi",
-      "role": "Leaders",
+      "role": "Leader",
       "className": "",
       "team": "Painting Department",
       "category": "Management & Zones",
@@ -976,7 +968,7 @@
     },
     {
       "name": "Jinal Patidar",
-      "role": "Leaders",
+      "role": "Leader",
       "className": "",
       "team": "Management and Coordination Department",
       "category": "Management & Zones",
@@ -985,7 +977,7 @@
     },
     {
       "name": "Himanshi Metadwal",
-      "role": "Leaders",
+      "role": "Leader",
       "className": "",
       "team": "Management and Coordination Department",
       "category": "Management & Zones",
@@ -1012,7 +1004,7 @@
     },
     {
       "name": "Namanpreet Singh Hora",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "Humanoid Mobile Phones: Friends in a Digital Age",
       "category": "More Installations",
@@ -1021,7 +1013,7 @@
     },
     {
       "name": "Darshil Sancheti",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "Humanoid Mobile Phones: Friends in a Digital Age",
       "category": "More Installations",
@@ -1030,7 +1022,7 @@
     },
     {
       "name": "Anas Ali",
-      "role": "Project Team",
+      "role": "Member",
       "className": "",
       "team": "3D DHANAK Poster with Hanging Lotus Flowers",
       "category": "More Installations",
