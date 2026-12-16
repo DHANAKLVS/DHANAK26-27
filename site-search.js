@@ -140,6 +140,43 @@
       ]
     },
     {
+      "href": "english-zone.html",
+      "title": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "subtitle": "",
+      "description": "The English Zone celebrates language as a way to share ideas, stories and perspectives. Clear expression helps people connect, while words and visual art work together to add meaning and feeling to creative ideas.",
+      "people": [
+        "Tanishka Soni",
+        "Yashwawardhan pawar",
+        "Labdhi Jain",
+        "abeer khan",
+        "Rishaan Gupta",
+        "navya",
+        "Kavya",
+        "SHIVANSH RATHOR"
+      ],
+      "classes": [
+        "Class 8th Rose",
+        "Class 9th Rose",
+        "Class 6th Daisy",
+        "Class 6th Lily",
+        "Class 7th Rose",
+        "Class 7th Lily",
+        "Class 10th Daisy"
+      ],
+      "meta": [
+        "Members: Tanishka Soni, Yashwawardhan pawar, Labdhi Jain, abeer khan, Rishaan Gupta, navya, Kavya, SHIVANSH RATHOR",
+        "Class 8th Rose",
+        "Class 9th Rose",
+        "Class 6th Daisy",
+        "Class 6th Lily",
+        "Class 7th Rose",
+        "Class 7th Lily",
+        "Class 10th Daisy"
+      ]
+    },
+    {
       "href": "stage-creation%20-%20Copy.html",
       "title": "Stage Creation",
       "category": "Creative Zones",
@@ -614,6 +651,78 @@
       "category": "Subject Zones",
       "type": "GEOGRAPHY SUBJECT ZONE",
       "href": "proposal-1%20-%20Copy.html"
+    },
+    {
+      "name": "Tanishka Soni",
+      "role": "Member",
+      "className": "Class 8th Rose",
+      "team": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "href": "english-zone.html"
+    },
+    {
+      "name": "Yashwawardhan pawar",
+      "role": "Member",
+      "className": "Class 8th Rose",
+      "team": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "href": "english-zone.html"
+    },
+    {
+      "name": "Labdhi Jain",
+      "role": "Member",
+      "className": "Class 9th Rose",
+      "team": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "href": "english-zone.html"
+    },
+    {
+      "name": "abeer khan",
+      "role": "Member",
+      "className": "Class 6th Daisy",
+      "team": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "href": "english-zone.html"
+    },
+    {
+      "name": "Rishaan Gupta",
+      "role": "Member",
+      "className": "Class 6th Lily",
+      "team": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "href": "english-zone.html"
+    },
+    {
+      "name": "navya",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "href": "english-zone.html"
+    },
+    {
+      "name": "Kavya",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "href": "english-zone.html"
+    },
+    {
+      "name": "SHIVANSH RATHOR",
+      "role": "Member",
+      "className": "Class 10th Daisy",
+      "team": "English Zone",
+      "category": "Subject Zones",
+      "type": "ENGLISH SUBJECT ZONE",
+      "href": "english-zone.html"
     },
     {
       "name": "Chirranjeeev",
