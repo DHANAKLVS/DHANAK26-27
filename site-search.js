@@ -662,7 +662,7 @@
     {
       "name": "Ravi Mulchandani",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Lily",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -671,7 +671,7 @@
     {
       "name": "Hussain Habbas",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -680,7 +680,7 @@
     {
       "name": "Divya Bhandari",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Lily",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -689,7 +689,7 @@
     {
       "name": "Daksh Jain",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Lily",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -698,7 +698,7 @@
     {
       "name": "Meet Surjan",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "From Confusion to Clarity to Enlightenment",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -707,7 +707,7 @@
     {
       "name": "Lakshya Jain",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "The Mahabharata: Scenes of War and Loss",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -716,7 +716,7 @@
     {
       "name": "Kratagya Pratap Singh",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "The Mahabharata: Scenes of War and Loss",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -725,7 +725,7 @@
     {
       "name": "Tanmay Patidar",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "The Mahabharata: Scenes of War and Loss",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -734,7 +734,7 @@
     {
       "name": "Aradhya Ratnawat",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "The Mahabharata: Scenes of War and Loss",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -743,7 +743,7 @@
     {
       "name": "Shubhi Agrawal",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "The Game of Dharma",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -752,7 +752,7 @@
     {
       "name": "Shourvee Chhajjed",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "The Game of Dharma",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -761,7 +761,7 @@
     {
       "name": "Chaheti",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "The Game of Dharma",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -770,7 +770,7 @@
     {
       "name": "Nirvi Kabra",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "The Game of Dharma",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -779,7 +779,7 @@
     {
       "name": "Nishita Kumavat",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "The Game of Dharma",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -788,7 +788,7 @@
     {
       "name": "Bhumika Dhakad",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Lily",
       "team": "3 Bows – Arrows Through India's Eras",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -797,7 +797,7 @@
     {
       "name": "Sidheshwari Sisodiya",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "3 Bows – Arrows Through India's Eras",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -806,7 +806,7 @@
     {
       "name": "Himanshi Manwani",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "3 Bows – Arrows Through India's Eras",
       "category": "Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -1481,7 +1481,7 @@
     {
       "name": "Chirranjeeev",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Stage Creation",
       "category": "Creative Zones",
       "type": "CREATIVE ZONE",
@@ -1490,7 +1490,7 @@
     {
       "name": "Parth Nahar",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Stage Creation",
       "category": "Creative Zones",
       "type": "CREATIVE ZONE",
@@ -1499,7 +1499,7 @@
     {
       "name": "Meet Chaurasia",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Stage Creation",
       "category": "Creative Zones",
       "type": "CREATIVE ZONE",
@@ -1508,7 +1508,7 @@
     {
       "name": "Naquiyah",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
       "type": "CREATIVE ZONE",
@@ -1517,7 +1517,7 @@
     {
       "name": "Kavya Mehta",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
       "type": "CREATIVE ZONE",
@@ -1526,7 +1526,7 @@
     {
       "name": "Hardik Tare",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
       "type": "CREATIVE ZONE",
@@ -1535,7 +1535,7 @@
     {
       "name": "Dapendar Singh",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
       "type": "CREATIVE ZONE",
@@ -1544,7 +1544,7 @@
     {
       "name": "Dawood Dalal",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Dimensions of Imagination",
       "category": "Creative Zones",
       "type": "CREATIVE ZONE",
@@ -1553,7 +1553,7 @@
     {
       "name": "Anay Parikh",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Research Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 01",
@@ -1562,7 +1562,7 @@
     {
       "name": "Puneet Fagwar",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Lily",
       "team": "Research Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 01",
@@ -1571,7 +1571,7 @@
     {
       "name": "Mannat Jain",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Material Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 02",
@@ -1580,7 +1580,7 @@
     {
       "name": "Deshna Jain",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Student Management Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 03",
@@ -1589,7 +1589,7 @@
     {
       "name": "Vihaan Jain",
       "role": "Member",
-      "className": "",
+      "className": "Class 8th Tulip",
       "team": "Student Management Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 03",
@@ -1598,7 +1598,7 @@
     {
       "name": "Keshav Patidar",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Props Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 04",
@@ -1607,7 +1607,7 @@
     {
       "name": "Manaswi Bhawsar",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Lily",
       "team": "Props Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 04",
@@ -1616,7 +1616,7 @@
     {
       "name": "Siddharth",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Installation Management Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 05",
@@ -1625,7 +1625,7 @@
     {
       "name": "Ankita Gurjar",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Installation Management Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 05",
@@ -1634,7 +1634,7 @@
     {
       "name": "Akshit Gupta",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1643,7 +1643,7 @@
     {
       "name": "Anay Parikh",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1652,7 +1652,7 @@
     {
       "name": "Siddham Jain",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1661,7 +1661,7 @@
     {
       "name": "Aradhya Chabra",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1670,7 +1670,7 @@
     {
       "name": "Harshil Patidar",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1679,7 +1679,7 @@
     {
       "name": "Arnav Agrawal",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1688,7 +1688,7 @@
     {
       "name": "Aadhay Tomar",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1697,7 +1697,7 @@
     {
       "name": "Mahima Gurjar",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1706,7 +1706,7 @@
     {
       "name": "Yashvi Pandey",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1715,7 +1715,7 @@
     {
       "name": "Garv Agrawal",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1724,7 +1724,7 @@
     {
       "name": "Bhakti Dosi",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1733,7 +1733,7 @@
     {
       "name": "Somya Mehta",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1742,7 +1742,7 @@
     {
       "name": "Yatika Sewani",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1751,7 +1751,7 @@
     {
       "name": "Harshika Shrihar",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Media House",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 06",
@@ -1760,7 +1760,7 @@
     {
       "name": "Riddhim Jain",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Painting Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 07",
@@ -1769,7 +1769,7 @@
     {
       "name": "Manikesk Dosi",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Daisy",
       "team": "Painting Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 07",
@@ -1778,7 +1778,7 @@
     {
       "name": "Kerav Nahar",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Terracotta and Sculpting Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 08",
@@ -1787,7 +1787,7 @@
     {
       "name": "Navya Jain",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Notice and Meetings Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 09",
@@ -1796,7 +1796,7 @@
     {
       "name": "Arna Jain",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Regulation Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 10",
@@ -1805,7 +1805,7 @@
     {
       "name": "Jiyansh Agrawal",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Time Management Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 11",
@@ -1814,7 +1814,7 @@
     {
       "name": "Akshaj Marchya",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Art and Craft Area Management",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 12",
@@ -1823,7 +1823,7 @@
     {
       "name": "Balkrisn",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Art and Craft Area Management",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 12",
@@ -1832,7 +1832,7 @@
     {
       "name": "Jinal Patidar",
       "role": "Leader",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Management and Coordination Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 13",
@@ -1841,7 +1841,7 @@
     {
       "name": "Himanshi Metadwal",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Management and Coordination Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 13",
@@ -1850,7 +1850,7 @@
     {
       "name": "Devanshi Sharma",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "Management and Coordination Department",
       "category": "Management & Zones",
       "type": "MANAGEMENT AND ZONES · 13",
@@ -1859,7 +1859,7 @@
     {
       "name": "Arpan Bhandari",
       "role": "Leader",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Humanoid Mobile Phones: Friends in a Digital Age",
       "category": "More Installations",
       "type": "MORE INSTALLATIONS",
@@ -1868,7 +1868,7 @@
     {
       "name": "Namanpreet Singh Hora",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Humanoid Mobile Phones: Friends in a Digital Age",
       "category": "More Installations",
       "type": "MORE INSTALLATIONS",
@@ -1877,7 +1877,7 @@
     {
       "name": "Darshil Sancheti",
       "role": "Member",
-      "className": "",
+      "className": "Class 9th Rose",
       "team": "Humanoid Mobile Phones: Friends in a Digital Age",
       "category": "More Installations",
       "type": "MORE INSTALLATIONS",
@@ -1886,7 +1886,7 @@
     {
       "name": "Anas Ali",
       "role": "Member",
-      "className": "",
+      "className": "Class Unspecified",
       "team": "3D DHANAK Poster with Hanging Lotus Flowers",
       "category": "More Installations",
       "type": "ART & CRAFT INSTALLATION",
@@ -1938,6 +1938,93 @@
 
   var itemsByHref = {};
   DATA.items.forEach(function (item) { itemsByHref[item.href] = item; });
+
+  /*
+   * Keep DATA.people in sync with DATA.items.
+   * Existing explicit student className values are preserved.
+   * A class is inferred from an item only when that item has exactly
+   * one specific class. Multi-class teams need an individual className
+   * for each student; their class cannot safely be guessed from a list.
+   */
+  function inferSingleItemClass(item) {
+    var classes = item.classes || [];
+
+    // If any student in the team is explicitly unspecified, do not
+    // assume that the one known class belongs to every team member.
+    if (classes.some(function (value) {
+      return normalize(value) === "class unspecified";
+    })) return "";
+
+    var uniqueClasses = [];
+    classes.forEach(function (value) {
+      if (value && uniqueClasses.indexOf(value) === -1) {
+        uniqueClasses.push(value);
+      }
+    });
+
+    // Infer only when the item has exactly one known class.
+    return uniqueClasses.length === 1 ? uniqueClasses[0] : "";
+  }
+
+  function getItemLeaders(item) {
+    var leaders = [];
+    (item.meta || []).forEach(function (entry) {
+      var match = String(entry).match(/^\\s*Leader\\s*:\\s*(.+)$/i);
+      if (!match) return;
+
+      match[1].split(/,|\\s+and\\s+/i).forEach(function (name) {
+        name = name.trim();
+        if (name) leaders.push(normalize(name));
+      });
+    });
+    return leaders;
+  }
+
+  function syncPeopleFromItems() {
+    var peopleByKey = {};
+
+    DATA.people.forEach(function (person) {
+      var key = normalize(person.name) + "|" + (person.href || "");
+      peopleByKey[key] = person;
+    });
+
+    DATA.items.forEach(function (item) {
+      var itemClass = inferSingleItemClass(item);
+      var leaders = getItemLeaders(item);
+
+      (item.people || []).forEach(function (name) {
+        var key = normalize(name) + "|" + (item.href || "");
+        var person = peopleByKey[key];
+
+        if (person) {
+          if (!person.className && itemClass) person.className = itemClass;
+          if (!person.team) person.team = item.title;
+          if (!person.category) person.category = item.category;
+          if (!person.type) person.type = item.type;
+          if (!person.href) person.href = item.href;
+          if (!person.role) {
+            person.role = leaders.indexOf(normalize(name)) !== -1 ? "Leader" : "Member";
+          }
+          return;
+        }
+
+        person = {
+          name: name,
+          role: leaders.indexOf(normalize(name)) !== -1 ? "Leader" : "Member",
+          className: itemClass,
+          team: item.title,
+          category: item.category,
+          type: item.type,
+          href: item.href
+        };
+
+        DATA.people.push(person);
+        peopleByKey[key] = person;
+      });
+    });
+  }
+
+  syncPeopleFromItems();
   var itemHaystacks = DATA.items.map(function (item) {
     return normalize([
       item.title,
