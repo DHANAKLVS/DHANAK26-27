@@ -50,7 +50,10 @@
       "people": [
         "Ravi Mulchandani"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Lily"
+        
+      ],
       "meta": [
         "Leader: Ravi Mulchandani"
       ]
@@ -65,7 +68,9 @@
       "people": [
         "Lakshya Jain"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Rose"
+      ],
       "meta": [
         "Leader: Lakshya Jain"
       ]
@@ -84,7 +89,11 @@
         "Nirvi Kabra",
         "Nishita Kumavat"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Rose",
+        "Class 9th Rose",
+        "Class Unspecified"
+      ],
       "meta": [
         "Leader: Shubhi Agrawal",
         "Members: Shourvee Chhajjed, Chaheti, Nirvi Kabra, Nishita Kumavat"
@@ -102,7 +111,10 @@
         "Sidheshwari Sisodiya",
         "Himanshi Manwani"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Lily",
+        "Class Unspecified"
+      ],
       "meta": [
         "Leader: Bhumika Dhakad",
         "Members: Sidheshwari Sisodiya and Himanshi Manwani"
@@ -365,7 +377,10 @@
         "Anay Parikh",
         "Puneet Fagwar"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Rose",
+        "Class 9th Lily"
+      ],
       "meta": [
         "Leader: Anay Parikh and Puneet Fagwar",
         "Members: None listed"
@@ -381,7 +396,9 @@
       "people": [
         "Mannat Jain"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Lily"
+      ],
       "meta": [
         "Leader: Mannat Jain",
         "Members: To be added"
@@ -398,7 +415,10 @@
         "Deshna Jain",
         "Vihaan Jain"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Rose",
+        "Class 8th Tulip"
+      ],
       "meta": [
         "Leader: Deshna Jain",
         "Members: Vihaan Jain"
@@ -415,7 +435,10 @@
         "Keshav Patidar",
         "Manaswi Bhawsar"
       ],
-      "classes": [],
+      "classes": [
+        "Class Unspecified",
+        "Class 9th Lily"
+      ],
       "meta": [
         "Leader: Keshav Patidar and Manaswi Bhawsar",
         "Members: To be added"
@@ -432,7 +455,11 @@
         "Siddharth",
         "Ankita Gurjar"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Rose",
+        "Class Unspecified"
+      
+      ],
       "meta": [
         "Leader: Siddharth",
         "Members: Ankita Gurjar"
@@ -448,7 +475,9 @@
       "people": [
         "Akshit Gupta"
       ],
-      "classes": [],
+      "classes": [
+        "Class 9th Rose"
+      ],
       "meta": [
         "Leader: Akshit Gupta",
         "Members: 13 team members"
