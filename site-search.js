@@ -177,6 +177,98 @@
       ]
     },
     {
+      "href": "science-zone.html",
+      "title": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "subtitle": "",
+      "description": "The Science Zone celebrates curiosity, observation and discovery. Scientific ideas and visual art work together to make the world around us easier to explore and understand.",
+      "people": [
+        "Bhavesh sharma",
+        "sakshi patidar",
+        "Divya sharma",
+        "pallavi sisodiya",
+        "gaurita sisodiya",
+        "Rochit dosi",
+        "Uchit gupta",
+        "Paran Bhandari",
+        "Shourya Jain",
+        "Kavya chouahan",
+        "Moha kashyap",
+        "Nirveda upadhyay",
+        "Pahar sharma",
+        "Rigved mehta",
+        "Gaurav prajapti",
+        "hardik dabhi",
+        "Prince sangatni",
+        "Rivaan gokeanni",
+        "ritika jaat",
+        "Kavya hirani"
+      ],
+      "classes": [
+        "Class 11th Science",
+        "Class 10th Lily",
+        "Class 10th Daisy",
+        "Class 7th Lily",
+        "Class 6th Lily",
+        "Class 8th Rose",
+        "Class 8th Tulip",
+        "Class 8th Lily",
+        "Class 7th Tulip"
+      ],
+      "meta": [
+        "Members: Bhavesh sharma, sakshi patidar, Divya sharma, pallavi sisodiya, gaurita sisodiya, Rochit dosi, Uchit gupta, Paran Bhandari, Shourya Jain, Kavya chouahan, Moha kashyap, Nirveda upadhyay, Pahar sharma, Rigved mehta, Gaurav prajapti, hardik dabhi, Prince sangatni, Rivaan gokeanni, ritika jaat, Kavya hirani",
+        "Class 11th Science",
+        "Class 10th Lily",
+        "Class 10th Daisy",
+        "Class 7th Lily",
+        "Class 6th Lily",
+        "Class 8th Rose",
+        "Class 8th Tulip",
+        "Class 8th Lily",
+        "Class 7th Tulip"
+      ]
+    },
+    {
+      "href": "hindi-sanskrit-zone.html",
+      "title": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "subtitle": "",
+      "description": "The Hindi/Sanskrit Zone celebrates the depth of language, literature and cultural heritage. Words and visual art come together to share stories and ideas across generations.",
+      "people": [
+        "Delisha bakhliwal",
+        "suhana bhargva",
+        "pushti kotharii",
+        "niruisha jain",
+        "pranjal maheshwari",
+        "yuvraj plass",
+        "himansh jain",
+        "LAKSHYA PRAJAPTI",
+        "KABIR MEGHANI",
+        "ALIYA",
+        "DIKSHA",
+        "YAMINI",
+        "NAMAN GANGWAL",
+        "MAYANK RAJAWAT",
+        "PARTH DHANOTIYA",
+        "Yatharth narware"
+      ],
+      "classes": [
+        "Class 10th Tulip",
+        "Class 7th Lily",
+        "Class 7th Rose",
+        "Class 10th Lily"
+      ],
+      "meta": [
+        "Members: Delisha bakhliwal, suhana bhargva, pushti kotharii, niruisha jain, pranjal maheshwari, yuvraj plass, himansh jain, LAKSHYA PRAJAPTI, KABIR MEGHANI, ALIYA, DIKSHA, YAMINI, NAMAN GANGWAL, MAYANK RAJAWAT, PARTH DHANOTIYA, Yatharth narware",
+        "Class 10th Tulip",
+        "Class 7th Lily",
+        "Class 7th Rose",
+        "Class 10th Lily"
+      ]
+    },
+    {
       "href": "stage-creation%20-%20Copy.html",
       "title": "Stage Creation",
       "category": "Creative Zones",
@@ -723,6 +815,330 @@
       "category": "Subject Zones",
       "type": "ENGLISH SUBJECT ZONE",
       "href": "english-zone.html"
+    },
+    {
+      "name": "Bhavesh sharma",
+      "role": "Member",
+      "className": "Class 11th Science",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "sakshi patidar",
+      "role": "Member",
+      "className": "Class 10th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Divya sharma",
+      "role": "Member",
+      "className": "Class 10th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "pallavi sisodiya",
+      "role": "Member",
+      "className": "Class 10th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "gaurita sisodiya",
+      "role": "Member",
+      "className": "Class 10th Daisy",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Rochit dosi",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Uchit gupta",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Paran Bhandari",
+      "role": "Member",
+      "className": "Class 6th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Shourya Jain",
+      "role": "Member",
+      "className": "Class 6th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Kavya chouahan",
+      "role": "Member",
+      "className": "Class 6th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Moha kashyap",
+      "role": "Member",
+      "className": "Class 8th Rose",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Nirveda upadhyay",
+      "role": "Member",
+      "className": "Class 8th Tulip",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Pahar sharma",
+      "role": "Member",
+      "className": "Class 8th Tulip",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Rigved mehta",
+      "role": "Member",
+      "className": "Class 8th Lily",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Gaurav prajapti",
+      "role": "Member",
+      "className": "Class 8th Tulip",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "hardik dabhi",
+      "role": "Member",
+      "className": "Class 7th Tulip",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Prince sangatni",
+      "role": "Member",
+      "className": "Class 7th Tulip",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Rivaan gokeanni",
+      "role": "Member",
+      "className": "Class 7th Tulip",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "ritika jaat",
+      "role": "Member",
+      "className": "Class 7th Tulip",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Kavya hirani",
+      "role": "Member",
+      "className": "Class 7th Tulip",
+      "team": "Science Zone",
+      "category": "Subject Zones",
+      "type": "SCIENCE SUBJECT ZONE",
+      "href": "science-zone.html"
+    },
+    {
+      "name": "Delisha bakhliwal",
+      "role": "Member",
+      "className": "Class 10th Tulip",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "suhana bhargva",
+      "role": "Member",
+      "className": "Class 10th Tulip",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "pushti kotharii",
+      "role": "Member",
+      "className": "Class 10th Tulip",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "niruisha jain",
+      "role": "Member",
+      "className": "Class 10th Tulip",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "pranjal maheshwari",
+      "role": "Member",
+      "className": "Class 10th Tulip",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "yuvraj plass",
+      "role": "Member",
+      "className": "Class 10th Tulip",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "himansh jain",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "LAKSHYA PRAJAPTI",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "KABIR MEGHANI",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "ALIYA",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "DIKSHA",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "YAMINI",
+      "role": "Member",
+      "className": "Class 10th Lily",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "NAMAN GANGWAL",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "MAYANK RAJAWAT",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "PARTH DHANOTIYA",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
+    },
+    {
+      "name": "Yatharth narware",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Hindi/Sanskrit Zone",
+      "category": "Subject Zones",
+      "type": "HINDI/SANSKRIT SUBJECT ZONE",
+      "href": "hindi-sanskrit-zone.html"
     },
     {
       "name": "Chirranjeeev",
