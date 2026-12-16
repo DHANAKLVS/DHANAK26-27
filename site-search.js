@@ -127,16 +127,64 @@
       ]
     },
     {
-      "href": "proposal-5%20-%20Copy.html",
+      "href": "proposal-5.html",
       "title": "Indian Knowledge System (IKS)",
       "category": "Subject Zones",
       "type": "HISTORY SUBJECT ZONE",
       "subtitle": "The Wisdom of Ancient India",
       "description": "An exhibition exploring India's ancient intellectual, scientific, philosophical and cultural heritage through the Vedas, Upanishads, Puranas and six schools of philosophy.",
-      "people": [],
-      "classes": [],
+      "people": [
+        "Lisha motwnai",
+        "Aradhya",
+        "Princy",
+        "Bhavya",
+        "Diksha",
+        "Avani",
+        "Aajab",
+        "Daniska",
+        "Kratika",
+        "Naquihya",
+        "Ayush sharma",
+        "Arav ketvas",
+        "Pushpwardhan",
+        "Akshat singh",
+        "Rachit soni",
+        "Darsh bhandari",
+        "ikra chippa",
+        "Saumya ratnawat",
+        "Diya porwal",
+        "Disha soni",
+        "Prisha porwal",
+        "Sharnam Soni",
+        "Yallavi kumavat",
+        "Avinu Farkya",
+        "Drushti Raghav",
+        "Nirvi jain",
+        "Kratagya daseda",
+        "Aarya Darve",
+        "Aishvi jain"
+      ],
+      "classes": [
+        "Class 11th Humanities",
+        "Class 11th Commerce",
+        "Class 11th Science",
+        "Class 7th Rose",
+        "Class 7th Lily",
+        "Class 9th Lily",
+        "Class 6th Tulip",
+        "Class 6th Rose"
+      ],
       "meta": [
-        "Proposer: Not specified"
+        "Leader: Lisha motwnai",
+        "Members: Aradhya, Princy, Bhavya, Diksha, Avani, Aajab, Daniska, Kratika, Naquihya, Ayush sharma, Arav ketvas, Pushpwardhan, Akshat singh, Rachit soni, Darsh bhandari, ikra chippa, Saumya ratnawat, Diya porwal, Disha soni, Prisha porwal, Sharnam Soni, Yallavi kumavat, Avinu Farkya, Drushti Raghav, Nirvi jain, Kratagya daseda, Aarya Darve, Aishvi jain",
+        "Class 11th Humanities",
+        "Class 11th Commerce",
+        "Class 11th Science",
+        "Class 7th Rose",
+        "Class 7th Lily",
+        "Class 9th Lily",
+        "Class 6th Tulip",
+        "Class 6th Rose"
       ]
     },
     {
@@ -743,6 +791,267 @@
       "category": "Subject Zones",
       "type": "GEOGRAPHY SUBJECT ZONE",
       "href": "proposal-1%20-%20Copy.html"
+    },
+    {
+      "name": "Lisha motwnai",
+      "role": "Leader",
+      "className": "Class 11th Humanities",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Aradhya",
+      "role": "Member",
+      "className": "Class 11th Commerce",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Princy",
+      "role": "Member",
+      "className": "Class 11th Science",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Bhavya",
+      "role": "Member",
+      "className": "Class 11th Commerce",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Diksha",
+      "role": "Member",
+      "className": "Class 11th Science",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Avani",
+      "role": "Member",
+      "className": "Class 11th Science",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Aajab",
+      "role": "Member",
+      "className": "Class 11th Commerce",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Daniska",
+      "role": "Member",
+      "className": "Class 11th Commerce",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Kratika",
+      "role": "Member",
+      "className": "Class 11th Humanities",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Naquihya",
+      "role": "Member",
+      "className": "Class 11th Science",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Ayush sharma",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Arav ketvas",
+      "role": "Member",
+      "className": "Class 9th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Pushpwardhan",
+      "role": "Member",
+      "className": "Class 9th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Akshat singh",
+      "role": "Member",
+      "className": "Class 9th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Rachit soni",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Darsh bhandari",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "ikra chippa",
+      "role": "Member",
+      "className": "Class 7th Rose",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Saumya ratnawat",
+      "role": "Member",
+      "className": "Class 6th Tulip",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Diya porwal",
+      "role": "Member",
+      "className": "Class 6th Tulip",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Disha soni",
+      "role": "Member",
+      "className": "Class 6th Tulip",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Prisha porwal",
+      "role": "Member",
+      "className": "Class 6th Tulip",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Sharnam Soni",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Yallavi kumavat",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Avinu Farkya",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Drushti Raghav",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Nirvi jain",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Kratagya daseda",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Aarya Darve",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
+    },
+    {
+      "name": "Aishvi jain",
+      "role": "Member",
+      "className": "Class 6th Rose",
+      "team": "Indian Knowledge System (IKS)",
+      "category": "Subject Zones",
+      "type": "HISTORY SUBJECT ZONE",
+      "href": "proposal-5.html"
     },
     {
       "name": "Tanishka Soni",
