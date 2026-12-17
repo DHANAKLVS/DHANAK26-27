@@ -781,6 +781,28 @@
         "Class Unspecified",
         "Class 9th Rose"
       ]
+    },
+    {
+      "href": "day-1-dhanak.html",
+      "title": "Day 1 Dhanak",
+      "category": "Events",
+      "type": "Junior Wing",
+      "subtitle": "19/12/26",
+      "description": "Day 1 DHANAK programme for the Junior Wing.",
+      "people": [],
+      "classes": [],
+      "meta": ["19/12/26", "Junior Wing"]
+    },
+    {
+      "href": "day-2-dhanak.html",
+      "title": "Day 2 Dhanak",
+      "category": "Events",
+      "type": "Senior Wing",
+      "subtitle": "20/12/26",
+      "description": "Day 2 DHANAK programme for the Senior Wing, including the inaugural ceremony and cultural programme.",
+      "people": [],
+      "classes": [],
+      "meta": ["20/12/26", "Senior Wing"]
     }
   ],
   "people": [
@@ -2257,7 +2279,8 @@
     "Subject Zones",
     "Creative Zones",
     "Management & Zones",
-    "More Installations"
+    "More Installations",
+    "Events"
   ],
   "classes": [
     "Class 7th Daisy",
