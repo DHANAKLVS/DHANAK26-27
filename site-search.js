@@ -629,6 +629,158 @@
         "Members: Anas Ali",
         "Category: Art & Craft"
       ]
+    },
+    {
+      "href": "ice-cream-stick-hangings.html",
+      "title": "Ice-Cream Stick Hangings",
+      "category": "More Installations",
+      "type": "MORE INSTALLATIONS",
+      "subtitle": "",
+      "description": "A hanging artwork made by joining ice-cream sticks into decorative forms.",
+      "people": [
+        "mitaksh patidar",
+        "kartavya matwala",
+        "atharv gupta",
+        "himaksh upadhyay"
+      ],
+      "classes": [
+        "Class Unspecified"
+      ],
+      "meta": [
+        "Leader: mitaksh patidar",
+        "Members: kartavya matwala, atharv gupta, himaksh upadhyay",
+        "Class Unspecified"
+      ]
+    },
+    {
+      "href": "sudarshan-chakra-cycle-of-time.html",
+      "title": "Sudarshan Chakra: The Cycle of Time",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "subtitle": "",
+      "description": "Hollow paper prisms joined with clay form a large Sudarshan Chakra, divided and painted to represent the cycle of time through the yugas.",
+      "people": [
+        "yakshita saraswat",
+        "janvi neemey"
+      ],
+      "classes": [
+        "Class 9th Daisy"
+      ],
+      "meta": [
+        "Leader: yakshita saraswat",
+        "Members: janvi neemey",
+        "Class 9th Daisy"
+      ]
+    },
+    {
+      "href": "bhishma-bed-of-arrows.html",
+      "title": "Bhishma on the Bed of Arrows",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "subtitle": "",
+      "description": "A depiction of Bhishma on his bed of arrows reflects on the human cost and losses of war.",
+      "people": [
+        "ridhumman rathore",
+        "navin jaatav"
+      ],
+      "classes": [
+        "Class 9th Daisy",
+        "Class Unspecified"
+      ],
+      "meta": [
+        "Leader: ridhumman rathore",
+        "Members: navin jaatav",
+        "Class 9th Daisy",
+        "Class Unspecified"
+      ]
+    },
+    {
+      "href": "social-media-balance.html",
+      "title": "The Social Media Balance",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "subtitle": "",
+      "description": "A large scale places a depressed student against social media to invite reflection on its effects.",
+      "people": [
+        "dakshita chaudary"
+      ],
+      "classes": [
+        "Class 9th Lily"
+      ],
+      "meta": [
+        "Leader: dakshita chaudary",
+        "Class 9th Lily"
+      ]
+    },
+    {
+      "href": "justice-with-closed-eyes.html",
+      "title": "Justice with Closed Eyes",
+      "category": "More Installations",
+      "type": "MORE INSTALLATIONS",
+      "subtitle": "",
+      "description": "A girl's face with both eyes closed symbolizes being unable to see justice.",
+      "people": [
+        "Minal sahu",
+        "Kanak Jain"
+      ],
+      "classes": [
+        "Class 9th Rose"
+      ],
+      "meta": [
+        "Leader: Minal sahu and Kanak Jain",
+        "Class 9th Rose"
+      ]
+    },
+    {
+      "href": "krishna-and-the-universe.html",
+      "title": "Krishna and the Universe",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "subtitle": "",
+      "description": "A 3D model of Shri Krishna against the universe presents a verse about the restoration of dharma in every age.",
+      "people": [
+        "uchit gupta",
+        "Rochit Dosi",
+        "Darsh bhandari",
+        "Alaksh Kothari",
+        "Param Bhandari",
+        "Saksham Saklecha"
+      ],
+      "classes": [
+        "Class 7th Lily",
+        "Class 6th Lily"
+      ],
+      "meta": [
+        "Leader: uchit gupta",
+        "Members: Rochit Dosi, Darsh bhandari, Alaksh Kothari, Param Bhandari, Saksham Saklecha",
+        "Class 7th Lily",
+        "Class 6th Lily"
+      ]
+    },
+    {
+      "href": "the-lotus-chronicle.html",
+      "title": "The Lotus Chronicle",
+      "category": "Creative Zones",
+      "type": "CREATIVE ZONE",
+      "subtitle": "Student Websites & Digital Projects",
+      "description": "Explore student-created web projects and creative work, including a personal hub and the DHANAK 2026-27 website.",
+      "people": [
+        "darsh prajapti",
+        "dhairya",
+        "Anay Parikh",
+        "Harshil Patidar",
+        "Aradhya Chabra",
+        "Akshit Gupta"
+      ],
+      "classes": [
+        "Class Unspecified",
+        "Class 9th Rose"
+      ],
+      "meta": [
+        "Members: darsh prajapti, dhairya, Anay Parikh, Harshil Patidar, Aradhya Chabra, Akshit Gupta",
+        "Class Unspecified",
+        "Class 9th Rose"
+      ]
     }
   ],
   "people": [
@@ -1891,6 +2043,213 @@
       "category": "More Installations",
       "type": "ART & CRAFT INSTALLATION",
       "href": "proposal-3%20-%20Copy.html"
+    },
+    {
+      "name": "mitaksh patidar",
+      "role": "Leader",
+      "className": "Class Unspecified",
+      "team": "Ice-Cream Stick Hangings",
+      "category": "More Installations",
+      "type": "MORE INSTALLATIONS",
+      "href": "ice-cream-stick-hangings.html"
+    },
+    {
+      "name": "kartavya matwala",
+      "role": "Member",
+      "className": "Class Unspecified",
+      "team": "Ice-Cream Stick Hangings",
+      "category": "More Installations",
+      "type": "MORE INSTALLATIONS",
+      "href": "ice-cream-stick-hangings.html"
+    },
+    {
+      "name": "atharv gupta",
+      "role": "Member",
+      "className": "Class Unspecified",
+      "team": "Ice-Cream Stick Hangings",
+      "category": "More Installations",
+      "type": "MORE INSTALLATIONS",
+      "href": "ice-cream-stick-hangings.html"
+    },
+    {
+      "name": "himaksh upadhyay",
+      "role": "Member",
+      "className": "Class Unspecified",
+      "team": "Ice-Cream Stick Hangings",
+      "category": "More Installations",
+      "type": "MORE INSTALLATIONS",
+      "href": "ice-cream-stick-hangings.html"
+    },
+    {
+      "name": "yakshita saraswat",
+      "role": "Leader",
+      "className": "Class 9th Daisy",
+      "team": "Sudarshan Chakra: The Cycle of Time",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "sudarshan-chakra-cycle-of-time.html"
+    },
+    {
+      "name": "janvi neemey",
+      "role": "Member",
+      "className": "Class 9th Daisy",
+      "team": "Sudarshan Chakra: The Cycle of Time",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "sudarshan-chakra-cycle-of-time.html"
+    },
+    {
+      "name": "ridhumman rathore",
+      "role": "Leader",
+      "className": "Class 9th Daisy",
+      "team": "Bhishma on the Bed of Arrows",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "bhishma-bed-of-arrows.html"
+    },
+    {
+      "name": "navin jaatav",
+      "role": "Member",
+      "className": "Class Unspecified",
+      "team": "Bhishma on the Bed of Arrows",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "bhishma-bed-of-arrows.html"
+    },
+    {
+      "name": "dakshita chaudary",
+      "role": "Leader",
+      "className": "Class 9th Lily",
+      "team": "The Social Media Balance",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "social-media-balance.html"
+    },
+    {
+      "name": "Minal sahu",
+      "role": "Leader",
+      "className": "Class 9th Rose",
+      "team": "Justice with Closed Eyes",
+      "category": "More Installations",
+      "type": "MORE INSTALLATIONS",
+      "href": "justice-with-closed-eyes.html"
+    },
+    {
+      "name": "Kanak Jain",
+      "role": "Leader",
+      "className": "Class 9th Rose",
+      "team": "Justice with Closed Eyes",
+      "category": "More Installations",
+      "type": "MORE INSTALLATIONS",
+      "href": "justice-with-closed-eyes.html"
+    },
+    {
+      "name": "uchit gupta",
+      "role": "Leader",
+      "className": "Class 7th Lily",
+      "team": "Krishna and the Universe",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "krishna-and-the-universe.html"
+    },
+    {
+      "name": "Rochit Dosi",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Krishna and the Universe",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "krishna-and-the-universe.html"
+    },
+    {
+      "name": "Darsh bhandari",
+      "role": "Member",
+      "className": "Class 7th Lily",
+      "team": "Krishna and the Universe",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "krishna-and-the-universe.html"
+    },
+    {
+      "name": "Alaksh Kothari",
+      "role": "Member",
+      "className": "Class 6th Lily",
+      "team": "Krishna and the Universe",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "krishna-and-the-universe.html"
+    },
+    {
+      "name": "Param Bhandari",
+      "role": "Member",
+      "className": "Class 6th Lily",
+      "team": "Krishna and the Universe",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "krishna-and-the-universe.html"
+    },
+    {
+      "name": "Saksham Saklecha",
+      "role": "Member",
+      "className": "Class 6th Lily",
+      "team": "Krishna and the Universe",
+      "category": "Installations",
+      "type": "ART & CRAFT INSTALLATION",
+      "href": "krishna-and-the-universe.html"
+    },
+    {
+      "name": "darsh prajapti",
+      "role": "Member",
+      "className": "Class Unspecified",
+      "team": "The Lotus Chronicle",
+      "category": "Creative Zones",
+      "type": "CREATIVE ZONE",
+      "href": "the-lotus-chronicle.html"
+    },
+    {
+      "name": "dhairya",
+      "role": "Member",
+      "className": "Class Unspecified",
+      "team": "The Lotus Chronicle",
+      "category": "Creative Zones",
+      "type": "CREATIVE ZONE",
+      "href": "the-lotus-chronicle.html"
+    },
+    {
+      "name": "Anay Parikh",
+      "role": "Member",
+      "className": "Class 9th Rose",
+      "team": "The Lotus Chronicle",
+      "category": "Creative Zones",
+      "type": "CREATIVE ZONE",
+      "href": "the-lotus-chronicle.html"
+    },
+    {
+      "name": "Harshil Patidar",
+      "role": "Member",
+      "className": "Class 9th Rose",
+      "team": "The Lotus Chronicle",
+      "category": "Creative Zones",
+      "type": "CREATIVE ZONE",
+      "href": "the-lotus-chronicle.html"
+    },
+    {
+      "name": "Aradhya Chabra",
+      "role": "Member",
+      "className": "Class 9th Rose",
+      "team": "The Lotus Chronicle",
+      "category": "Creative Zones",
+      "type": "CREATIVE ZONE",
+      "href": "the-lotus-chronicle.html"
+    },
+    {
+      "name": "Akshit Gupta",
+      "role": "Member",
+      "className": "Class 9th Rose",
+      "team": "The Lotus Chronicle",
+      "category": "Creative Zones",
+      "type": "CREATIVE ZONE",
+      "href": "the-lotus-chronicle.html"
     }
   ],
   "categories": [

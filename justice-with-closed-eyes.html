@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="images/favicon-64.png">
+<meta name="description" content="Justice with Closed Eyes | DHANAK 2026-27, Lotus Valley School.">
+<title>Justice with Closed Eyes | DHANAK 2026-27</title>
+<style>
+:root{--bg:#080e20;--card:#121d36;--cyan:#58e1ff;--purple:#a78bfa;--white:#f5f7ff;--muted:#aab6d1}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 8%;position:sticky;top:0;z-index:100;background:rgba(8,14,32,.94);backdrop-filter:blur(15px);border-bottom:1px solid #263452}.logo{font-size:25px;font-weight:800;letter-spacing:3px;color:var(--cyan)}nav ul{display:flex;gap:25px;list-style:none}nav a{text-decoration:none;color:white;font-size:14px}.menu{display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.tag{display:inline-block;border:1px solid #58e1ff77;color:var(--cyan);padding:9px 20px;border-radius:30px;letter-spacing:2px;font-size:12px;margin-bottom:20px}.page-hero{padding:70px 8% 45px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#34317b 0%,transparent 65%),#080e20}.page-hero h1{font-size:clamp(30px,5vw,48px);margin:14px 0}.page-hero p{color:var(--muted);line-height:1.8;max-width:760px;margin:auto}
+section{padding:65px 8%}.detail-wrap{max-width:900px;margin:0 auto}.back-row{max-width:900px;margin:0 auto 22px}.back-link{color:var(--cyan);text-decoration:none;font-weight:600}.card{background:linear-gradient(145deg,#172541,#10182c);border:1px solid #2a3b5b;padding:clamp(22px,4vw,38px);border-radius:18px}.icon{font-size:35px;margin-bottom:18px}.proposal-type{display:inline-block;color:var(--cyan);font-size:11px;letter-spacing:1.5px;font-weight:700;margin-bottom:12px}.proposal-title{font-size:clamp(21px,2.4vw,27px);line-height:1.25;color:#fff;margin:3px 0 10px}.proposal-section{border-top:1px solid #2a3b5b;padding-top:17px;margin-top:18px}.proposal-section h4{font-size:14px;color:var(--cyan);letter-spacing:.7px;text-transform:uppercase;margin-bottom:8px}.proposal-section p{font-size:14px;line-height:1.8;color:#c7d2e8}.materials-list{padding-left:20px;color:#c7d2e8;font-size:14px;line-height:1.9}.materials-list li::marker{color:var(--cyan)}.proposal-section.vision{background:#0d1d35;border:1px solid #304766;border-radius:12px;padding:17px;margin-top:20px}.proposal-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.proposal-meta span{font-size:12px;color:#d8e2f4;background:#243451;padding:6px 10px;border-radius:20px}footer{padding:35px 20px;text-align:center;border-top:1px solid #263452;color:var(--muted);line-height:2}footer strong{color:var(--cyan)}
+@media(max-width:1340px){nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:#101a30;padding:25px;flex-direction:column;text-align:center}nav ul.show{display:flex}.menu{display:block}}
+@media(max-width:700px){.page-hero{padding:55px 6% 35px}section{padding:55px 6%}}
+.proposal-gallery{margin:22px 0}.proposal-gallery h4,.team-section h4{font-size:14px;color:var(--cyan);letter-spacing:.7px;text-transform:uppercase;margin-bottom:12px}
+.gallery-stage{position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-height:220px;overflow:hidden;border:1px solid #58e1ff66;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#273b60,#0a1225 75%);box-shadow:0 10px 28px #0005}
+.gallery-slide{width:100%;height:100%;object-fit:contain}.gallery-slide[hidden]{display:none}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #58e1ff77;border-radius:50%;background:#080e20dd;color:var(--cyan);font-size:26px;cursor:pointer}
+.gallery-arrow:hover,.gallery-arrow:focus-visible{background:#19314b;outline:2px solid var(--cyan)}.gallery-arrow.previous{left:12px}.gallery-arrow.next{right:12px}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;color:var(--muted);font-size:13px}
+.gallery-toggle{border:1px solid #304766;border-radius:20px;padding:6px 12px;background:#172541;color:#d8e2f4;font:inherit;cursor:pointer}
+.gallery-toggle:hover,.gallery-toggle:focus-visible{border-color:var(--cyan);outline:none}
+.team-list{display:flex;flex-wrap:wrap;gap:9px;list-style:none}.team-list li{padding:8px 13px;border:1px solid #304766;border-radius:20px;background:#172541;color:#d8e2f4;font-size:13px}
+@media(max-width:600px){.gallery-stage{min-height:180px}.gallery-arrow{width:36px;height:36px}}
+</style>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fff8e8;
+  --card: #fffdf6;
+  --cyan: #a72c1d;
+  --purple: #bd521d;
+  --white: #3b1a14;
+  --muted: #704b37;
+  --festive-red: #bb2f26;
+  --festive-orange: #dc5f15;
+  --festive-yellow: #f4bd27;
+  --festive-gold: #8a5100;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: radial-gradient(ellipse at 50% -20%, #ffe1a0 0, transparent 58%), var(--bg);
+  color: var(--white);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+nav { background: rgb(255 249 232 / 96%); border-bottom-color: #e6b84a; box-shadow: 0 3px 16px rgb(117 66 20 / 10%); }
+nav a { color: #48251b; }
+.logo, .proposal-type, .proposal-section h4, .materials-list li::marker, footer strong { color: var(--festive-gold); }
+.highlight, .stat h3 { color: var(--festive-red); }
+nav a:hover, .site-nav a.active, .back-link { color: var(--festive-red); }
+.menu { min-width: 44px; min-height: 44px; color: #7e291d; }
+.hero {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 18% 25%, rgb(255 198 65 / 38%) 0, transparent 38%),
+    radial-gradient(ellipse at 82% 76%, rgb(255 133 47 / 27%) 0, transparent 42%),
+    linear-gradient(140deg, #fff4cb, #ffe2b0 55%, #fff8e5);
+}
+.hero:before, .hero:after { z-index: -1; border-color: rgb(199 91 22 / 58%); pointer-events: none; animation: festive-drift 30s ease-in-out infinite; }
+.hero:before { width: 145px; height: 145px; top: 22%; left: 7%; box-shadow: 0 0 32px rgb(242 139 39 / 24%), inset 0 0 22px rgb(223 59 47 / 12%); }
+.hero:after { width: 210px; height: 210px; top: 54%; left: 12%; border-color: rgb(187 47 38 / 44%); animation-delay: -12s; }
+@keyframes festive-drift { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); } 25% { transform: translate3d(6vw, -3vh, 0) rotate(90deg) scale(1.04); } 50% { transform: translate3d(10vw, 4vh, 0) rotate(180deg) scale(0.98); } 75% { transform: translate3d(4vw, 7vh, 0) rotate(270deg) scale(1.02); } 100% { transform: translate3d(0, 0, 0) rotate(360deg) scale(1); } }
+.hero h1 { background: linear-gradient(95deg, #a52520 5%, #c83b20 48%, #e87519 78%, #a72b21); background-clip: text; -webkit-background-clip: text; text-shadow: 0 0 36px rgb(242 139 39 / 18%); }
+.btn { min-height: 44px; background: linear-gradient(100deg, var(--festive-yellow), var(--festive-orange), var(--festive-red)); color: #28100b; }
+.btn:hover { box-shadow: 0 8px 28px rgb(242 139 39 / 35%); }
+.stat { background: linear-gradient(145deg, #fffdf6, #fff0d4); border-color: #e8bb67; }
+.proposals { background: #fff0d2; }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.card { background: linear-gradient(145deg, #fffdf7, #fff3dc); border-color: #e8bb67; }
+.card:hover { border-color: var(--festive-orange); box-shadow: 0 12px 30px rgb(117 66 20 / 14%); }
+.card p, .proposal-section p, .materials-list, .about, .message p, .page-hero p, .section-title p, .note, footer, .stat p { color: var(--muted); }
+.proposal-title, .proposal-section p strong { color: var(--white); }
+.proposal-subtitle, .detail-divider { color: var(--festive-red) !important; }
+.proposal-section { border-top-color: #e3c88e; }
+.proposal-section.vision { background: #fff0ca; border-color: #e4ad43; }
+.proposal-meta span { color: #553018; background: #ffe4a3; }
+.task { color: #553018; }
+.task input { accent-color: var(--festive-orange); min-width: 20px; min-height: 20px; }
+.progress { background: #f0d7a8; }
+.progress span { background: linear-gradient(90deg, var(--festive-yellow), var(--festive-orange), var(--festive-red)); }
+.message { background: linear-gradient(130deg, #ffe5a7, #fff7df 72%); border-color: #e4ad43; }
+.page-hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 50% 0, rgb(255 198 65 / 45%) 0, transparent 65%), #fff4d5; }
+.page-hero:before, .page-hero:after { content: ""; position: absolute; z-index: -1; width: 92px; height: 92px; left: 5%; top: 22%; border: 1px solid rgb(187 47 38 / 42%); border-radius: 50%; box-shadow: 0 0 28px rgb(242 139 39 / 20%), inset 0 0 20px rgb(223 59 47 / 10%); pointer-events: none; animation: festive-drift 26s ease-in-out infinite; }
+.page-hero:after { width: 125px; height: 125px; left: auto; right: 7%; top: 42%; border-color: rgb(220 95 21 / 48%); animation-delay: -9s; }
+.back-link:hover { color: var(--festive-red); text-decoration: underline; }
+footer { border-top-color: #e6b84a; }
+:focus-visible { outline: 3px solid var(--festive-red); outline-offset: 4px; }
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+.section-title h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+.section-title p {
+  color: var(--muted);
+}
+.gallery-section { padding-top: 20px; }
+.proposal-gallery { max-width: 900px; margin: 0 auto; padding: clamp(16px, 3vw, 26px); border: 1px solid #e8bb67; border-radius: 20px; background: linear-gradient(145deg, #fffdf7, #fff0d2); box-shadow: 0 12px 30px rgb(117 66 20 / 10%); }
+.gallery-viewport { overflow: hidden; border-radius: 14px; background: #ffe7b0; }
+.gallery-slide { position: relative; display: grid; width: 100%; height: auto; min-width: 0; min-height: 220px; aspect-ratio: 16 / 9; margin: 0; overflow: hidden; background: radial-gradient(ellipse at 20% 20%, rgb(255 212 90 / 60%), transparent 50%), linear-gradient(135deg, #fff0ca, #ffdb9b); }
+.gallery-slide[hidden] { display: none; }
+.gallery-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s var(--smooth); }
+.gallery-slide.image-loaded .gallery-photo { opacity: 1; }
+.gallery-placeholder { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 20px; color: #6a351c; text-align: center; pointer-events: none; }
+.gallery-placeholder strong { color: #a72c1d; font-size: clamp(24px, 5vw, 42px); }
+.gallery-placeholder span { font-size: 14px; }
+.gallery-slide.image-loaded .gallery-placeholder { display: none; }
+.gallery-slide figcaption { position: absolute; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 20px; background: rgb(255 248 232 / 92%); color: #48251b; font-size: 13px; }
+.gallery-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; }
+.gallery-arrow { position: relative; inset: auto; transform: none; display: inline-grid; flex: 0 0 48px; width: 48px; height: 48px; place-items: center; border: 1px solid #b94a20; border-radius: 50%; background: linear-gradient(135deg, #ffd45a, #f28b27); color: #3b1a14; font: inherit; font-size: 26px; font-weight: 700; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease; }
+.gallery-arrow:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgb(117 66 20 / 20%); }
+.gallery-status { min-width: 110px; color: #553018; font-weight: 700; text-align: center; }
+.gallery-autoplay-controls { display: flex; justify-content: center; margin-top: 12px; }
+.gallery-autoplay-toggle { min-height: 44px; padding: 9px 18px; border: 1px solid #b94a20; border-radius: 24px; background: #fff3dc; color: #70331b; font: inherit; font-weight: 700; cursor: pointer; }
+.gallery-autoplay-toggle:hover { background: #ffe5a7; }
+body.menu-open { overflow: hidden; }
+body.menu-open::before { content: ""; position: fixed; inset: 0; z-index: 199; background: rgb(56 27 15 / 22%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+html { overflow-x: hidden; }
+body.menu-open > :not(nav) { filter: blur(3px); pointer-events: none; user-select: none; }
+@media (max-width: 1340px) {
+  nav ul { display: flex; position: fixed; inset: 0 0 0 auto; width: min(84vw, 320px); height: 100vh; height: 100dvh; max-height: 100vh; overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 12px; padding: 92px 28px 28px; background: #fff6dc; border-left: 1px solid #e6b84a; box-shadow: -16px 0 42px rgb(75 39 15 / 20%); text-align: left; transform: translateX(105%); visibility: hidden; pointer-events: none; transition: transform 240ms ease, visibility 240ms ease; z-index: 2; }
+  nav ul.show { transform: translateX(0); visibility: visible; pointer-events: auto; }
+  nav ul a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid #edd49c; color: #48251b; font-size: 17px; }
+  body.menu-open nav { z-index: 200; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.menu-open .menu { position: relative; z-index: 3; border-radius: 8px; background: #fff0ca; }
+}
+@media (max-width: 700px) {
+  .hero { min-height: 82svh; }
+  .hero:before { width: 92px; height: 92px; top: 12%; left: 1%; }
+  .hero:after { width: 125px; height: 125px; top: auto; bottom: 8%; left: 3%; }
+  .hero h1 { font-size: clamp(48px, 15vw, 90px); letter-spacing: 5px; }
+  .hero h2 { letter-spacing: 3px; }
+  .section-title h2 { font-size: clamp(28px, 8vw, 36px); }
+  section { padding: 60px 6%; }
+  .proposal-summary { padding-right: 28px; }
+  .proposal-summary .proposal-meta { position: static; width: auto; flex-direction: row; align-items: center; margin-top: 18px; padding-left: 0; border-left: 0; transform: none; }
+  .proposal-summary .btn { align-self: stretch; text-align: center; }
+  .page-hero { padding: 55px 6% 35px; }
+  .page-hero:before { left: 1%; width: 56px; height: 56px; }
+  .page-hero:after { right: 1%; width: 70px; height: 70px; }
+  .gallery-slide { min-height: 190px; aspect-ratio: 4 / 3; }
+  .gallery-arrow { flex-basis: 44px; width: 44px; height: 44px; }
+  .gallery-controls { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+</style>
+<style>
+
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; }
+.brand-mark { display: block; width: 42px; height: 42px; flex: 0 0 auto; object-fit: contain; }
+.school-logo { display: block; width: 360px; max-width: 100%; height: auto; object-fit: contain; margin: 0 auto 10px; }
+</style>
+<style>
+/* Soft reveal for scrolled sections: content stays visible if JS does not run */
+.reveal-ready .reveal { opacity: 0; translate: 0 14px; }
+.reveal-ready .reveal.is-visible { opacity: 1; translate: 0 0; animation: reveal-fade .7s var(--smooth) both, reveal-rise .7s var(--spring) both; animation-delay: var(--reveal-delay, 0ms); }
+@keyframes reveal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal-rise { from { translate: 0 14px; } to { translate: 0 0; } }
+.icon { animation: icon-float 5s ease-in-out infinite; }
+@keyframes icon-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+/* Motion tokens and interaction timing */
+:root{--spring:cubic-bezier(.175,.885,.32,1.275);--smooth:cubic-bezier(.4,0,.2,1)}
+.card{transition:transform .35s var(--spring),border-color .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-5px)}
+.btn{transition:transform .3s var(--spring),box-shadow .3s ease}
+.gallery-placeholder strong{animation:phPulse 1.6s ease-in-out infinite alternate}
+@keyframes phPulse{from{opacity:.55}to{opacity:1}}
+nav ul a:active,.menu:active,.gallery-arrow:active{transform:scale(.98)}
+.gallery-arrow:hover { background: linear-gradient(135deg, #ffd45a, #f28b27); color: #3b1a14; outline: 0; }
+.gallery-arrow:focus-visible { background: linear-gradient(135deg, #ffd45a, #f28b27); color: #3b1a14; outline: 3px solid var(--festive-red); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .reveal-ready .reveal { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; animation: none !important; } .icon, .gallery-placeholder strong { animation: none !important; } }
+.back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
+@media (min-width: 1341px) { nav ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 2px; } }
+.skip-link{position:fixed;top:-100px;left:16px;z-index:300;padding:10px 16px;border:1px solid #e6b84a;border-radius:10px;background:#fff6dc;color:#3b1a14;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+header[tabindex="-1"]:focus{outline:none}
+.gallery-progress{height:6px;margin-top:12px;overflow:hidden;border-radius:999px;background:rgb(187 47 38 / 12%)}
+.gallery-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--festive-yellow),var(--festive-orange),var(--festive-red))}
+.gallery-slide:not([hidden]){animation:gallery-slide-fade 450ms ease}
+.gallery-slide.is-loading .gallery-placeholder{display:none}
+.gallery-slide.is-loading::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:4px solid rgb(187 47 38 / 25%);border-top-color:#bb2f26;border-radius:50%;animation:gallery-spin .9s linear infinite;pointer-events:none;z-index:2}
+@keyframes gallery-slide-fade{from{opacity:0}to{opacity:1}}
+@keyframes gallery-spin{to{transform:rotate(360deg)}}
+.gallery-photo { cursor: zoom-in; }
+.gallery-lightbox { position: fixed; inset: 0; z-index: 500; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 64px 76px; background-color: #120805; background-image: radial-gradient(ellipse at 50% 32%, rgb(128 59 18 / 62%) 0, transparent 58%), linear-gradient(150deg, #24110a, #120805); color: #fff6dc; overscroll-behavior: contain; }
+.gallery-lightbox[hidden] { display: none !important; }
+.gallery-lightbox.is-open { display: flex; }
+body.lightbox-open { overflow: hidden; }
+.gallery-lightbox-figure { display: grid; place-items: center; margin: 0; max-width: 100%; }
+.gallery-lightbox-image { display: block; width: auto; height: auto; max-width: 92vw; max-height: 88vh; object-fit: contain; border-radius: 12px; background: #0e0604; box-shadow: 0 22px 64px rgb(0 0 0 / 55%); }
+.gallery-lightbox-image[hidden], .gallery-lightbox-placeholder[hidden] { display: none !important; }
+.gallery-lightbox-placeholder { display: grid; align-content: center; justify-items: center; gap: 8px; width: min(92vw, 520px); min-height: 220px; padding: 24px; border: 1px solid #e8bb67; border-radius: 16px; background: radial-gradient(ellipse at 20% 20%, rgb(255 212 90 / 60%), transparent 50%), linear-gradient(135deg, #fff0ca, #ffdb9b); color: #6a351c; text-align: center; }
+.gallery-lightbox-placeholder strong { color: #a72c1d; font-size: clamp(24px, 5vw, 42px); }
+.gallery-lightbox-placeholder span { font-size: 14px; line-height: 1.5; }
+.gallery-lightbox-caption { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: 70vw; color: #fff6dc; font-weight: 700; font-size: 15px; letter-spacing: .5px; text-align: center; }
+.gallery-lightbox button { display: inline-grid; place-items: center; width: 48px; height: 48px; min-width: 48px; min-height: 48px; border: 1px solid rgb(255 212 90 / 70%); border-radius: 50%; background: rgb(255 246 220 / 12%); color: #fff6dc; font: inherit; line-height: 1; cursor: pointer; }
+.gallery-lightbox button:hover { background: rgb(255 212 90 / 24%); }
+.gallery-lightbox button:focus-visible { outline: 3px solid #ffd45a; outline-offset: 3px; }
+.gallery-lightbox-close { position: absolute; top: 12px; right: 12px; font-size: 30px; z-index: 4; }
+.gallery-lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; min-width: 52px; min-height: 52px; font-size: 26px; font-weight: 700; z-index: 4; }
+.gallery-lightbox-prev { left: 14px; }
+.gallery-lightbox-next { right: 14px; }
+.gallery-lightbox.is-loading::after { content: ""; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 4px solid rgb(255 212 90 / 30%); border-top-color: #ffd45a; border-radius: 50%; animation: gallery-spin .9s linear infinite; pointer-events: none; z-index: 2; }
+@media (max-width: 700px) {
+  .gallery-lightbox { padding: 64px 12px; }
+  .gallery-lightbox-image { max-width: 92vw; max-height: min(88vh, calc(100vh - 140px)); }
+  .gallery-lightbox-nav { top: auto; bottom: 14px; transform: none; }
+  .gallery-lightbox-prev { left: 18px; }
+  .gallery-lightbox-next { right: 18px; }
+}
+@media (min-width: 701px) {
+  .gallery-lightbox-image { max-width: min(92vw, calc(100vw - 152px)); max-height: min(88vh, calc(100vh - 140px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-lightbox.is-open { animation: gallery-lightbox-fade 180ms ease; }
+  .gallery-lightbox-image:not([hidden]) { animation: gallery-lightbox-zoom 220ms ease; }
+}
+@keyframes gallery-lightbox-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gallery-lightbox-zoom { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+.nav-item-search { display: flex; align-items: center; }
+.nav-search-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.nav-search-icon { display: block; width: 20px; height: 20px; flex: 0 0 auto; }
+@media (min-width: 1341px) {
+  nav ul a.nav-search-link { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid #e6b84a; border-radius: 50%; background: #fff3dc; color: #70331b; }
+  nav ul a.nav-search-link:hover { background: #ffe5a7; border-color: #b94a20; color: #70331b; }
+  nav ul a.nav-search-link:focus-visible { outline: 3px solid var(--festive-red); outline-offset: 3px; }
+  nav ul a.nav-search-link .nav-search-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+@media (max-width: 1340px) {
+  .nav-item-search { display: block; }
+  nav ul a.nav-search-link { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 48px; padding: 8px 0; border-bottom: 1px solid #edd49c; color: #48251b; font-size: 17px; text-align: left; }
+  nav ul a.nav-search-link:hover { color: var(--festive-red); }
+  nav ul a.nav-search-link .nav-search-text { position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip: auto; white-space: normal; border: 0; }
+  nav ul .nav-search-icon { width: 22px; height: 22px; }
+}
+.page-breadcrumb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;max-width:900px;margin:0 auto 12px;font-size:13px;line-height:1.5;color:#704b37}.page-breadcrumb a{color:#8a5100;font-weight:600;text-decoration:none}.page-breadcrumb a:hover{color:#a72c1d;text-decoration:underline}.page-breadcrumb [aria-current="page"]{color:#3b1a14;font-weight:600}.page-breadcrumb .crumb-sep{color:#b98a4a}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav><a class="brand" href="index.html" aria-label="DHANAK 2026 home"><img class="brand-mark" src="images/dhanak-logo-126.webp" alt="DHANAK and Lotus Valley School logo" width="42" height="42" decoding="async"><div class="logo">Dhanak 2026</div></a><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">☰</button><ul id="navLinks"><li><a href="index.html#home">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#proposals">Installations</a></li><li><a href="index.html#subject-zones">Subject Zones</a></li><li><a href="index.html#creative-zones">Creative Zones</a></li><li><a href="index.html#management-zones">Management &amp; Zones</a></li><li><a href="index.html#more-installations">More Installations</a></li>
+    <li class="nav-item-search"><a class="nav-search-link" href="index.html#search" aria-label="Search the site"><svg class="nav-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.65" y1="16.65" x2="21" y2="21"></line></svg><span class="nav-search-text">Search</span></a></li>
+  </ul></nav>
+<header class="page-hero" id="main-content" tabindex="-1"><img class="school-logo" src="images/logo.webp" alt="Lotus Valley School logo" width="657" height="467">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="index.html#proposals">Installations</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Justice with Closed Eyes</span></nav>
+  <div class="tag">DHANAK 2026&#8211;27 &middot; MORE INSTALLATIONS</div><h1>Justice with Closed Eyes</h1><p>A girl&#x27;s face with both eyes closed symbolizes being unable to see justice.</p></header>
+<section class="gallery-section" aria-labelledby="gallery-title">
+  <div class="section-title">
+    <h2 id="gallery-title">Installation <span class="highlight">Gallery</span></h2>
+    <p>Images of the artwork can be added here later.</p>
+  </div>
+  <div class="proposal-gallery" data-proposal-gallery>
+    <div class="gallery-viewport">
+      <figure class="gallery-slide" aria-hidden="false">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image1.jpg" alt="Installation image 1 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 1</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 1</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image2.jpg" alt="Installation image 2 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 2</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 2</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image3.jpg" alt="Installation image 3 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 3</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 3</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image4.jpg" alt="Installation image 4 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 4</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 4</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image5.jpg" alt="Installation image 5 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 5</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 5</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image6.jpg" alt="Installation image 6 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 6</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 6</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image7.jpg" alt="Installation image 7 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 7</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 7</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image8.jpg" alt="Installation image 8 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 8</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 8</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image9.jpg" alt="Installation image 9 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 9</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 9</figcaption>
+      </figure>
+      <figure class="gallery-slide" hidden aria-hidden="true">
+        <img class="gallery-photo" src="justice-with-closed-eyes-image10.jpg" alt="Installation image 10 of 10" decoding="async" loading="lazy">
+        <div class="gallery-placeholder" aria-hidden="true"><strong>Artwork image 10</strong><span>Artwork images can be added here later.</span></div>
+        <figcaption>Image 10</figcaption>
+      </figure>
+    </div>
+    <div class="gallery-progress" aria-hidden="true"><span></span></div>
+    <div class="gallery-controls">
+      <button class="gallery-arrow" type="button" data-gallery-previous aria-label="Show previous image">&#8592;</button>
+      <p class="gallery-status" aria-live="polite" aria-atomic="true">Image 1 of 10</p>
+      <button class="gallery-arrow" type="button" data-gallery-next aria-label="Show next image">&#8594;</button>
+    </div>
+    <div class="gallery-autoplay-controls">
+      <button class="gallery-autoplay-toggle" type="button" data-gallery-toggle aria-pressed="false">Pause slideshow</button>
+    </div>
+  </div>
+</section>
+<section><div class="back-row"><a class="back-link" href="index.html#proposals">&#8592; BACK TO ALL INSTALLATIONS</a></div><div class="detail-wrap"><article class="card">
+<div class="icon">&#128065;</div><span class="proposal-type">MORE INSTALLATIONS</span><h2 class="proposal-title">Justice with Closed Eyes</h2>
+      <div class="proposal-section team-section"><h4>Team</h4><ul class="team-list"><li>Leader: Minal sahu</li><li>Leader: Kanak Jain</li></ul></div>
+<div class="proposal-section"><h4>Concept &amp; Inspiration</h4><p>A face with both eyes closed represents a person unable to see justice, inviting viewers to think about fairness and whose experiences are overlooked.</p></div>
+<div class="proposal-section"><h4>Design &amp; Structure</h4><p>The artwork centres on a girl&#x27;s face with closed eyes. Its simple visual focus carries the idea that justice can be unseen or ignored.</p></div>
+<div class="proposal-section"><h4>Project Message</h4><p>Justice must be seen, recognized and upheld.</p></div>
+<div class="proposal-section vision"><h4>Project Overview</h4><p>Led by Minal sahu and Kanak Jain, this artwork uses a girl&#x27;s face with closed eyes to symbolize being unable to see justice.</p></div>
+<div class="proposal-meta"><span>Category: More Installations</span><span>Leader: Minal sahu</span><span>Leader: Kanak Jain</span></div>
+</article></div></section>
+<footer><strong>DHANAK 2026–27</strong><br>Annual Function | Lotus Valley School<br><span>Designed with creativity, teamwork and technology.</span><br>© 2026–27 All Rights Reserved.<br><span>Website made by: Anay Parikh, Harshil Patidar, Aradhya Chabra, and Akshit Gupta.</span></footer>
+
+<div class="gallery-lightbox" data-gallery-lightbox role="dialog" aria-modal="true" aria-label="Gallery image viewer" hidden>
+  <button class="gallery-lightbox-close" type="button" data-lightbox-close aria-label="Close">×</button>
+  <button class="gallery-lightbox-nav gallery-lightbox-prev" type="button" data-lightbox-previous aria-label="Show previous image">←</button>
+  <button class="gallery-lightbox-nav gallery-lightbox-next" type="button" data-lightbox-next aria-label="Show next image">→</button>
+  <figure class="gallery-lightbox-figure">
+    <img class="gallery-lightbox-image" data-lightbox-image alt="" decoding="async" hidden>
+    <div class="gallery-lightbox-placeholder" data-lightbox-placeholder hidden></div>
+  </figure>
+  <p class="gallery-lightbox-caption" data-lightbox-caption aria-live="polite" aria-atomic="true">Image 1 of 10</p>
+</div>
+
+<script>
+function setMenuOpen(isOpen) {
+  const links = document.getElementById("navLinks");
+  const button = document.querySelector(".menu");
+  if (!links || !button) return;
+  links.classList.toggle("show", isOpen);
+  document.body.classList.toggle("menu-open", isOpen);
+  button.setAttribute("aria-expanded", String(isOpen));
+  button.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  button.textContent = isOpen ? "×" : "☰";
+}
+function toggleMenu() {
+  const button = document.querySelector(".menu");
+  setMenuOpen(button && button.getAttribute("aria-expanded") !== "true");
+}
+document.querySelectorAll("#navLinks a").forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+document.addEventListener("click", (event) => {
+  const nav = document.querySelector("nav");
+  if (document.body.classList.contains("menu-open") && nav && !nav.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (!document.body.classList.contains("menu-open")) return;
+  if (event.key === "Escape") {
+    setMenuOpen(false);
+    document.querySelector(".menu").focus();
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const menu = document.querySelector(".menu");
+  const links = Array.prototype.slice.call(document.querySelectorAll("#navLinks a")).filter(function (link) {
+    return link.getClientRects().length > 0 && window.getComputedStyle(link).visibility !== "hidden";
+  });
+  const controls = menu ? [menu].concat(links) : links;
+  if (!controls.length) return;
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  const active = document.activeElement;
+  if (controls.indexOf(active) === -1) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+    return;
+  }
+  if (event.shiftKey && active === first) {
+    event.preventDefault();
+    last.focus();
+    return;
+  }
+  if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+</script>
+<script>
+document.querySelectorAll("[data-proposal-gallery]").forEach((gallery) => {
+  const slides = Array.from(gallery.querySelectorAll(".gallery-slide"));
+  const status = gallery.querySelector(".gallery-status");
+  const previous = gallery.querySelector("[data-gallery-previous]");
+  const next = gallery.querySelector("[data-gallery-next]");
+  const toggle = gallery.querySelector("[data-gallery-toggle]");
+  const progress = gallery.querySelector(".gallery-progress");
+  const lightbox = document.querySelector("[data-gallery-lightbox]");
+  const lightboxImage = lightbox ? lightbox.querySelector("[data-lightbox-image]") : null;
+  const lightboxPlaceholder = lightbox ? lightbox.querySelector("[data-lightbox-placeholder]") : null;
+  const lightboxCaption = lightbox ? lightbox.querySelector("[data-lightbox-caption]") : null;
+  const lightboxClose = lightbox ? lightbox.querySelector("[data-lightbox-close]") : null;
+  const lightboxPrevious = lightbox ? lightbox.querySelector("[data-lightbox-previous]") : null;
+  const lightboxNext = lightbox ? lightbox.querySelector("[data-lightbox-next]") : null;
+  if (!slides.length || !status || !previous || !next || !toggle) {
+    console.error("Proposal gallery is missing its slides or controls.");
+    return;
+  }
+  const AUTOPLAY_MS = 7000;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0;
+  let isPaused = reduceMotion;
+  let elapsed = 0;
+  let lastFrame = 0;
+  let autoplayFrame = null;
+  let lightboxOpen = false;
+  let lightboxOpener = null;
+  let lightboxToken = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  function renderProgress() {
+    if (!progress) return;
+    const fill = progress.querySelector("span");
+    if (!fill) return;
+    fill.style.transform = reduceMotion ? "scaleX(0)" : "scaleX(" + Math.min(1, elapsed / AUTOPLAY_MS) + ")";
+  }
+  function stopFrame() {
+    if (autoplayFrame !== null) window.cancelAnimationFrame(autoplayFrame);
+    autoplayFrame = null;
+  }
+  function loadSlideImage(slide) {
+    if (!slide) return;
+    const image = slide.querySelector(".gallery-photo");
+    if (!image) return;
+    if (!image.getAttribute("src") && image.dataset.src) {
+      slide.classList.add("is-loading");
+      if (image.dataset.srcset) image.setAttribute("srcset", image.dataset.srcset);
+      image.setAttribute("src", image.dataset.src);
+    }
+  }
+  function preloadNextSlide() {
+    loadSlideImage(slides[(current + 1) % slides.length]);
+  }
+  function startAutoplay() {
+    stopFrame();
+    if (isPaused) return;
+    lastFrame = performance.now();
+    autoplayFrame = window.requestAnimationFrame(step);
+  }
+  function step(now) {
+    if (isPaused) return;
+    const delta = now - lastFrame;
+    lastFrame = now;
+    elapsed += delta;
+    if (elapsed >= AUTOPLAY_MS) {
+      showSlide(current + 1, false);
+      return;
+    }
+    renderProgress();
+    autoplayFrame = window.requestAnimationFrame(step);
+  }
+  function updateLightboxPlaceholder() {
+    if (!lightboxPlaceholder) return;
+    lightboxPlaceholder.replaceChildren();
+    const slidePlaceholder = slides[current] ? slides[current].querySelector(".gallery-placeholder") : null;
+    if (slidePlaceholder) {
+      Array.from(slidePlaceholder.children).forEach((child) => {
+        lightboxPlaceholder.appendChild(child.cloneNode(true));
+      });
+    }
+  }
+  function showLightboxPlaceholder() {
+    if (!lightbox || !lightboxImage || !lightboxPlaceholder) return;
+    lightboxToken += 1;
+    lightbox.classList.remove("is-loading");
+    lightbox.classList.add("is-placeholder");
+    lightboxImage.onload = null;
+    lightboxImage.onerror = null;
+    lightboxImage.hidden = true;
+    lightboxImage.removeAttribute("src");
+    lightboxImage.removeAttribute("srcset");
+    lightboxImage.removeAttribute("sizes");
+    lightboxImage.alt = "";
+    updateLightboxPlaceholder();
+    lightboxPlaceholder.hidden = false;
+  }
+  function renderLightbox() {
+    if (!lightbox || !lightboxImage || !lightboxPlaceholder || !lightboxCaption || !lightboxOpen) return;
+    const slide = slides[current];
+    const image = slide ? slide.querySelector(".gallery-photo") : null;
+    const source = image ? (image.currentSrc || image.getAttribute("src") || image.dataset.src || "") : "";
+    const loaded = !!(slide && image && slide.classList.contains("image-loaded"));
+    const loading = !!(slide && image && slide.classList.contains("is-loading"));
+    lightboxCaption.textContent = status.textContent;
+    lightboxPlaceholder.hidden = true;
+    lightbox.classList.remove("is-placeholder");
+    lightboxImage.onload = null;
+    lightboxImage.onerror = null;
+    lightboxImage.hidden = true;
+    lightboxImage.removeAttribute("src");
+    lightboxImage.removeAttribute("srcset");
+    lightboxImage.removeAttribute("sizes");
+    if (!slide || !image || !source || (!loaded && !loading)) {
+      showLightboxPlaceholder();
+      return;
+    }
+    if (loading && !loaded) {
+      lightboxToken += 1;
+      lightbox.classList.add("is-loading");
+      return;
+    }
+    const token = ++lightboxToken;
+    lightbox.classList.add("is-loading");
+    lightboxImage.alt = image.alt || "";
+    lightboxImage.onload = () => {
+      if (!lightboxOpen || token !== lightboxToken) return;
+      lightbox.classList.remove("is-loading");
+      lightboxImage.hidden = false;
+    };
+    lightboxImage.onerror = () => {
+      if (!lightboxOpen || token !== lightboxToken) return;
+      showLightboxPlaceholder();
+    };
+    lightboxImage.src = source;
+    if (lightboxImage.complete && lightboxImage.naturalWidth > 0) {
+      lightbox.classList.remove("is-loading");
+      lightboxImage.hidden = false;
+    }
+  }
+  function openLightbox(triggerImage) {
+    if (!lightbox || !lightboxClose || !lightboxPrevious || !lightboxNext) return;
+    lightboxOpener = triggerImage || (slides[current] ? slides[current].querySelector(".gallery-photo") : null);
+    stopAutoplay();
+    lightboxOpen = true;
+    lightbox.hidden = false;
+    lightbox.classList.add("is-open");
+    document.body.classList.add("lightbox-open");
+    renderLightbox();
+    lightboxClose.focus();
+  }
+  function closeLightbox() {
+    if (!lightbox || !lightboxOpen) return;
+    lightboxOpen = false;
+    lightboxToken += 1;
+    lightbox.hidden = true;
+    lightbox.classList.remove("is-open", "is-loading", "is-placeholder");
+    if (lightboxImage) {
+      lightboxImage.onload = null;
+      lightboxImage.onerror = null;
+      lightboxImage.hidden = true;
+      lightboxImage.removeAttribute("src");
+    }
+    if (lightboxPlaceholder) lightboxPlaceholder.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    const activeSlide = slides[current];
+    const activeImage = activeSlide ? activeSlide.querySelector(".gallery-photo") : null;
+    const focusTarget = lightboxOpener && lightboxOpener.closest(".gallery-slide") === activeSlide ? lightboxOpener : activeImage;
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
+    lightboxOpener = null;
+  }
+  function stepLightbox(direction) {
+    if (!lightboxOpen) return;
+    stopAutoplay();
+    showSlide(current + direction, true);
+  }
+  slides.forEach((slide, slideIndex) => {
+    const image = slide.querySelector(".gallery-photo");
+    if (!image) return;
+    if (slideIndex > 0) {
+      if (image.getAttribute("src")) {
+        image.dataset.src = image.getAttribute("src");
+        if (image.hasAttribute("srcset")) image.dataset.srcset = image.getAttribute("srcset");
+        image.removeAttribute("srcset");
+        image.removeAttribute("src");
+      }
+    }
+    image.addEventListener("load", () => {
+      slide.classList.remove("is-loading");
+      slide.classList.add("image-loaded");
+      if (slide === slides[current]) {
+        if (lightboxOpen) renderLightbox();
+        preloadNextSlide();
+      }
+    });
+    image.addEventListener("error", () => {
+      slide.classList.remove("is-loading");
+      slide.classList.remove("image-loaded");
+      if (slide === slides[current]) {
+        if (lightboxOpen) renderLightbox();
+        preloadNextSlide();
+      }
+    });
+    if (slideIndex === 0) {
+      if (image.complete && image.naturalWidth > 0) {
+        slide.classList.add("image-loaded");
+      } else if (!image.complete) {
+        slide.classList.add("is-loading");
+      } else {
+        slide.classList.remove("is-loading");
+        slide.classList.remove("image-loaded");
+      }
+    }
+    if (!image.hasAttribute("tabindex")) image.setAttribute("tabindex", "-1");
+    image.addEventListener("click", () => {
+      if (slideIndex !== current) return;
+      openLightbox(image);
+    });
+  });
+  function showSlide(index, keepProgress) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === current;
+      slide.hidden = !active;
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    status.textContent = `Image ${current + 1} of ${slides.length}`;
+    loadSlideImage(slides[current]);
+    const currentImage = slides[current].querySelector(".gallery-photo");
+    if (slides[current].classList.contains("image-loaded") || (currentImage && currentImage.complete && currentImage.naturalWidth === 0)) preloadNextSlide();
+    if (!keepProgress) elapsed = 0;
+    renderProgress();
+    if (!isPaused) startAutoplay();
+    if (lightboxOpen) renderLightbox();
+  }
+  function updateAutoplayButton() {
+    const label = isPaused ? "Resume slideshow" : "Pause slideshow";
+    toggle.textContent = label;
+    toggle.setAttribute("aria-label", label);
+    toggle.setAttribute("aria-pressed", String(isPaused));
+  }
+  function stopAutoplay() {
+    isPaused = true;
+    updateAutoplayButton();
+    stopFrame();
+    renderProgress();
+  }
+  previous.addEventListener("click", () => {
+    stopAutoplay();
+    showSlide(current - 1, true);
+  });
+  next.addEventListener("click", () => {
+    stopAutoplay();
+    showSlide(current + 1, true);
+  });
+  toggle.addEventListener("click", () => {
+    isPaused = !isPaused;
+    updateAutoplayButton();
+    if (isPaused) {
+      stopFrame();
+      renderProgress();
+    } else {
+      startAutoplay();
+    }
+  });
+  if (lightbox && lightboxClose && lightboxPrevious && lightboxNext) {
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxPrevious.addEventListener("click", () => stepLightbox(-1));
+    lightboxNext.addEventListener("click", () => stepLightbox(1));
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener("touchstart", (event) => {
+      if (!event.changedTouches || !event.changedTouches.length) return;
+      touchStartX = event.changedTouches[0].clientX;
+      touchStartY = event.changedTouches[0].clientY;
+    }, { passive: true });
+    lightbox.addEventListener("touchend", (event) => {
+      if (!lightboxOpen || !event.changedTouches || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+      stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener("keydown", (event) => {
+      if (!lightboxOpen) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepLightbox(-1);
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepLightbox(1);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const controls = [lightboxClose, lightboxPrevious, lightboxNext];
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const active = document.activeElement;
+      if (controls.indexOf(active) === -1) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+        return;
+      }
+      if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+  elapsed = 0;
+  renderProgress();
+  showSlide(current, true);
+  updateAutoplayButton();
+});
+</script>
+<script>
+(function () {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll(".card, .stat, .section-title, .message, .proposal-gallery"));
+  if (!items.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "50px 0px 50px 0px", threshold: 0.05 });
+  document.documentElement.classList.add("reveal-ready");
+  items.forEach(function (item) {
+    if (item.classList.contains("card")) {
+      var siblings = item.parentElement ? Array.prototype.slice.call(item.parentElement.children).filter(function (el) { return el.classList.contains("card"); }) : [item];
+      var position = siblings.indexOf(item);
+      item.style.setProperty("--reveal-delay", Math.min(Math.max(position, 0), 5) * 60 + "ms");
+    }
+    item.classList.add("reveal");
+    observer.observe(item);
+  });
+})();
+</script>
+</body></html>
