@@ -761,24 +761,50 @@
       "href": "the-lotus-chronicle.html",
       "title": "The Lotus Chronicle",
       "category": "Creative Zones",
-      "type": "CREATIVE ZONE",
-      "subtitle": "Student Websites & Digital Projects",
-      "description": "Explore student-created web projects and creative work, including a personal hub and the DHANAK 2026-27 website.",
+      "type": "PROJECT GALLERY",
+      "subtitle": "",
+      "description": "A photo gallery celebrating the student-built websites in The Lotus Chronicle.",
+      "people": [],
+      "classes": [],
+      "meta": []
+    },
+    {
+      "href": "https://galaxy-forte4.onrender.com",
+      "title": "Galaxy Webkit",
+      "category": "Creative Zones",
+      "type": "PERSONAL WEB PROJECT",
+      "subtitle": "",
+      "description": "A personal hub designed to bring together everyday needs and useful online tools.",
       "people": [
         "darsh prajapti",
-        "dhairya",
+        "dhairya"
+      ],
+      "classes": [
+        "Class Unspecified"
+      ],
+      "meta": [
+        "Members: darsh prajapti, dhairya",
+        "Class Unspecified"
+      ]
+    },
+    {
+      "href": "https://dhanaklvs.github.io/DHANAK26-27",
+      "title": "DHANAK 2026–27 Website",
+      "category": "Creative Zones",
+      "type": "DHANAK WEBSITE",
+      "subtitle": "",
+      "description": "The event website gathers information and updates about DHANAK 2026–27 in one place.",
+      "people": [
         "Anay Parikh",
         "Harshil Patidar",
         "Aradhya Chabra",
         "Akshit Gupta"
       ],
       "classes": [
-        "Class Unspecified",
         "Class 9th Rose"
       ],
       "meta": [
-        "Members: darsh prajapti, dhairya, Anay Parikh, Harshil Patidar, Aradhya Chabra, Akshit Gupta",
-        "Class Unspecified",
+        "Members: Anay Parikh, Harshil Patidar, Aradhya Chabra, Akshit Gupta",
         "Class 9th Rose"
       ]
     },
@@ -2223,55 +2249,55 @@
       "name": "darsh prajapti",
       "role": "Member",
       "className": "Class Unspecified",
-      "team": "The Lotus Chronicle",
+      "team": "Galaxy Webkit",
       "category": "Creative Zones",
-      "type": "CREATIVE ZONE",
-      "href": "the-lotus-chronicle.html"
+      "type": "PERSONAL WEB PROJECT",
+      "href": "https://galaxy-forte4.onrender.com"
     },
     {
       "name": "dhairya",
       "role": "Member",
       "className": "Class Unspecified",
-      "team": "The Lotus Chronicle",
+      "team": "Galaxy Webkit",
       "category": "Creative Zones",
-      "type": "CREATIVE ZONE",
-      "href": "the-lotus-chronicle.html"
+      "type": "PERSONAL WEB PROJECT",
+      "href": "https://galaxy-forte4.onrender.com"
     },
     {
       "name": "Anay Parikh",
       "role": "Member",
       "className": "Class 9th Rose",
-      "team": "The Lotus Chronicle",
+      "team": "DHANAK 2026–27 Website",
       "category": "Creative Zones",
-      "type": "CREATIVE ZONE",
-      "href": "the-lotus-chronicle.html"
+      "type": "DHANAK WEBSITE",
+      "href": "https://dhanaklvs.github.io/DHANAK26-27"
     },
     {
       "name": "Harshil Patidar",
       "role": "Member",
       "className": "Class 9th Rose",
-      "team": "The Lotus Chronicle",
+      "team": "DHANAK 2026–27 Website",
       "category": "Creative Zones",
-      "type": "CREATIVE ZONE",
-      "href": "the-lotus-chronicle.html"
+      "type": "DHANAK WEBSITE",
+      "href": "https://dhanaklvs.github.io/DHANAK26-27"
     },
     {
       "name": "Aradhya Chabra",
       "role": "Member",
       "className": "Class 9th Rose",
-      "team": "The Lotus Chronicle",
+      "team": "DHANAK 2026–27 Website",
       "category": "Creative Zones",
-      "type": "CREATIVE ZONE",
-      "href": "the-lotus-chronicle.html"
+      "type": "DHANAK WEBSITE",
+      "href": "https://dhanaklvs.github.io/DHANAK26-27"
     },
     {
       "name": "Akshit Gupta",
       "role": "Member",
       "className": "Class 9th Rose",
-      "team": "The Lotus Chronicle",
+      "team": "DHANAK 2026–27 Website",
       "category": "Creative Zones",
-      "type": "CREATIVE ZONE",
-      "href": "the-lotus-chronicle.html"
+      "type": "DHANAK WEBSITE",
+      "href": "https://dhanaklvs.github.io/DHANAK26-27"
     }
   ],
   "categories": [
