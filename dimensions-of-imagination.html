@@ -46,6 +46,25 @@
     @media(max-width:640px){nav{flex-direction:column;padding:12px 6%}nav ul{justify-content:center;gap:8px 18px}.page-hero{padding:45px 6% 35px}main{padding:36px 6% 54px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     .page-breadcrumb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;max-width:900px;margin:0 auto 12px;font-size:13px;line-height:1.5;color:#704b37}.page-breadcrumb a{color:#8a5100;font-weight:600;text-decoration:none}.page-breadcrumb a:hover{color:#a72c1d;text-decoration:underline}.page-breadcrumb [aria-current="page"]{color:#3b1a14;font-weight:600}.page-breadcrumb .crumb-sep{color:#b98a4a}
+    .project-gallery{max-width:900px;margin:42px auto 0;padding:clamp(16px,3vw,26px);border:1px solid #e8bb67;border-radius:20px;background:linear-gradient(145deg,#fffdf7,#fff0d2);box-shadow:0 12px 30px rgb(117 66 20 / 10%)}
+    .project-gallery h2{margin-bottom:8px;font-size:clamp(26px,4vw,36px);text-align:center}
+    .project-gallery-intro{margin:0 0 20px;color:#704b37;line-height:1.7;text-align:center}
+    .project-gallery-viewport{overflow:hidden;border-radius:14px;background:#ffe7b0}
+    .project-gallery-slide{position:relative;display:grid;min-height:220px;aspect-ratio:16/9;margin:0;overflow:hidden;background:linear-gradient(135deg,#fff0ca,#ffdb9b)}
+    .project-gallery-slide[hidden]{display:none}
+    .project-gallery-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .project-gallery-slide:not(.has-image) img{visibility:hidden}
+    .project-gallery-placeholder{display:grid;align-content:center;justify-items:center;gap:8px;padding:20px;color:#704b37;text-align:center}
+    .project-gallery-placeholder strong{color:#a72c1d;font-size:clamp(22px,5vw,36px)}
+    .project-gallery-slide.has-image .project-gallery-placeholder{display:none}
+    .project-gallery-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+    .project-gallery-controls button{min-width:44px;min-height:44px;border:1px solid #b94a20;border-radius:24px;background:#fff0ca;color:#48251b;font:inherit;font-weight:700;cursor:pointer}
+    .project-gallery-status{min-width:100px;color:#553018;font-weight:700;text-align:center}
+    .project-gallery-play{display:flex;justify-content:center;margin-top:12px}
+    .project-gallery-play button{min-height:44px;padding:9px 18px;border:1px solid #b94a20;border-radius:24px;background:#fff3dc;color:#70331b;font:inherit;font-weight:700;cursor:pointer}
+    .team-list{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+    .team-list li{padding:8px 13px;border:1px solid #e8bb67;border-radius:20px;background:#fff0ca;color:#48251b;font-size:14px}
+    @media(max-width:640px){.project-gallery-slide{min-height:190px;aspect-ratio:4/3}.project-gallery-controls{gap:10px}}
   </style>
 </head>
 <body>
@@ -121,7 +140,113 @@
         </article>
       </div>
     </section>
+    <section class="project-gallery" data-project-gallery aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Project Gallery</h2>
+      <p class="project-gallery-intro">Photos of the Dimensions of Imagination projects will appear here as they are added.</p>
+      <div class="project-gallery-viewport">
+        <figure class="project-gallery-slide">
+          <img src="dimensions-of-imagination-image1.jpg" alt="Dimensions of Imagination project photo 1" loading="lazy">
+          <div class="project-gallery-placeholder"><strong>Project photo 1</strong><span>Add dimensions-of-imagination-image1.jpg to the website folder.</span></div>
+        </figure>
+        <figure class="project-gallery-slide" hidden>
+          <img src="dimensions-of-imagination-image2.jpg" alt="Dimensions of Imagination project photo 2" loading="lazy">
+          <div class="project-gallery-placeholder"><strong>Project photo 2</strong><span>Add dimensions-of-imagination-image2.jpg to the website folder.</span></div>
+        </figure>
+        <figure class="project-gallery-slide" hidden>
+          <img src="dimensions-of-imagination-image3.jpg" alt="Dimensions of Imagination project photo 3" loading="lazy">
+          <div class="project-gallery-placeholder"><strong>Project photo 3</strong><span>Add dimensions-of-imagination-image3.jpg to the website folder.</span></div>
+        </figure>
+        <figure class="project-gallery-slide" hidden>
+          <img src="dimensions-of-imagination-image4.jpg" alt="Dimensions of Imagination project photo 4" loading="lazy">
+          <div class="project-gallery-placeholder"><strong>Project photo 4</strong><span>Add dimensions-of-imagination-image4.jpg to the website folder.</span></div>
+        </figure>
+        <figure class="project-gallery-slide" hidden>
+          <img src="dimensions-of-imagination-image5.jpg" alt="Dimensions of Imagination project photo 5" loading="lazy">
+          <div class="project-gallery-placeholder"><strong>Project photo 5</strong><span>Add dimensions-of-imagination-image5.jpg to the website folder.</span></div>
+        </figure>
+      </div>
+      <div class="project-gallery-controls">
+        <button type="button" data-gallery-previous aria-label="Show previous project photo">←</button>
+        <p class="project-gallery-status" aria-live="polite" aria-atomic="true">Photo 1 of 5</p>
+        <button type="button" data-gallery-next aria-label="Show next project photo">→</button>
+      </div>
+      <div class="project-gallery-play"><button type="button" data-gallery-toggle aria-pressed="false">Pause slideshow</button></div>
+    </section>
+    <section aria-labelledby="team-title">
+      <div class="section-heading">
+        <h2 id="team-title">Zone Team</h2>
+        <p>Students contributing to Dimensions of Imagination.</p>
+      </div>
+      <ul class="team-list">
+        <li>naquiyah</li>
+        <li>kavya mehta</li>
+        <li>hardik tare</li>
+        <li>dapendar singh</li>
+      </ul>
+    </section>
   </main>
   <footer><strong>DHANAK 2026–27</strong> · Lotus Valley School</footer>
+  <script>
+    document.querySelectorAll("[data-project-gallery]").forEach(function (gallery) {
+      var slides = Array.prototype.slice.call(gallery.querySelectorAll(".project-gallery-slide"));
+      var status = gallery.querySelector(".project-gallery-status");
+      var previous = gallery.querySelector("[data-gallery-previous]");
+      var next = gallery.querySelector("[data-gallery-next]");
+      var toggle = gallery.querySelector("[data-gallery-toggle]");
+      var current = 0;
+      var timer = null;
+      var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      toggle.textContent = paused ? "Resume slideshow" : "Pause slideshow";
+      toggle.setAttribute("aria-pressed", String(paused));
+
+      slides.forEach(function (slide) {
+        var image = slide.querySelector("img");
+        image.addEventListener("load", function () { slide.classList.add("has-image"); });
+        image.addEventListener("error", function () { slide.classList.remove("has-image"); });
+        if (image.complete && image.naturalWidth > 0) slide.classList.add("has-image");
+      });
+
+      function render() {
+        slides.forEach(function (slide, index) {
+          slide.hidden = index !== current;
+        });
+        status.textContent = "Photo " + (current + 1) + " of " + slides.length;
+      }
+
+      function stop() {
+        if (timer !== null) window.clearInterval(timer);
+        timer = null;
+      }
+
+      function start() {
+        stop();
+        if (!paused && slides.length > 1) {
+          timer = window.setInterval(function () {
+            current = (current + 1) % slides.length;
+            render();
+          }, 5000);
+        }
+      }
+
+      previous.addEventListener("click", function () {
+        current = (current + slides.length - 1) % slides.length;
+        render();
+        start();
+      });
+      next.addEventListener("click", function () {
+        current = (current + 1) % slides.length;
+        render();
+        start();
+      });
+      toggle.addEventListener("click", function () {
+        paused = !paused;
+        toggle.textContent = paused ? "Resume slideshow" : "Pause slideshow";
+        toggle.setAttribute("aria-pressed", String(paused));
+        start();
+      });
+      render();
+      start();
+    });
+  </script>
 </body>
 </html>
